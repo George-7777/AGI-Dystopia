@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-//TODO: перенести генератор условий в модель или что-то похожее сделать
+//TODO: РїРµСЂРµРЅРµСЃС‚Рё РіРµРЅРµСЂР°С‚РѕСЂ СѓСЃР»РѕРІРёР№ РІ РјРѕРґРµР»СЊ РёР»Рё С‡С‚Рѕ-С‚Рѕ РїРѕС…РѕР¶РµРµ СЃРґРµР»Р°С‚СЊ
 public class LevelController : MonoBehaviour
 {
-    public static int conditionsInOrCount = 2; // TODO: сделать общий конфиг (?)
+    public static int conditionsInOrCount = 2; // TODO: СЃРґРµР»Р°С‚СЊ РѕР±С‰РёР№ РєРѕРЅС„РёРі (?)
     public static int defaultFiguresCount = 3;
 
     [SerializeField] private LevelModel _currentLevel;
@@ -12,15 +12,26 @@ public class LevelController : MonoBehaviour
 
     [SerializeField] private FigureController _figureTemplate;
 
+    [Header("Debug С‚Р°Р№РјРµСЂР°")]
+    [SerializeField] private float debugTimeLeft; // Р·РµСЂРєР°Р»Рѕ timeLeft СѓСЂРѕРІРЅСЏ, С‡С‚РѕР±С‹ РІРёРґРµС‚СЊ С‚Р°Р№РјРµСЂ РІ РёРЅСЃРїРµРєС‚РѕСЂРµ
+
+    public LevelModel currentLevel => _currentLevel;
+
     private void Awake()
     {
         if (screen == null)
             screen = GetComponentInParent<Screen>();
     }
 
-    private void Start() // Test
+    private void Update()
     {
-        StartLevelWithGeneration(true, true, true, false, 0, 1, 12);
+        if (_currentLevel == null)
+            return;
+
+        // РўРёРєР°РµРј С‚Р°Р№РјРµСЂ СѓСЂРѕРІРЅСЏ Рё Р·РµСЂРєР°Р»РёРј РѕСЃС‚Р°С‚РѕРє РІ РёРЅСЃРїРµРєС‚РѕСЂ (РґР»СЏ С‚РµСЃС‚Р°).
+        _currentLevel.Tick(Time.deltaTime);
+        if (_currentLevel != null)
+            debugTimeLeft = _currentLevel.timeLeft;
     }
 
     public Condition MonoConditionGenerate(bool withForm, bool withColor, int countNotMax, List<Form> allowFormes, List<Color> allowColors)
@@ -68,7 +79,7 @@ public class LevelController : MonoBehaviour
                 withOr = false;
         }
 
-        if (withAnd) // здесь нет невозможных ситуаций, если это понадобиться как механика, то нужно переписать логику
+        if (withAnd) // Р·РґРµСЃСЊ РЅРµС‚ РЅРµРІРѕР·РјРѕР¶РЅС‹С… СЃРёС‚СѓР°С†РёР№, РµСЃР»Рё СЌС‚Рѕ РїРѕРЅР°РґРѕР±РёС‚СЊСЃСЏ РєР°Рє РјРµС…Р°РЅРёРєР°, С‚Рѕ РЅСѓР¶РЅРѕ РїРµСЂРµРїРёСЃР°С‚СЊ Р»РѕРіРёРєСѓ
         {
             _currentLevel.conditionsList.Add(MonoConditionGenerate(
                     withForm: withForms,
@@ -120,7 +131,7 @@ public class LevelController : MonoBehaviour
 
     public void StartLevel()
     {
-        //if (_currentLevel == null) рандомная генерация уровня
+        //if (_currentLevel == null) СЂР°РЅРґРѕРјРЅР°СЏ РіРµРЅРµСЂР°С†РёСЏ СѓСЂРѕРІРЅСЏ
         if (_currentLevel == null || _currentLevel.conditionsList.Count == 0)
             return;
 
@@ -129,6 +140,9 @@ public class LevelController : MonoBehaviour
             obj.SetActive(true);
             obj.GetComponent<FigureController>().figureClicked += OnFigureSelected;
         }
+
+        // РўР°Р№РјРµСЂ Р·Р°РїСѓСЃРєР°РµС‚СЃСЏ РѕС‚ РЅР°С‡Р°Р»Р° СѓСЂРѕРІРЅСЏ.
+        _currentLevel.StartTimer();
     }
 
     public void FiguresFromConditionsGenerate(List<Condition> conditionsList, List<Form> allowFormes, List<Color> allowColors)
@@ -152,7 +166,7 @@ public class LevelController : MonoBehaviour
             int randomInd = Random.Range(0, conditionsList.Count);
             Condition needCondition = conditionsList[randomInd];
 
-            newFigureModel.SetFromCondition(needCondition, borderRand >= correctFiguresCount, allowFormes, allowColors); // TODO: надо пофиксить чутка для неправильных фигур случай с "ИЛИ"
+            newFigureModel.SetFromCondition(needCondition, borderRand >= correctFiguresCount, allowFormes, allowColors); // TODO: РЅР°РґРѕ РїРѕС„РёРєСЃРёС‚СЊ С‡СѓС‚РєР° РґР»СЏ РЅРµРїСЂР°РІРёР»СЊРЅС‹С… С„РёРіСѓСЂ СЃР»СѓС‡Р°Р№ СЃ "РР›Р"
             newFigure.GetComponent<FigureController>().SetModel(newFigureModel);
 
             _currentLevel.figures.Add(newFigure);
@@ -166,15 +180,22 @@ public class LevelController : MonoBehaviour
 
     public void ClearLevel()
     {
+        if (_currentLevel == null)
+            return;
+
         foreach (var obj in _currentLevel.figures)
         {
-            Destroy(obj);
+            if (obj != null)
+                Destroy(obj);
         }
         _currentLevel = null;
     }
 
     public void OnFigureSelected(FigureModel figureModel)
     {
+        if (_currentLevel == null)
+            return;
 
+        _currentLevel.OnFigureHovered(figureModel);
     }
 }

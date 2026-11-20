@@ -1,0 +1,16 @@
+﻿id,ru,en
+form.circle,КРУГ,CIRCLE
+form.square,КВАДРАТ,SQUARE
+form.pentagon,ПЯТИУГОЛЬНИК,PENTAGON
+form.triangle,ТРЕУГОЛЬНИК,TRIANGLE
+form.rhombus,РОМБ,RHOMBUS
+color.red,КРАСНЫЙ,RED
+color.blue,СИНИЙ,BLUE
+color.green,ЗЕЛЁНЫЙ,GREEN
+color.magenta,ПУРПУРНЫЙ,MAGENTA
+color.yellow,ЖЁЛТЫЙ,YELLOW
+color.unknown,ЦВЕТ,COLOR
+condition.not,НЕ,NOT
+condition.and,И,AND
+condition.or,ИЛИ,OR
+condition.any,ЛЮБАЯ ФИГУРА,ANY FIGURE

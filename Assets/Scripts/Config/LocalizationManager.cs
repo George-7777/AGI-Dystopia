@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
@@ -81,7 +81,7 @@ public class LocalizationManager : MonoBehaviour
         TextAsset csv = Resources.Load<TextAsset>(csvResourcePath);
         if (csv == null)
         {
-            Debug.LogError($"[Localization] Не найден CSV по пути Resources/{csvResourcePath}");
+            Debug.LogError($"[Localization] РќРµ РЅР°Р№РґРµРЅ CSV РїРѕ РїСѓС‚Рё Resources/{csvResourcePath}");
             return;
         }
 
@@ -93,7 +93,7 @@ public class LocalizationManager : MonoBehaviour
         var rows = ParseCSV(text);
         if (rows.Count < 2)
         {
-            Debug.LogError("[Localization] CSV пустой или без данных");
+            Debug.LogError("[Localization] CSV РїСѓСЃС‚РѕР№ РёР»Рё Р±РµР· РґР°РЅРЅС‹С…");
             return;
         }
 
@@ -114,7 +114,7 @@ public class LocalizationManager : MonoBehaviour
             _table[id] = translations;
         }
 
-        Debug.Log($"[Localization] Загружено строк: {_table.Count}, языков: {_availableLanguages.Count}");
+        Debug.Log($"[Localization] Р—Р°РіСЂСѓР¶РµРЅРѕ СЃС‚СЂРѕРє: {_table.Count}, СЏР·С‹РєРѕРІ: {_availableLanguages.Count}");
     }
 
     public void SetLanguage(string lang)
@@ -147,7 +147,7 @@ public class LocalizationManager : MonoBehaviour
                 if (!string.IsNullOrEmpty(kv.Value)) return kv.Value;
         }
 
-        Debug.LogWarning($"[Localization] Нет строки: {id}");
+        Debug.LogWarning($"[Localization] РќРµС‚ СЃС‚СЂРѕРєРё: {id}");
         return $"[{id}]";
     }
 

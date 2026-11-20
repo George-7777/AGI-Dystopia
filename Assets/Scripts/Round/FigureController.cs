@@ -59,6 +59,7 @@ public class FigureController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        print("[FigureController]: touch by " + other.tag);
         if (other.CompareTag("Cursor"))
         {
             figureClicked.Invoke(_figureModel);

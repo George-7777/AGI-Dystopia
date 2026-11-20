@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+п»їusing System.Collections.Generic;
 using UnityEngine;
 
 public class Screen : MonoBehaviour
@@ -18,7 +18,7 @@ public class Screen : MonoBehaviour
         cursor.gameObject.SetActive(false);
     }
 
-    public List<Vector2> GetFiguresPositions(int figuresCount) // TODO: добавить сложность и рандом
+    public List<Vector2> GetFiguresPositions(int figuresCount) // TODO: РґРѕР±Р°РІРёС‚СЊ СЃР»РѕР¶РЅРѕСЃС‚СЊ Рё СЂР°РЅРґРѕРј
     {
         float heightt = figuresZone.center.y;
         float stepX = figuresZone.width / figuresCount;
@@ -33,7 +33,7 @@ public class Screen : MonoBehaviour
         return figuresPositions;
     }
 
-    // Тест
+    // РўРµСЃС‚
     private void Start()
     {
         ScreenOn();

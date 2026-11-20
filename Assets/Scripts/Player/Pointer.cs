@@ -25,6 +25,9 @@ public class Pointer : MonoBehaviour
 {
     [SerializeField] private Screen screen;
 
+    [Header("Телепорт после смены уровня")]
+    [SerializeField] private Vector2 resetPositionNormalized = new(0.5f, 0.1f); // (0..1) от размера экрана: 0.5 = середина по X, 0.1 = у нижнего края
+
     void Awake()
     {
         screen = GetComponentInParent<Screen>();
@@ -39,7 +42,18 @@ public class Pointer : MonoBehaviour
         transform.position = screen.leftBottomCorner + new Vector3(onScreenX, onScreenY, transform.position.z);
     }
 
-    public static bool TryWarpCursorPosition(Vector2 unityScreenPosition) // TODO: � ������� ���� �� ������ �����������, ���� ����� �� ������� ���������, ��� ����� ����������
+    // Телепортирует курсор мыши в заданную точку экрана (нормализованные координаты 0..1).
+    public void WarpToResetPosition()
+    {
+        Vector2 target = new Vector2(
+            UnityEngine.Screen.width * resetPositionNormalized.x,
+            UnityEngine.Screen.height * resetPositionNormalized.y
+        );
+
+        TryWarpCursorPosition(target);
+    }
+
+    public static bool TryWarpCursorPosition(Vector2 unityScreenPosition) // TODO: в будущем если на линукс портировать, надо будет по другому придумать, как мышку возвращать
     {
 #if UNITY_STANDALONE_WIN
         try
@@ -50,10 +64,12 @@ public class Pointer : MonoBehaviour
             User32.GetCursorPos(ref _windowsCursorPosition);
             var currentWindowsCursorPosition = new Vector2Int(_windowsCursorPosition.x, _windowsCursorPosition.y);
 
+            Vector2 mousePos = Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
+
             var currentUnityCursorPositionFromTopOfScreen = new Vector2Int
             (
-                (int)UnityEngine.Input.mousePosition.x,
-                UnityEngine.Screen.height - (int)Input.mousePosition.y
+                (int)mousePos.x,
+                UnityEngine.Screen.height - (int)mousePos.y
             );
 
             var unityToWindowsOffset = currentWindowsCursorPosition - currentUnityCursorPositionFromTopOfScreen;

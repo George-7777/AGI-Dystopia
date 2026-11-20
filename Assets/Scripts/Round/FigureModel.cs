@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -23,11 +23,15 @@ public class FigureModel
     }
     public void SetRandomForm(List<Form> allowForms)
     {
+        Debug.Log("[FigureModel]: РґР»РёРЅР° СЃРїРёСЃРєР° С„РѕСЂРј " + allowForms.Count);
         Form = allowForms[UnityEngine.Random.Range(0, allowForms.Count)];
     }
 
-    public void SetFromCondition(Condition condition, bool reverse, List<Form> allowFormes, List<Color> allowColors)
+    public void SetFromCondition(Condition condition, bool reverse, List<Form> allowFormess, List<Color> allowColorss)
     {
+        List<Color> allowColors = new(allowColorss);
+        List<Form> allowFormes = new(allowFormess);
+
         if (condition.Type == Condition.ConditionType.Form)
         {
             bool inverse = condition.invertForm != reverse;
@@ -65,7 +69,7 @@ public class FigureModel
 
         if (condition.Type == Condition.ConditionType.All)
         {
-            // TODO: НЕ (А и Б) не тождественно НЕ А, но тождественно НЕ А ИЛИ НЕ Б. Может быть, стоит исправить это к сдаче блока "Программирование"
+            // TODO: РќР• (Рђ Рё Р‘) РЅРµ С‚РѕР¶РґРµСЃС‚РІРµРЅРЅРѕ РќР• Рђ, РЅРѕ С‚РѕР¶РґРµСЃС‚РІРµРЅРЅРѕ РќР• Рђ РР›Р РќР• Р‘. РњРѕР¶РµС‚ Р±С‹С‚СЊ, СЃС‚РѕРёС‚ РёСЃРїСЂР°РІРёС‚СЊ СЌС‚Рѕ Рє СЃРґР°С‡Рµ Р±Р»РѕРєР° "РџСЂРѕРіСЂР°РјРјРёСЂРѕРІР°РЅРёРµ"
 
             if (reverse)
             {
