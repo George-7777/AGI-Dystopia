@@ -41,7 +41,7 @@ public class FigureController : MonoBehaviour
 
     public void InitFigure()
     {
-        transform.position = screen.leftBottomCorner + new Vector3(_figureModel.position.x, _figureModel.position.y, 0);
+        transform.position = screen.GetFigureLocation(_figureModel.position);
 
         _figureReferences[_figureModel.Form].SetActive(true);
         Renderer rendererObj = _figureReferences[_figureModel.Form].GetComponent<Renderer>();

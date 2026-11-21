@@ -27,6 +27,7 @@ public class RoundModel
     public int countNotMax = 1;
     public float timeMin = 10f;
     public float timeMax = 12f;
+    public float interval = 0.5f;
 
     [Header("Доступные фигуры (пусто = все)")]
     public List<Form> allowedForms = new();

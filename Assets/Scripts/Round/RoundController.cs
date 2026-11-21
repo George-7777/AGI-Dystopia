@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class RoundController : MonoBehaviour
@@ -10,11 +11,13 @@ public class RoundController : MonoBehaviour
     [SerializeField] private Pointer pointer; // курсор для телепорта после смены уровня
 
     private LevelController _currentLevel;
+    private Coroutine _levelStartRoutine; // отложенный запуск следующего уровня (перерыв interval)
 
     public LevelController currentLevel => _currentLevel;
     public RoundModel Model => model;
 
     public event Action<LevelController> levelStarted;
+    public event Action levelChanging;
 
     private void Awake()
     {
@@ -32,13 +35,13 @@ public class RoundController : MonoBehaviour
         }
 
         if (model != null)
-            model.nextLevel += StartLevel;
+            model.nextLevel += StartLevelWithDelay;
     }
 
     private void OnDestroy()
     {
         if (model != null)
-            model.nextLevel -= StartLevel;
+            model.nextLevel -= StartLevelWithDelay;
     }
 
     private void Start()
@@ -55,6 +58,8 @@ public class RoundController : MonoBehaviour
             return;
         }
 
+        // Первый уровень раунда стартует сразу, без перерыва.
+        StopPendingLevelStart();
         model.Reset();
         StartLevel(model.currentLevel);
     }
@@ -65,14 +70,51 @@ public class RoundController : MonoBehaviour
         if (model == null)
             return;
 
-        model.NextLevel();
+        model.NextLevel(); // запуск уровня уже подписан на перерыв interval
+    }
+
+    // Запускает уровень после перерыва interval — небольшой паузы перед появлением новых фигур.
+    private void StartLevelWithDelay(int index)
+    {
+        levelChanging?.Invoke();
+        float delay = model != null ? Mathf.Max(0f, model.interval) : 0f;
+
+        StopPendingLevelStart();
+
+        if (delay <= 0f)
+        {
+            StartLevel(index);
+            return;
+        }
+
+        _levelStartRoutine = StartCoroutine(StartLevelDelayed(index, delay));
+    }
+
+    private IEnumerator StartLevelDelayed(int index, float delay)
+    {
+        ClearLevel();
+        WarpCursor();
+        yield return new WaitForSeconds(delay);
+        _levelStartRoutine = null;
+
+        // Раунд мог быть прерван, пока шёл перерыв.
+        if (model == null || model.isRoundOver)
+            yield break;
+
+        StartLevel(index);
+    }
+
+    private void StopPendingLevelStart()
+    {
+        if (_levelStartRoutine != null)
+        {
+            StopCoroutine(_levelStartRoutine);
+            _levelStartRoutine = null;
+        }
     }
 
     public void StartLevel(int index)
     {
-        ClearLevel();
-        WarpCursor();
-
         LevelController newLevel = SpawnGarantedLevel(index);
         if (newLevel == null)
             newLevel = SpawnGeneratedLevel(index);
@@ -127,6 +169,7 @@ public class RoundController : MonoBehaviour
     private void EndRound(string reason)
     {
         Debug.Log("[Round]: Раунд завершён (" + reason + ")");
+        StopPendingLevelStart();
         ClearLevel();
         if (model != null)
             model.EndRound();

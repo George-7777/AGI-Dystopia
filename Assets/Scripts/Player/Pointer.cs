@@ -24,6 +24,7 @@ public static class User32
 public class Pointer : MonoBehaviour
 {
     [SerializeField] private Screen screen;
+    [SerializeField] private InputAction pauseAction;
 
     [Header("Телепорт после смены уровня")]
     [SerializeField] private Vector2 resetPositionNormalized = new(0.5f, 0.1f); // (0..1) от размера экрана: 0.5 = середина по X, 0.1 = у нижнего края
@@ -33,6 +34,11 @@ public class Pointer : MonoBehaviour
         screen = GetComponentInParent<Screen>();
     }
 
+    private void Start()
+    {
+        Cursor.visible = false;
+    }
+
     void Update()
     {
         Vector2 mousePosition = Mouse.current.position.ReadValue();
@@ -40,6 +46,23 @@ public class Pointer : MonoBehaviour
         float onScreenY = (mousePosition.y / UnityEngine.Screen.height) * screen.height;
 
         transform.position = screen.leftBottomCorner + new Vector3(onScreenX, onScreenY, transform.position.z);
+    }
+
+    private void OnEnable()
+    {
+        pauseAction.Enable();
+        pauseAction.performed += OnPausePressed;
+    }
+
+    private void OnDisable()
+    {
+        pauseAction.performed -= OnPausePressed;
+        pauseAction.Disable();
+    }
+
+    private void OnPausePressed(InputAction.CallbackContext context)
+    {
+        Cursor.visible = true;
     }
 
     // Телепортирует курсор мыши в заданную точку экрана (нормализованные координаты 0..1).

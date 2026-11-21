@@ -35,7 +35,10 @@ public class ConditionView : MonoBehaviour
     private void OnEnable()
     {
         if (roundController != null)
+        {
             roundController.levelStarted += OnLevelStarted;
+            roundController.levelChanging += OnLevelEnded;
+        }
 
         _localization = LocalizationManager.Instance;
         if (_localization != null)
@@ -53,7 +56,10 @@ public class ConditionView : MonoBehaviour
     private void OnDisable()
     {
         if (roundController != null)
+        {
             roundController.levelStarted -= OnLevelStarted;
+            roundController.levelChanging -= OnLevelEnded;
+        }
 
         if (_localization != null)
             _localization.OnLanguageChanged -= Refresh;
@@ -63,6 +69,11 @@ public class ConditionView : MonoBehaviour
     {
         _levelModel = level != null ? level.currentLevel : null;
         Refresh();
+    }
+
+    private void OnLevelEnded()
+    {
+        targetText.text = string.Empty;
     }
 
     private void Refresh()
