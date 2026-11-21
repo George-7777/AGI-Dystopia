@@ -9,15 +9,19 @@ public class RoundController : MonoBehaviour
     [SerializeField] private Transform levelParent;
     [SerializeField] private bool startOnStart = true;
     [SerializeField] private Pointer pointer; // курсор для телепорта после смены уровня
+    [SerializeField] private PlayerController player; // отдельная сущность игрока, живёт вне раунда
 
     private LevelController _currentLevel;
+    private bool _energyOutHandled;
     private Coroutine _levelStartRoutine; // отложенный запуск следующего уровня (перерыв interval)
 
     public LevelController currentLevel => _currentLevel;
     public RoundModel Model => model;
+    public PlayerController Player => player;
 
     public event Action<LevelController> levelStarted;
     public event Action levelChanging;
+    public event Action levelFailed; // игрок навёл курсор не на ту фигуру
 
     private void Awake()
     {
@@ -36,12 +40,21 @@ public class RoundController : MonoBehaviour
 
         if (model != null)
             model.nextLevel += StartLevelWithDelay;
+
+        if (player == null)
+            player = FindFirstObjectByType<PlayerController>();
+        if (player == null)
+            Debug.LogWarning("[Round] На сцене не найден PlayerController");
+        else
+            player.energyOut += OnEnergyOut;
     }
 
     private void OnDestroy()
     {
         if (model != null)
             model.nextLevel -= StartLevelWithDelay;
+        if (player != null)
+            player.energyOut -= OnEnergyOut;
     }
 
     private void Start()
@@ -61,6 +74,12 @@ public class RoundController : MonoBehaviour
         // Первый уровень раунда стартует сразу, без перерыва.
         StopPendingLevelStart();
         model.Reset();
+
+        // Игрок — отдельная сущность: раунд только сообщает ему о начале.
+        _energyOutHandled = false;
+        if (player != null)
+            player.BeginRound();
+
         StartLevel(model.currentLevel);
     }
 
@@ -155,9 +174,16 @@ public class RoundController : MonoBehaviour
         NextLevel();
     }
 
-    // fail (наведение не на ту фигуру) или timeout (истёк таймер) — завершаем раунд целиком.
+    // fail (наведение не на ту фигуру) — раунд завершается.
+    // Перед этим энергия возвращается к максимуму, а скорость её снижения
+    // увеличивается для следующего раунда (см. PlayerController.HandleFail).
     private void OnLevelFail(FigureModel figureModel)
     {
+        if (model == null || model.isRoundOver)
+            return;
+
+        player?.HandleFail();
+        levelFailed?.Invoke();
         EndRound("fail");
     }
 
@@ -166,9 +192,24 @@ public class RoundController : MonoBehaviour
         EndRound("timeout");
     }
 
+    // Энергия на нуле — раунд завершается.
+    private void OnEnergyOut()
+    {
+        if (_energyOutHandled)
+            return;
+
+        _energyOutHandled = true;
+        EndRound("energyOut");
+    }
+
     private void EndRound(string reason)
     {
+        if (model != null && model.isRoundOver)
+            return;
+
         Debug.Log("[Round]: Раунд завершён (" + reason + ")");
+        if (player != null)
+            player.EndRound();
         StopPendingLevelStart();
         ClearLevel();
         if (model != null)
