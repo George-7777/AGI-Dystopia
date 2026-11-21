@@ -29,16 +29,23 @@ public class RoundModel
     public float timeMax = 12f;
     public float interval = 0.5f;
 
+    [Header("Тряска (прибавка за новый раунд)")]
+    public float shakeAmplitudeStep = 0.3f; // насколько растёт амплитуда тряски при старте раунда
+    public float shakeSpeedStep = 0.5f; // насколько растёт скорость тряски (Гц) при старте раунда
+
     [Header("Доступные фигуры (пусто = все)")]
     public List<Form> allowedForms = new();
     public List<Color> allowedColors = new();
 
     public bool CanGoNext => countLevel <= 0 || currentLevel < countLevel;
 
+    public int currentRound { get; private set; } = 0; // номер раунда, растёт при каждом старте
+
     public bool isRoundOver { get; private set; } // раунд завершён (уровни кончились либо timeout/fail)
 
     public void Reset()
     {
+        currentRound++;
         currentLevel = 1;
         isRoundOver = false;
     }

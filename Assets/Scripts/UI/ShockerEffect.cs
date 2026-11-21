@@ -1,7 +1,8 @@
 using TMPro;
 using UnityEngine;
 
-// Тестовый эффект удара током: при ошибке игрока показывает фразу на Game Canvas.
+// Тестовый эффект удара током: при ошибке игрока или истечении времени
+// показывает фразу на Game Canvas.
 // Если shockText не назначен в инспекторе, текст создаётся автоматически.
 public class ShockerEffect : MonoBehaviour
 {
@@ -46,16 +47,16 @@ public class ShockerEffect : MonoBehaviour
     private void OnEnable()
     {
         if (roundController != null)
-            roundController.levelFailed += OnLevelFailed;
+            roundController.shockOccurred += OnShockOccurred;
     }
 
     private void OnDisable()
     {
         if (roundController != null)
-            roundController.levelFailed -= OnLevelFailed;
+            roundController.shockOccurred -= OnShockOccurred;
     }
 
-    private void OnLevelFailed()
+    private void OnShockOccurred()
     {
         Show();
     }

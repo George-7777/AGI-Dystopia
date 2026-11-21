@@ -42,9 +42,6 @@ public class TimerView : MonoBehaviour
         if (roundController == null)
             Debug.LogWarning("[TimerView]: Не найден RoundController на сцене");
 
-        if (slider == null)
-            CreateDefaultBar();
-
         if (slider != null && slider.fillRect != null)
             _fillImage = slider.fillRect.GetComponent<Image>();
     }
@@ -124,7 +121,7 @@ public class TimerView : MonoBehaviour
         slider.normalizedValue = fraction;
 
         // Подкрашиваем полоску, когда времени почти не осталось.
-        if (_autoCreated && _fillImage != null)
+        if (_fillImage != null)
             _fillImage.color = fraction <= lowTimeThreshold ? barLowTimeColor : barFillColor;
     }
 
@@ -138,42 +135,6 @@ public class TimerView : MonoBehaviour
     {
         if (slider != null)
             slider.gameObject.SetActive(false);
-    }
-
-    // Создаёт World Space Canvas перед камерой и полоску снизу автоматически,
-    // чтобы компонент работал "из коробки".
-    private void CreateDefaultBar()
-    {
-        _autoCreated = true;
-
-        GameObject canvasGo = new GameObject("TimerWorldCanvas");
-        // ВАЖНО: канвас нельзя делать ребёнком текущего объекта, если тот лежит
-        // внутри другого Canvas (как Timer в сцене): вложенный Canvas теряет свой
-        // renderMode и масштаб, и полоска сжимается в центр экрана.
-        _canvas = canvasGo.AddComponent<Canvas>();
-        _canvasRect = canvasGo.GetComponent<RectTransform>();
-
-        Camera camera = ResolveCamera();
-        if (camera != null)
-        {
-            // World Canvas, привязанный к камере: движется и вращается вместе с ней.
-            _canvas.renderMode = RenderMode.WorldSpace;
-            canvasGo.transform.SetParent(camera.transform, false);
-            _canvas.worldCamera = camera;
-            ApplyWorldCanvasLayout();
-        }
-        else
-        {
-            // Камеры нет — запасной вариант: корневой Screen Space Overlay канвас.
-            // Он тоже корневой, поэтому масштаб и режим не «съедутся».
-            _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            CanvasScaler scaler = canvasGo.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = referenceResolution;
-            scaler.matchWidthOrHeight = 1f;
-        }
-
-        CreateSlider(canvasGo);
     }
 
     // Подгоняет World Canvas точно под вьюпорт камеры: канвас висит перед камерой
@@ -193,78 +154,5 @@ public class TimerView : MonoBehaviour
         _canvasRect.localScale = Vector3.one * scale;
         _canvasRect.localPosition = new Vector3(0f, 0f, distance);
         _canvasRect.localRotation = Quaternion.identity;
-    }
-
-    private void CreateSlider(GameObject canvasGo)
-    {
-        // Корневой RectTransform полоски: растянут по ширине, прижат к низу канваса.
-        GameObject sliderGo = new GameObject("TimerSlider");
-        sliderGo.transform.SetParent(canvasGo.transform, false);
-
-        RectTransform sliderRect = sliderGo.AddComponent<RectTransform>();
-        sliderRect.anchorMin = new Vector2(0f, 0f);
-        sliderRect.anchorMax = new Vector2(1f, 0f);
-        sliderRect.pivot = new Vector2(0.5f, 0f);
-        sliderRect.anchoredPosition = new Vector2(0f, barBottomMargin);
-        sliderRect.sizeDelta = new Vector2(-2f * barSideMargin, barHeight);
-
-        slider = sliderGo.AddComponent<Slider>();
-
-        // Фон полоски.
-        GameObject backgroundGo = new GameObject("Background");
-        backgroundGo.transform.SetParent(sliderGo.transform, false);
-        Image background = backgroundGo.AddComponent<Image>();
-        background.color = new Color(0f, 0f, 0f, 0.4f);
-        background.raycastTarget = false;
-        StretchFull(backgroundGo.GetComponent<RectTransform>());
-
-        // Область заливки с небольшими отступами от фона.
-        GameObject fillAreaGo = new GameObject("Fill Area");
-        fillAreaGo.transform.SetParent(sliderGo.transform, false);
-        RectTransform fillAreaRect = fillAreaGo.AddComponent<RectTransform>();
-        StretchFull(fillAreaRect);
-        fillAreaRect.offsetMin = new Vector2(2f, 2f);
-        fillAreaRect.offsetMax = new Vector2(-2f, -2f);
-
-        // Заливка: Slider сам управляет её анкорами (Slider.UpdateVisuals),
-        // поэтому достаточно sizeDelta = 0.
-        GameObject fillGo = new GameObject("Fill");
-        fillGo.transform.SetParent(fillAreaGo.transform, false);
-        _fillImage = fillGo.AddComponent<Image>();
-        _fillImage.color = barFillColor;
-        _fillImage.raycastTarget = false;
-
-        RectTransform fillRect = _fillImage.rectTransform;
-        fillRect.anchorMin = Vector2.zero;
-        fillRect.anchorMax = Vector2.one;
-        fillRect.sizeDelta = Vector2.zero;
-
-        slider.fillRect = fillRect;
-        slider.targetGraphic = background;
-        slider.direction = Slider.Direction.LeftToRight;
-        slider.minValue = 0f;
-        slider.maxValue = 1f;
-        slider.interactable = false;
-        slider.transition = Selectable.Transition.None;
-        slider.value = 1f;
-    }
-
-    private Camera ResolveCamera()
-    {
-        if (targetCamera != null)
-            return targetCamera;
-
-        if (Camera.main != null)
-            return Camera.main;
-
-        return FindFirstObjectByType<Camera>();
-    }
-
-    private static void StretchFull(RectTransform rect)
-    {
-        rect.anchorMin = Vector2.zero;
-        rect.anchorMax = Vector2.one;
-        rect.offsetMin = Vector2.zero;
-        rect.offsetMax = Vector2.zero;
     }
 }

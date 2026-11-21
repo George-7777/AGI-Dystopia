@@ -29,9 +29,20 @@ public class Pointer : MonoBehaviour
     [Header("Телепорт после смены уровня")]
     [SerializeField] private Vector2 resetPositionNormalized = new(0.5f, 0.1f); // (0..1) от размера экрана: 0.5 = середина по X, 0.1 = у нижнего края
 
+    [Header("Тряска мыши")]
+    [SerializeField] private PlayerController player; // источник PlayerModel с CurrentShakeAmplitude / CurrentShakeSpeed
+
+    private const float TwoPi = Mathf.PI * 2f;
+    private float _shakePhase; // накопленная фаза колебаний (радианы), чтобы смена частоты не дёргала курсор скачком
+
     void Awake()
     {
         screen = GetComponentInParent<Screen>();
+
+        if (player == null)
+            player = GetComponentInParent<PlayerController>();
+        if (player == null)
+            player = FindFirstObjectByType<PlayerController>();
     }
 
     private void Start()
@@ -45,7 +56,30 @@ public class Pointer : MonoBehaviour
         float onScreenX = (mousePosition.x / UnityEngine.Screen.width) * screen.width;
         float onScreenY = (mousePosition.y / UnityEngine.Screen.height) * screen.height;
 
-        transform.position = screen.leftBottomCorner + new Vector3(onScreenX, onScreenY, transform.position.z);
+        transform.position = screen.leftBottomCorner + new Vector3(onScreenX, onScreenY, transform.position.z) + ComputeShakeOffset();
+    }
+
+    // Смещение от тряски: PlayerModel задаёт амплитуду (мировые единицы) и частоту (Гц).
+    private Vector3 ComputeShakeOffset()
+    {
+        PlayerModel model = player != null ? player.Model : null;
+        if (model == null)
+            return Vector3.zero;
+
+        float amplitude = model.CurrentShakeAmplitude;
+        float speed = model.CurrentShakeSpeed;
+        if (amplitude <= 0f || speed <= 0f)
+            return Vector3.zero;
+
+        // Фаза копится через deltaTime: при смене частоты траектория остаётся непрерывной.
+        _shakePhase += speed * TwoPi * Time.deltaTime;
+
+        // Две немного разные частоты по X и Y дают траекторию Лиссажу вместо идеального круга.
+        return new Vector3(
+            Mathf.Sin(_shakePhase),
+            Mathf.Sin(_shakePhase * 1.7f + 0.9f),
+            0f
+        ) * amplitude;
     }
 
     private void OnEnable()

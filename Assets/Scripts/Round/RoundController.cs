@@ -22,6 +22,7 @@ public class RoundController : MonoBehaviour
     public event Action<LevelController> levelStarted;
     public event Action levelChanging;
     public event Action levelFailed; // игрок навёл курсор не на ту фигуру
+    public event Action shockOccurred; // удар током (ошибка или истечение времени)
 
     private void Awake()
     {
@@ -73,12 +74,16 @@ public class RoundController : MonoBehaviour
 
         // Первый уровень раунда стартует сразу, без перерыва.
         StopPendingLevelStart();
+
         model.Reset();
 
         // Игрок — отдельная сущность: раунд только сообщает ему о начале.
         _energyOutHandled = false;
         if (player != null)
+        {
             player.BeginRound();
+            player.AddShake(model.shakeAmplitudeStep, model.shakeSpeedStep);
+        }
 
         StartLevel(model.currentLevel);
     }
@@ -184,11 +189,19 @@ public class RoundController : MonoBehaviour
 
         player?.HandleFail();
         levelFailed?.Invoke();
+        shockOccurred?.Invoke();
         EndRound("fail");
     }
 
     private void OnLevelTimeout()
     {
+        if (model == null || model.isRoundOver)
+            return;
+
+        // Истечение времени считается ударом током, но не ошибкой наведения:
+        // энергия не восстанавливается и штраф за ошибку не увеличивается.
+        player?.HandleShock();
+        shockOccurred?.Invoke();
         EndRound("timeout");
     }
 

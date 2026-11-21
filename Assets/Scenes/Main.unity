@@ -389,6 +389,8 @@ MonoBehaviour:
     timeMin: 11
     timeMax: 12
     interval: 0.5
+    shakeAmplitudeStep: 0.3
+    shakeSpeedStep: 0.5
     allowedForms: 
     allowedColors: []
   levelReference: {fileID: 573323833}
@@ -1239,8 +1241,15 @@ MonoBehaviour:
     currentEnegry: 100
     energyDownMultiply: 1
     failMultiplyStep: 1
-    shakeSpeed: 0.1
-    shakeAmplitude: 0.2
+    shakeSpeed: 0
+    shakeAmplitude: 0
+    shockShakeMultiplier: 1.5
+    shockShakeMinAmplitude: 0.3
+    shockShakeMinSpeed: 0.5
+    lowEnergyShakeThreshold: 0.3
+    lowEnergyShakeMaxMultiplier: 3
+    lowEnergyShakeMinAmplitude: 0.2
+    lowEnergyShakeMinSpeed: 0.3
     currentRoundBalls: 0
     totalScore: 0
     scoreMultiply: 1
@@ -1248,6 +1257,9 @@ MonoBehaviour:
     maxAttempts: 3
   debugEnergy: 100
   debugEnergyDownSpeed: 1
+  debugShakeAmplitude: 0
+  debugShakeSpeed: 0
+  debugLowEnergyShakeFactor: 0
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1394,6 +1406,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 540266839}
+  - {fileID: 1243707501}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1773,16 +1786,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1243707500}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -1, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 27.401426}
+  m_LocalScale: {x: 10.379331, y: 10.379331, z: 10.379331}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1686343842}
+  m_Father: {fileID: 834097411}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -5734.58, y: -2690.3225}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1243707502
@@ -1807,7 +1820,7 @@ MonoBehaviour:
   barBottomMargin: 24
   barFillColor: {r: 0.2, g: 0.85, b: 0.3, a: 1}
   barLowTimeColor: {r: 1, g: 0, b: 0, a: 1}
-  lowTimeThreshold: 0.254
+  lowTimeThreshold: 0.31
 --- !u!4 &1391478868 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2833312707996728702, guid: 5070ba866d88ee44d9ef3647f7a39804, type: 3}
@@ -1943,7 +1956,6 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1243707501}
   - {fileID: 518103880}
   - {fileID: 1707465898}
   m_Father: {fileID: 0}
@@ -2548,9 +2560,9 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -6478536213147159724, guid: 25713625ce482a042aa3ff96e6c2270c, type: 3}
-  - {fileID: -876546973899608171, guid: 25713625ce482a042aa3ff96e6c2270c, type: 3}
-  - {fileID: -3846018093981099296, guid: 25713625ce482a042aa3ff96e6c2270c, type: 3}
+  - {fileID: 2100000, guid: 28569f6f63ee583449bf186520473ce1, type: 2}
+  - {fileID: 2100000, guid: 0e55c3260d1838d4dbd35ddecf1f41a1, type: 2}
+  - {fileID: 2100000, guid: d1fa8ea1f2b4a5140bdf6c4f2b1e530f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
