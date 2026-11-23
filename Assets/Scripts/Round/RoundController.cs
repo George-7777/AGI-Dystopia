@@ -23,6 +23,8 @@ public class RoundController : MonoBehaviour
     public event Action levelChanging;
     public event Action levelFailed; // игрок навёл курсор не на ту фигуру
     public event Action shockOccurred; // удар током (ошибка или истечение времени)
+    public event Action<RoundModel> roundStarted;
+    public event Action roundEnd;
 
     private void Awake()
     {
@@ -47,7 +49,7 @@ public class RoundController : MonoBehaviour
         if (player == null)
             Debug.LogWarning("[Round] На сцене не найден PlayerController");
         else
-            player.energyOut += OnEnergyOut;
+            player.EnergyOut += OnEnergyOut;
     }
 
     private void OnDestroy()
@@ -55,7 +57,7 @@ public class RoundController : MonoBehaviour
         if (model != null)
             model.nextLevel -= StartLevelWithDelay;
         if (player != null)
-            player.energyOut -= OnEnergyOut;
+            player.EnergyOut -= OnEnergyOut;
     }
 
     private void Start()
@@ -77,13 +79,8 @@ public class RoundController : MonoBehaviour
 
         model.Reset();
 
-        // Игрок — отдельная сущность: раунд только сообщает ему о начале.
         _energyOutHandled = false;
-        if (player != null)
-        {
-            player.BeginRound();
-            player.AddShake(model.shakeAmplitudeStep, model.shakeSpeedStep);
-        }
+        roundStarted?.Invoke(model);
 
         StartLevel(model.currentLevel);
     }
@@ -187,7 +184,6 @@ public class RoundController : MonoBehaviour
         if (model == null || model.isRoundOver)
             return;
 
-        player?.HandleFail();
         levelFailed?.Invoke();
         shockOccurred?.Invoke();
         EndRound("fail");
@@ -198,9 +194,7 @@ public class RoundController : MonoBehaviour
         if (model == null || model.isRoundOver)
             return;
 
-        // Истечение времени считается ударом током, но не ошибкой наведения:
-        // энергия не восстанавливается и штраф за ошибку не увеличивается.
-        player?.HandleShock();
+        // fix
         shockOccurred?.Invoke();
         EndRound("timeout");
     }
@@ -221,8 +215,7 @@ public class RoundController : MonoBehaviour
             return;
 
         Debug.Log("[Round]: Раунд завершён (" + reason + ")");
-        if (player != null)
-            player.EndRound();
+        roundEnd?.Invoke();
         StopPendingLevelStart();
         ClearLevel();
         if (model != null)

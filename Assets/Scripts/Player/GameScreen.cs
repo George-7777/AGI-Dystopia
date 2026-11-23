@@ -1,9 +1,9 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
-public class Screen : MonoBehaviour
+public class GameScreen : MonoBehaviour
 {
-    [SerializeField] private Pointer cursor;
     [SerializeField] private GameObject planeScreen;
     [field: SerializeField] public Vector3 leftBottomCorner { get; private set; } = new Vector3(-45, -45, 0);
     [field: SerializeField] public float width { get; private set; } = 90f;
@@ -11,6 +11,9 @@ public class Screen : MonoBehaviour
 
     [field: SerializeField] public Rect figuresZone { get; private set; }
     [field: SerializeField] public float figuresDistance { get; private set; } = 1f;
+
+    public Action screenOn;
+    public Action screenOff;
 
     private void Awake()
     {
@@ -22,13 +25,22 @@ public class Screen : MonoBehaviour
     {
         return new Vector3(position.x + figuresZone.xMin, position.y + figuresZone.yMin, planeScreen.transform.position.z - figuresDistance);
     }
-
-    public void ScreenOn() {
-        cursor.gameObject.SetActive(true);
+    [ContextMenu("Включить экран")]
+    public void ScreenOn()
+    {
+        screenOn?.Invoke();
     }
 
-    public void ScreenOff() {
-        cursor.gameObject.SetActive(false);
+    [ContextMenu("Выключить экран")]
+    public void ScreenOff()
+    {
+        screenOff?.Invoke();
+    }
+
+    // До системы переключения раунд/антракт
+    private void Start()
+    {
+        ScreenOn();
     }
 
     public List<Vector2> GetFiguresPositions(int figuresCount) // TODO: добавить сложность и рандом
@@ -43,11 +55,5 @@ public class Screen : MonoBehaviour
         }
 
         return figuresPositions;
-    }
-
-    // Тест
-    private void Start()
-    {
-        ScreenOn();
     }
 }

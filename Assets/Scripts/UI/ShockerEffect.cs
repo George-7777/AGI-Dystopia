@@ -4,6 +4,7 @@ using UnityEngine;
 // Тестовый эффект удара током: при ошибке игрока или истечении времени
 // показывает фразу на Game Canvas.
 // Если shockText не назначен в инспекторе, текст создаётся автоматически.
+// этот остается как дебаг, потом всё равно удалится при добавлении нормальных эффектов
 public class ShockerEffect : MonoBehaviour
 {
     [SerializeField] private RoundController roundController;
@@ -102,7 +103,7 @@ public class ShockerEffect : MonoBehaviour
         shockText.color = color;
     }
 
-    private TMP_Text CreateDefaultText()
+    private TMP_Text CreateDefaultText() // метод для дебага. На этапе создания UI и эффектов будет нормальный индекатор
     {
         GameObject textObject = new GameObject("ShockText", typeof(RectTransform));
         textObject.transform.SetParent(transform, false);

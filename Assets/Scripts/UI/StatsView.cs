@@ -14,11 +14,6 @@ public class StatsView : MonoBehaviour
     [SerializeField] private Color lowColor = new Color(1f, 0.25f, 0.2f);
     [SerializeField, Range(0f, 1f)] private float lowThreshold = 0.25f; // ниже этой доли энергия краснеет
 
-    [Header("Автосоздание текста (если energyText не назначен)")]
-    [SerializeField] private Vector2 textAnchoredPosition = new(32f, -24f);
-    [SerializeField] private Vector2 textSize = new(600f, 80f);
-    [SerializeField] private float fontSize = 36f;
-
     private int _lastEnergy = int.MinValue;
     private int _lastCapacity = int.MinValue;
 
@@ -31,14 +26,8 @@ public class StatsView : MonoBehaviour
 
         if (energyText == null)
             energyText = GetComponent<TMP_Text>();
-        if (energyText == null)
-            energyText = CreateDefaultText();
-    }
 
-    // LateUpdate, чтобы читать энергию уже после её тика в PlayerController.Update.
-    private void LateUpdate()
-    {
-        Refresh();
+        player.EnergyChanged += Refresh;
     }
 
     private void Refresh()
@@ -47,8 +36,8 @@ public class StatsView : MonoBehaviour
             return;
 
         PlayerModel model = player.Model;
-        int energy = Mathf.Max(0, model.currentEnegry);
-        int capacity = Mathf.Max(0, model.energyCapacity);
+        int energy = Mathf.Max(0, model.Energy.Current);
+        int capacity = Mathf.RoundToInt(Mathf.Max(0, model.Energy.Capacity.Value));
 
         if (energy == _lastEnergy && capacity == _lastCapacity)
             return;
@@ -60,35 +49,5 @@ public class StatsView : MonoBehaviour
 
         if (capacity > 0)
             energyText.color = energy <= capacity * lowThreshold ? lowColor : normalColor;
-    }
-
-    private TMP_Text CreateDefaultText()
-    {
-        GameObject textObject = new GameObject("EnergyText", typeof(RectTransform));
-        textObject.transform.SetParent(transform, false);
-
-        TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
-        text.font = ResolveFont();
-        text.fontSize = fontSize;
-        text.alignment = TextAlignmentOptions.TopLeft;
-        text.raycastTarget = false;
-        text.text = string.Empty;
-
-        RectTransform rect = text.rectTransform;
-        rect.anchorMin = new Vector2(0f, 1f);
-        rect.anchorMax = new Vector2(0f, 1f);
-        rect.pivot = new Vector2(0f, 1f);
-        rect.anchoredPosition = textAnchoredPosition;
-        rect.sizeDelta = textSize;
-
-        return text;
-    }
-
-    private static TMP_FontAsset ResolveFont()
-    {
-        if (TMP_Settings.defaultFontAsset != null)
-            return TMP_Settings.defaultFontAsset;
-
-        return Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
     }
 }

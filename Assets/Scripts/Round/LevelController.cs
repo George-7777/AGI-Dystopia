@@ -8,7 +8,7 @@ public class LevelController : MonoBehaviour
     public static int defaultFiguresCount = 3;
 
     [SerializeField] private LevelModel _currentLevel;
-    [SerializeField] private Screen screen;
+    [SerializeField] private GameScreen screen;
 
     [SerializeField] private FigureController _figureTemplate;
 
@@ -20,7 +20,7 @@ public class LevelController : MonoBehaviour
     private void Awake()
     {
         if (screen == null)
-            screen = GetComponentInParent<Screen>();
+            screen = GetComponentInParent<GameScreen>();
     }
 
     private void Update()

@@ -1,103 +1,92 @@
 using System;
 using UnityEngine;
 
-// Отдельная сущность игрока: живёт независимо от раундов и уровней.
-// Хранит PlayerModel, тикает энергию и сообщает, когда она закончилась.
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] private PlayerModel model = new();
+    [Header("Конфигурация")]
+    [SerializeField] private PlayerConfig config;
 
-    [Header("Debug энергии")]
-    [SerializeField] private int debugEnergy; // зеркало currentEnegry для инспектора
-    [SerializeField] private float debugEnergyDownSpeed; // текущая скорость снижения с учётом ошибок
+    [SerializeField] private PlayerModel _model;
 
-    [Header("Debug тряски")]
-    [SerializeField] private float debugShakeAmplitude; // текущая амплитуда с учётом энергии
-    [SerializeField] private float debugShakeSpeed; // текущая скорость с учётом энергии
-    [SerializeField] private float debugLowEnergyShakeFactor; // множитель от низкой энергии (1 = эффекта нет)
+    public PlayerModel Model => _model;
 
-    private bool _energyDraining;
+    // события для view
+    public event Action EnergyOut;
+    public event Action EnergyChanged;
 
-    public PlayerModel Model => model;
-    public bool isEnergyDraining => _energyDraining;
+    private bool _isEnergyDraining;
 
-    public event Action energyOut;
+    [SerializeField] RoundController _roundController;
 
     private void Awake()
     {
-        if (model == null)
-            model = new PlayerModel();
+        if (config == null)
+            _model = new PlayerModel();
+        else
+            _model = new PlayerModel(config);
 
-        model.energyOut += OnEnergyOut;
+        _model.Energy.Depleted += OnEnergyDepleted;
+        _model.Energy.Changed += OnEnergyChangedInternal;
+
+        _roundController.roundStarted += OnRoundStarted;
+        _roundController.roundEnd += StopEnergyDrain;
+        _roundController.shockOccurred += HandlePlayerError;
     }
 
     private void OnDestroy()
     {
-        if (model != null)
-            model.energyOut -= OnEnergyOut;
+        if (_model != null)
+        {
+            _model.Energy.Depleted -= OnEnergyDepleted;
+            _model.Energy.Changed -= OnEnergyChangedInternal;
+        }
+
+        _roundController.roundStarted -= OnRoundStarted;
+        _roundController.roundEnd -= StopEnergyDrain;
+        _roundController.shockOccurred -= HandlePlayerError;
     }
 
     private void Update()
     {
-        if (model == null)
-            return;
-
-        if (_energyDraining)
-            model.TickEnergy(Time.deltaTime);
-
-        debugEnergy = model.currentEnegry;
-        debugEnergyDownSpeed = model.CurrentEnergyDownSpeed;
-        debugShakeAmplitude = model.CurrentShakeAmplitude;
-        debugShakeSpeed = model.CurrentShakeSpeed;
-        debugLowEnergyShakeFactor = model.CurrentLowEnergyShakeFactor;
+        if (_isEnergyDraining)
+        {
+            _model.Tick(Time.deltaTime);
+        }
     }
 
-    // Начало раунда: полная энергия и запуск её снижения.
-    // Штраф за прошлые ошибки сохраняется — см. PlayerModel.RefillEnergy.
-    public void BeginRound()
+    // --- управление состоянием ----
+
+    public void OnRoundStarted(RoundModel model)
     {
-        if (model == null)
-            return;
-
-        model.RefillEnergy();
-        _energyDraining = true;
+        AddRoundShake(model.shakeAmplitudeStep, model.shakeSpeedStep);
+        StartEnergyDrain();
     }
 
-    // Конец раунда: энергия больше не тратится (экран результатов, меню и т.п.).
-    public void EndRound()
+    public void StartEnergyDrain()
     {
-        _energyDraining = false;
+        _model.Energy.Refill();
+        _isEnergyDraining = true;
     }
 
-    // Ошибка игрока: энергия возвращается к максимуму, скорость снижения растёт,
-    // а тряска мыши усиливается кратно.
-    public void HandleFail()
-    {
-        model?.HandleFail();
-        model?.HandleShock();
-    }
+    public void StopEnergyDrain() => _isEnergyDraining = false;
 
-    // Прибавка к тряске при старте нового раунда.
-    public void AddShake(float amplitude, float speed)
-    {
-        model?.AddShake(amplitude, speed);
-    }
+    // ---- реакции на действие ---
 
-    // Удар током: тряска мыши усиливается кратно (см. PlayerModel.HandleShock).
-    public void HandleShock()
-    {
-        model?.HandleShock();
-    }
+    public void HandlePlayerError() => _model.ProcessFail();
 
-    // Полный сброс прогресса игрока (новая игра).
+    public void HandlePlayerShock() => _model.Shake.HandleShock();
+
+    public void AddRoundShake(float amplitude, float speed) => _model.Shake.AddRoundShake(amplitude, speed);
+
     public void ResetProgress()
     {
-        model?.ResetEnergy();
-        model?.ResetShake();
+        _model.ResetAll();
+        _isEnergyDraining = false;
     }
 
-    private void OnEnergyOut()
-    {
-        energyOut?.Invoke();
-    }
+    // --- прокси-события для UI ---
+
+    private void OnEnergyDepleted() => EnergyOut?.Invoke();
+
+    private void OnEnergyChangedInternal(int currentEnergy) => EnergyChanged?.Invoke();
 }

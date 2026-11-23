@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f9d3b0e180d7df4e8c797f270b42645, type: 3}
+  m_Name: PlayerConfig
+  m_EditorClassIdentifier: 
+  energyCapacity: 100
+  baseEnergyDownSpeed: 1
+  failMultiplyStep: 1
+  defaultShakeSpeed: 0
+  defaultShakeAmplitude: 0
+  shockShakeMultiplier: 1.5
+  shockShakeMinAmplitude: 0.3
+  shockShakeMinSpeed: 0.5
+  lowEnergyShakeThreshold: 0.3
+  lowEnergyShakeMaxMultiplier: 3
+  lowEnergyShakeMinAmplitude: 0.2
+  lowEnergyShakeMinSpeed: 0.3
+  defaultScoreMultiply: 1
+  maxAttempts: 3

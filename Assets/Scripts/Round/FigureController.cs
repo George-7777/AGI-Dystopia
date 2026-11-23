@@ -20,11 +20,11 @@ public class FigureController : MonoBehaviour
     [SerializeField] private List<FigureReference> figureReferences = new List<FigureReference>();
     private Dictionary<Form, GameObject> _figureReferences = new Dictionary<Form, GameObject>();
     
-    private Screen screen;
+    private GameScreen screen;
 
     void Awake()
     {
-        screen = GetComponentInParent<Screen>();
+        screen = GetComponentInParent<GameScreen>();
 
         foreach (var figureReference in figureReferences)
         {
