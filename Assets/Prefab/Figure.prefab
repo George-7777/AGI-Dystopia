@@ -1900,12 +1900,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc517d7d1323d2a4dba30fe88aeea08e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  specialFigure: 0
+  _specialFigure: 0
   _figureModel:
-    Form: 2
+    form: 2
     position: {x: 45, y: 45}
     color: {r: 1, g: 0, b: 0, a: 0}
-  figureReferences:
+  _figureReferences:
   - form: 0
     model: {fileID: 511024879075668207}
   - form: 1

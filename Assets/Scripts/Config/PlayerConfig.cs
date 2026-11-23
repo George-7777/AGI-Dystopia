@@ -3,31 +3,37 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "PlayerConfig", menuName = "Config/Player")]
 public class PlayerConfig : ScriptableObject
 {
-    [Header("Энергия")]
-    [Tooltip("Максимальный запас энергии")]
+    [Header("Р­РЅРµСЂРіРёСЏ")]
+    [Tooltip("РњР°РєСЃРёРјР°Р»СЊРЅС‹Р№ Р·Р°РїР°СЃ СЌРЅРµСЂРіРёРё")]
     public int energyCapacity = 100;
-    [Tooltip("Базовая скорость падения энергии (в секунду)")]
+    [Tooltip("Р‘Р°Р·РѕРІР°СЏ СЃРєРѕСЂРѕСЃС‚СЊ СЃРЅРёР¶РµРЅРёСЏ СЌРЅРµСЂРіРёРё (РІ СЃРµРєСѓРЅРґСѓ)")]
     public float baseEnergyDownSpeed = 1.0f;
-    [Tooltip("Насколько ускоряется падение за каждую ошибку")]
+    [Tooltip("РџСЂРёР±Р°РІРєР° Рє СЃРєРѕСЂРѕСЃС‚Рё СЃРЅРёР¶РµРЅРёСЏ СЌРЅРµСЂРіРёРё Р·Р° РєР°Р¶РґСѓСЋ РѕС€РёР±РєСѓ")]
     public float failMultiplyStep = 1.0f;
 
-    [Header("Тряска (Базовые статы)")]
+    [Header("РўСЂСЏСЃРєР° (Р±Р°Р·РѕРІР°СЏ)")]
     public float defaultShakeSpeed = 0f;
     public float defaultShakeAmplitude = 0f;
 
-    [Header("Тряска (Шок)")]
+    [Header("РўСЂСЏСЃРєР° (СѓРґР°СЂ С‚РѕРєРѕРј)")]
     public float shockShakeMultiplier = 1.5f;
     public float shockShakeMinAmplitude = 0.3f;
     public float shockShakeMinSpeed = 0.5f;
 
-    [Header("Тряска (Низкая энергия)")]
-    [Tooltip("Доля энергии, ниже которой тряска начинает усиливаться (0.3 = 30%)")]
+    [Header("РўСЂСЏСЃРєР° (РЅРёР·РєР°СЏ СЌРЅРµСЂРіРёСЏ)")]
+    [Tooltip("Р”РѕР»СЏ СЌРЅРµСЂРіРёРё, РЅРёР¶Рµ РєРѕС‚РѕСЂРѕР№ С‚СЂСЏСЃРєР° РЅР°С‡РёРЅР°РµС‚ СѓСЃРёР»РёРІР°С‚СЊСЃСЏ (0.3 = 30%)")]
     public float lowEnergyShakeThreshold = 0.3f;
     public float lowEnergyShakeMaxMultiplier = 3f;
     public float lowEnergyShakeMinAmplitude = 0.2f;
     public float lowEnergyShakeMinSpeed = 0.3f;
 
-    [Header("Валюта и Попытки")]
+    [Header("РўСЂСЏСЃРєР° (РЅРѕРІС‹Р№ СЂР°СѓРЅРґ)")]
+    public float roundShakeAmplitudeStep = 0.3f;
+    public float roundShakeSpeedStep = 0.5f;
+
+    [Header("Р’Р°Р»СЋС‚Р° Рё РїРѕРїС‹С‚РєРё")]
     public float defaultScoreMultiply = 1f;
-    public int maxAttempts = 3;
+    [Min(0)] public int minLevelReward = 1;
+    [Min(1)] public int maxLevelReward = 10;
+    [Min(1)] public int maxAttempts = 3;
 }

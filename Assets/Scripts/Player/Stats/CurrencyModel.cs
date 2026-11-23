@@ -5,36 +5,55 @@ public sealed class CurrencyModel
 {
     public Stat ScoreMultiplier = new() { BaseValue = 1f };
 
-    public int RoundBalls { get; private set; }
+    public int MinLevelReward { get; }
+    public int MaxLevelReward { get; }
+
+    public int RoundScore { get; private set; }
     public int TotalScore { get; private set; }
 
     public event Action Changed;
 
-    public CurrencyModel() { }
-    public CurrencyModel(float scoreMultiplier) => ScoreMultiplier.BaseValue = scoreMultiplier;
+    public CurrencyModel() : this(1f, 1, 10) { }
 
-    public void AddRoundBalls(int amount)
+    public CurrencyModel(float scoreMultiplier, int minLevelReward = 1, int maxLevelReward = 10)
     {
-        RoundBalls += amount;
+        ScoreMultiplier.BaseValue = scoreMultiplier;
+        MinLevelReward = Mathf.Max(0, minLevelReward);
+        MaxLevelReward = Mathf.Max(MinLevelReward, maxLevelReward);
+    }
+
+    // Чем больше времени осталось на уровне, тем выше награда.
+    public void AddLevelReward(float remainingTimeFraction)
+    {
+        float fraction = Mathf.Clamp01(remainingTimeFraction);
+        int reward = Mathf.RoundToInt(Mathf.Lerp(MinLevelReward, MaxLevelReward, fraction));
+
+        if (reward > 0)
+            AddToRoundScore(reward);
+    }
+
+    private void AddToRoundScore(int amount)
+    {
+        if (amount == 0)
+            return;
+
+        RoundScore += amount;
         Changed?.Invoke();
     }
 
-    public void LevelSuccess()
-    {
-        AddRoundBalls(1);
-    }
-
+    // Переносит счет раунда в общий счет с учетом множителя.
     public void CommitRound()
     {
-        TotalScore += Mathf.RoundToInt(RoundBalls * ScoreMultiplier.Value);
-        RoundBalls = 0;
+        TotalScore += Mathf.RoundToInt(RoundScore * ScoreMultiplier.Value);
+        RoundScore = 0;
         Changed?.Invoke();
     }
 
     public void Reset()
     {
-        RoundBalls = 0;
+        RoundScore = 0;
         TotalScore = 0;
         ScoreMultiplier.RemoveAllSource();
+        Changed?.Invoke();
     }
 }

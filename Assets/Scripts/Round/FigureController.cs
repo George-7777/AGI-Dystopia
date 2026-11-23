@@ -1,68 +1,87 @@
 using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 [Serializable]
-public class FigureReference
+public sealed class FigureReference
 {
     public Form form;
     public GameObject model;
 }
 
-public class FigureController : MonoBehaviour
+// отображение фигуры: выбор модели по форме, цвет и событие касания
+public sealed class FigureController : MonoBehaviour
 {
-    public event Action<FigureModel> figureClicked;
-
-    [SerializeField] private bool specialFigure = false;
+    [SerializeField] private bool _specialFigure;
     [SerializeField] private FigureModel _figureModel;
+    [SerializeField] private List<FigureReference> _figureReferences = new();
 
-    [SerializeField] private List<FigureReference> figureReferences = new List<FigureReference>();
-    private Dictionary<Form, GameObject> _figureReferences = new Dictionary<Form, GameObject>();
-    
-    private GameScreen screen;
+    private readonly Dictionary<Form, GameObject> _references = new();
+    private GameScreen _screen;
+    private GameObject _activeModel;
 
-    void Awake()
+    public FigureModel Model => _figureModel;
+
+    public event Action<FigureModel> Touched;
+
+    private void Awake()
     {
-        screen = GetComponentInParent<GameScreen>();
+        _screen = GetComponentInParent<GameScreen>();
 
-        foreach (var figureReference in figureReferences)
+        for (int i = 0; i < _figureReferences.Count; i++)
         {
-            figureReference.model.SetActive(false);
-            _figureReferences[figureReference.form] = figureReference.model;
+            FigureReference reference = _figureReferences[i];
+            if (reference?.model == null)
+                continue;
+
+            reference.model.SetActive(false);
+            _references[reference.form] = reference.model;
         }
+    }
+
+    private void Start()
+    {
+        if (_specialFigure && _figureModel != null)
+            InitFigure();
     }
 
     public void SetModel(FigureModel figureModel)
     {
         _figureModel = figureModel;
-        InitFigure();
-    }
-
-    public void InitFigure()
-    {
-        transform.position = screen.GetFigureLocation(_figureModel.position);
-
-        _figureReferences[_figureModel.Form].SetActive(true);
-        Renderer rendererObj = _figureReferences[_figureModel.Form].GetComponent<Renderer>();
-        if (rendererObj != null)
-        {
-            rendererObj.material.color = _figureModel.color;
-        }
-    }
-
-    void Start()
-    {
-        if (specialFigure)
+        if (_figureModel != null)
             InitFigure();
+    }
+
+    private void InitFigure()
+    {
+        if (_figureModel == null)
+            return;
+
+        if (_screen == null)
+            _screen = GetComponentInParent<GameScreen>();
+
+        if (_screen != null)
+            transform.position = _screen.GetFigureLocation(_figureModel.position);
+
+        if (!_references.TryGetValue(_figureModel.form, out GameObject model) || model == null)
+        {
+            Debug.LogError($"[Figure] Нет модели для формы {_figureModel.form}", this);
+            return;
+        }
+
+        if (_activeModel != null)
+            _activeModel.SetActive(false);
+
+        _activeModel = model;
+        _activeModel.SetActive(true);
+
+        if (_activeModel.TryGetComponent(out Renderer rendererObj))
+            rendererObj.material.color = _figureModel.color;
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        print("[FigureController]: touch by " + other.tag);
         if (other.CompareTag("Cursor"))
-        {
-            figureClicked.Invoke(_figureModel);
-        }
+            Touched?.Invoke(_figureModel);
     }
 }

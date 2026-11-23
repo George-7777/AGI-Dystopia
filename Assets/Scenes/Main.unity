@@ -378,20 +378,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   model:
-    countLevel: 10
-    garantedLevels: []
-    withColors: 1
-    withForms: 1
-    withAnd: 1
-    withOr: 1
-    countNotMax: 5
-    timeMin: 11
-    timeMax: 12
+    levelCount: 10
+    generation:
+      withForms: 1
+      withColors: 1
+      withAnd: 1
+      withOr: 1
+      maxNegations: 5
+      orConditionCount: 2
+      timeMin: 11
+      timeMax: 12
+      figureCount: 3
+      allowedForms: []
+      allowedColors: []
     interval: 0.5
-    shakeAmplitudeStep: 0.3
-    shakeSpeedStep: 0.5
-    allowedForms: 
-    allowedColors: []
+  guaranteedLevels: []
   levelReference: {fileID: 573323833}
   levelParent: {fileID: 174682430}
   startOnStart: 1
@@ -1184,10 +1185,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 512ac7e584993324bb30b33521029536, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _currentLevel:
-    figures: []
-    time: 1
-    _conditionsList: []
+  _level:
+    conditions: []
+    duration: 1
+  _predefinedFigures: []
   screen: {fileID: 174682431}
   _figureTemplate: {fileID: 5176835721643687742, guid: 5070ba866d88ee44d9ef3647f7a39804, type: 3}
   debugTimeLeft: 0
@@ -1236,7 +1237,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   config: {fileID: 11400000, guid: bc4328c2bd276f94cb154df1611ef08e, type: 2}
-  _roundController: {fileID: 174682432}
+  roundController: {fileID: 174682432}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1994,6 +1995,8 @@ GameObject:
   - component: {fileID: 1686343841}
   - component: {fileID: 1686343840}
   - component: {fileID: 1686343839}
+  - component: {fileID: 1686343843}
+  - component: {fileID: 1686343844}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -2085,6 +2088,38 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1686343843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1686343838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9277072505af46a09d98f1272ad12ef0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 771200003}
+  roundScoreText: {fileID: 0}
+  totalScoreText: {fileID: 0}
+  roundScoreFormat: "\u0420\u0410\u0423\u041D\u0414: {0}"
+  totalScoreFormat: "\u0412\u0421\u0415\u0413\u041E: {0}"
+--- !u!114 &1686343844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1686343838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee10bf354ea24d22b987c72bc476a558, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 771200003}
+  attemptsText: {fileID: 0}
+  format: "\u041F\u041E\u041F\u042B\u0422\u041A\u0418: {0} / {1}"
 --- !u!1 &1707465897
 GameObject:
   m_ObjectHideFlags: 0

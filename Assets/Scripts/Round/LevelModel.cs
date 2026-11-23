@@ -2,141 +2,93 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-[Serializable]
-public class Condition
+public enum LevelTickResult
 {
-    public enum ConditionType
-    {
-        Form, Color, All, Nothing
-    }
-
-    public ConditionType Type = ConditionType.Nothing;
-
-    public bool invertForm = false;
-    public int countNotForm;
-    public Form form;
-
-    public bool invertColor = false;
-    public int countNotColor;
-    public Color color;
-
-    public bool Matches(FigureModel figure)
-    {
-        bool formMatch = invertForm ? figure.Form != form : figure.Form == form;
-        bool colorMatch = invertColor ? figure.color != color : figure.color == color;
-
-        switch (Type)
-        {
-            case ConditionType.Form:
-                return formMatch;
-            case ConditionType.Color:
-                return colorMatch;
-            case ConditionType.All:
-                return formMatch && colorMatch;
-            case ConditionType.Nothing:
-                return true;
-            default:
-                return false;
-        }
-    }
+    None,
+    TimedOut
 }
 
-[Serializable]
-public class LevelModel
+public enum LevelHoverResult
 {
-    public Action<List<Condition>> conditionsChange;
-    public Action<FigureModel> figureMatched;
-    public Action<FigureModel> fail;
-    public Action timeout; // истёк таймер уровня
+    Ignored,
+    Matched,
+    Mismatched
+}
 
-    public List<GameObject> figures = new();
-    public float time = 1.0f;
+// Состояние одного уровня: условия, таймер и однократное разрешение наведения.
+// Модель не знает ни о GameObjects, ни о UI.
+[Serializable]
+public sealed class LevelModel
+{
+    [SerializeField] private List<Condition> conditions = new();
+    [SerializeField, Min(0f)] private float duration = 10f;
 
-    public bool isCompleted { get; private set; } // защита от повторных наводок после успешной
+    private float _timeLeft;
 
-    // --- Таймер уровня ---
-    public bool isTimerRunning { get; private set; }
-    public float timeLeft { get; private set; } // сколько секунд осталось до истечения
+    public IReadOnlyList<Condition> Conditions => conditions;
+    public float Duration => duration;
+    public float TimeLeft => _timeLeft;
+    public bool IsTimerRunning { get; private set; }
+    public bool IsResolved { get; private set; }
 
-    // Таймер запускается от начала уровня.
+    public float RemainingFraction =>
+        duration <= 0f ? 0f : Mathf.Clamp01(_timeLeft / duration);
+
+    public void Configure(IEnumerable<Condition> levelConditions, float levelDuration)
+    {
+        conditions = new List<Condition>(levelConditions ?? System.Array.Empty<Condition>());
+        duration = Mathf.Max(0f, levelDuration);
+        _timeLeft = duration;
+        IsTimerRunning = false;
+        IsResolved = false;
+    }
+
     public void StartTimer()
     {
-        timeLeft = Mathf.Max(0f, time);
-        isTimerRunning = timeLeft > 0f;
-        Debug.Log("[Level]: Таймер запущен, осталось секунд: " + timeLeft.ToString("0.##"));
-    }
-
-    // Таймер останавливается при figureMatched и fail.
-    public void StopTimer()
-    {
-        if (!isTimerRunning)
+        if (IsResolved)
             return;
 
-        isTimerRunning = false;
-        Debug.Log("[Level]: Таймер остановлен, осталось секунд: " + timeLeft.ToString("0.##"));
+        _timeLeft = duration;
+        IsTimerRunning = true;
     }
 
-    // Тик таймера, вызывается из LevelController.Update.
-    public void Tick(float deltaTime)
+    public LevelTickResult Tick(float deltaTime)
     {
-        if (!isTimerRunning)
-            return;
+        if (!IsTimerRunning || IsResolved || deltaTime <= 0f)
+            return LevelTickResult.None;
 
-        timeLeft -= deltaTime;
-        if (timeLeft <= 0f)
-        {
-            timeLeft = 0f;
-            isTimerRunning = false;
-            Debug.Log("[Level]: Время уровня истекло");
-            timeout?.Invoke();
-        }
+        _timeLeft -= deltaTime;
+        if (_timeLeft > 0f)
+            return LevelTickResult.None;
+
+        _timeLeft = 0f;
+        IsTimerRunning = false;
+        IsResolved = true;
+        return LevelTickResult.TimedOut;
     }
 
-    // Подходит ли фигура хотя бы под одно из условий уровня.
-    public bool MatchesAnyCondition(FigureModel figureModel)
+    public LevelHoverResult HandleHover(FigureModel figure)
     {
-        if (figureModel == null || _conditionsList == null)
+        if (figure == null || IsResolved || !IsTimerRunning)
+            return LevelHoverResult.Ignored;
+
+        IsResolved = true;
+        IsTimerRunning = false;
+        return MatchesAny(figure) ? LevelHoverResult.Matched : LevelHoverResult.Mismatched;
+    }
+
+    public bool MatchesAny(FigureModel figure)
+    {
+        if (figure == null || conditions == null)
             return false;
 
-        foreach (Condition condition in _conditionsList)
-            if (condition != null && condition.Matches(figureModel))
+        for (int i = 0; i < conditions.Count; i++)
+        {
+            Condition condition = conditions[i];
+            if (condition != null && condition.Matches(figure))
                 return true;
+        }
 
         return false;
-    }
-
-    // Наведение курсора на фигуру: проверяем условия и уведомляем о результате.
-    public void OnFigureHovered(FigureModel figureModel)
-    {
-        if (isCompleted || figureModel == null)
-            return;
-
-        if (MatchesAnyCondition(figureModel))
-        {
-            isCompleted = true;
-            StopTimer(); // figureMatched — останавливаем таймер
-            figureMatched?.Invoke(figureModel);
-        }
-        else
-        {
-            // TODO: временный вывод для теста события fail — потом убрать
-            Debug.Log("[Level]: Игрок допустил ошибку");
-            StopTimer(); // fail — останавливаем таймер
-            fail?.Invoke(figureModel);
-        }
-    }
-
-    [SerializeField] private List<Condition> _conditionsList = new(); // если хоть что-то выполняется, то все хорошо для игрока
-    public List<Condition> conditionsList
-    {
-        get
-        {
-            return _conditionsList;
-        }
-        set
-        {
-            _conditionsList = value;
-            conditionsChange?.Invoke(_conditionsList);
-        }
     }
 }

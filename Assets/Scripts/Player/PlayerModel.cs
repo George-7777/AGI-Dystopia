@@ -17,7 +17,7 @@ public sealed class PlayerModel
     {
         Energy = new EnergyModel(config);
         Shake = new ShakeModel(config, Energy);
-        Currency = new CurrencyModel(config.defaultScoreMultiply);
+        Currency = new CurrencyModel(config.defaultScoreMultiply, config.minLevelReward, config.maxLevelReward);
         Attempts = new AttemptsModel(config.maxAttempts);
     }
 
@@ -25,6 +25,21 @@ public sealed class PlayerModel
     {
         Energy.HandleFail();
         Shake.HandleShock();
+    }
+
+    public void AddLevelReward(float remainingTimeFraction)
+    {
+        Currency.AddLevelReward(remainingTimeFraction);
+    }
+
+    public void CommitRoundScore()
+    {
+        Currency.CommitRound();
+    }
+
+    public bool SpendAttempt()
+    {
+        return Attempts.TrySpend();
     }
 
     public void Tick(float dt)

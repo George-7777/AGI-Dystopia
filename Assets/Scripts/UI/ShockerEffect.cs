@@ -48,13 +48,13 @@ public class ShockerEffect : MonoBehaviour
     private void OnEnable()
     {
         if (roundController != null)
-            roundController.shockOccurred += OnShockOccurred;
+            roundController.ShockOccurred += OnShockOccurred;
     }
 
     private void OnDisable()
     {
         if (roundController != null)
-            roundController.shockOccurred -= OnShockOccurred;
+            roundController.ShockOccurred -= OnShockOccurred;
     }
 
     private void OnShockOccurred()

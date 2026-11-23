@@ -1,36 +1,43 @@
 using System;
 using UnityEngine;
 
-public class PlayerController : MonoBehaviour
+public sealed class PlayerController : MonoBehaviour
 {
     [Header("Конфигурация")]
     [SerializeField] private PlayerConfig config;
 
-    [SerializeField] private PlayerModel _model;
+    [SerializeField] private RoundController roundController;
+
+    private PlayerModel _model;
 
     public PlayerModel Model => _model;
 
-    // события для view
     public event Action EnergyOut;
     public event Action EnergyChanged;
 
     private bool _isEnergyDraining;
-
-    [SerializeField] RoundController _roundController;
+    private float _roundShakeAmplitudeStep;
+    private float _roundShakeSpeedStep;
 
     private void Awake()
     {
-        if (config == null)
-            _model = new PlayerModel();
-        else
-            _model = new PlayerModel(config);
+        _model = config == null ? new PlayerModel() : new PlayerModel(config);
+        _roundShakeAmplitudeStep = config != null ? config.roundShakeAmplitudeStep : 0f;
+        _roundShakeSpeedStep = config != null ? config.roundShakeSpeedStep : 0f;
 
         _model.Energy.Depleted += OnEnergyDepleted;
         _model.Energy.Changed += OnEnergyChangedInternal;
 
-        _roundController.roundStarted += OnRoundStarted;
-        _roundController.roundEnd += StopEnergyDrain;
-        _roundController.shockOccurred += HandlePlayerError;
+        if (roundController != null)
+        {
+            roundController.RoundStarted += OnRoundStarted;
+            roundController.RoundEnded += OnRoundEnded;
+            roundController.ShockOccurred += HandlePlayerError;
+        }
+        else
+        {
+            Debug.LogWarning("[Player] Не назначен RoundController", this);
+        }
     }
 
     private void OnDestroy()
@@ -41,25 +48,29 @@ public class PlayerController : MonoBehaviour
             _model.Energy.Changed -= OnEnergyChangedInternal;
         }
 
-        _roundController.roundStarted -= OnRoundStarted;
-        _roundController.roundEnd -= StopEnergyDrain;
-        _roundController.shockOccurred -= HandlePlayerError;
+        if (roundController != null)
+        {
+            roundController.RoundStarted -= OnRoundStarted;
+            roundController.RoundEnded -= OnRoundEnded;
+            roundController.ShockOccurred -= HandlePlayerError;
+        }
     }
 
     private void Update()
     {
         if (_isEnergyDraining)
-        {
             _model.Tick(Time.deltaTime);
-        }
     }
 
-    // --- управление состоянием ----
-
-    public void OnRoundStarted(RoundModel model)
+    private void OnRoundStarted()
     {
-        AddRoundShake(model.shakeAmplitudeStep, model.shakeSpeedStep);
+        _model.Shake.AddRoundShake(_roundShakeAmplitudeStep, _roundShakeSpeedStep);
         StartEnergyDrain();
+    }
+
+    private void OnRoundEnded(RoundEndReason reason)
+    {
+        StopEnergyDrain();
     }
 
     public void StartEnergyDrain()
@@ -68,15 +79,30 @@ public class PlayerController : MonoBehaviour
         _isEnergyDraining = true;
     }
 
-    public void StopEnergyDrain() => _isEnergyDraining = false;
+    public void StopEnergyDrain()
+    {
+        _isEnergyDraining = false;
+    }
 
-    // ---- реакции на действие ---
+    public void HandlePlayerError()
+    {
+        _model.ProcessFail();
+    }
 
-    public void HandlePlayerError() => _model.ProcessFail();
+    public void AddLevelReward(float remainingTimeFraction)
+    {
+        _model.AddLevelReward(remainingTimeFraction);
+    }
 
-    public void HandlePlayerShock() => _model.Shake.HandleShock();
+    public void CommitRoundScore()
+    {
+        _model.CommitRoundScore();
+    }
 
-    public void AddRoundShake(float amplitude, float speed) => _model.Shake.AddRoundShake(amplitude, speed);
+    public void SpendAttempt()
+    {
+        _model.SpendAttempt();
+    }
 
     public void ResetProgress()
     {
@@ -84,9 +110,13 @@ public class PlayerController : MonoBehaviour
         _isEnergyDraining = false;
     }
 
-    // --- прокси-события для UI ---
+    private void OnEnergyDepleted()
+    {
+        EnergyOut?.Invoke();
+    }
 
-    private void OnEnergyDepleted() => EnergyOut?.Invoke();
-
-    private void OnEnergyChangedInternal(int currentEnergy) => EnergyChanged?.Invoke();
+    private void OnEnergyChangedInternal(int currentEnergy)
+    {
+        EnergyChanged?.Invoke();
+    }
 }

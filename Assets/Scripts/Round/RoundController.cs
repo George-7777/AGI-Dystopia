@@ -1,63 +1,66 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
-public class RoundController : MonoBehaviour
+public enum RoundEndReason
+{
+    Completed,
+    Mistake,
+    TimeExpired,
+    EnergyDepleted,
+    LevelSpawnFailed,
+    Stopped
+}
+
+public sealed class RoundController : MonoBehaviour
 {
     [SerializeField] private RoundModel model = new();
+    [SerializeField] private List<GuaranteedLevel> guaranteedLevels = new();
+
+    [Header("Шаблоны и сцена")]
     [SerializeField] private GameObject levelReference;
     [SerializeField] private Transform levelParent;
     [SerializeField] private bool startOnStart = true;
-    [SerializeField] private Pointer pointer; // курсор для телепорта после смены уровня
-    [SerializeField] private PlayerController player; // отдельная сущность игрока, живёт вне раунда
+
+    [Header("Зависимости")]
+    [SerializeField] private Pointer pointer;
+    [SerializeField] private PlayerController player;
 
     private LevelController _currentLevel;
-    private bool _energyOutHandled;
-    private Coroutine _levelStartRoutine; // отложенный запуск следующего уровня (перерыв interval)
+    private LevelFactory _levelFactory;
+    private Coroutine _levelStartRoutine;
+    private bool _roundActive;
 
-    public LevelController currentLevel => _currentLevel;
+    public LevelController CurrentLevel => _currentLevel;
     public RoundModel Model => model;
     public PlayerController Player => player;
 
-    public event Action<LevelController> levelStarted;
-    public event Action levelChanging;
-    public event Action levelFailed; // игрок навёл курсор не на ту фигуру
-    public event Action shockOccurred; // удар током (ошибка или истечение времени)
-    public event Action<RoundModel> roundStarted;
-    public event Action roundEnd;
+    public event Action<LevelController> LevelStarted;
+    public event Action LevelEnded;
+    public event Action ShockOccurred;
+    public event Action RoundStarted;
+    public event Action<RoundEndReason> RoundEnded;
 
     private void Awake()
     {
-        // Шаблоны уровней из сцены не должны быть активны/видны.
-        if (levelReference != null && levelReference.scene.IsValid())
-            levelReference.SetActive(false);
+        HideLevelTemplates();
 
-        if (model != null && model.garantedLevels != null)
-        {
-            foreach (GarantedLevel garantedLevel in model.garantedLevels)
-            {
-                if (garantedLevel != null && garantedLevel.level != null && garantedLevel.level.scene.IsValid())
-                    garantedLevel.level.SetActive(false);
-            }
-        }
+        model ??= new RoundModel();
+        ResolveDependencies();
 
-        if (model != null)
-            model.nextLevel += StartLevelWithDelay;
-
-        if (player == null)
-            player = FindFirstObjectByType<PlayerController>();
-        if (player == null)
-            Debug.LogWarning("[Round] На сцене не найден PlayerController");
-        else
+        if (player != null)
             player.EnergyOut += OnEnergyOut;
+        else
+            Debug.LogWarning("[Round] На сцене не найден PlayerController");
     }
 
     private void OnDestroy()
     {
-        if (model != null)
-            model.nextLevel -= StartLevelWithDelay;
         if (player != null)
             player.EnergyOut -= OnEnergyOut;
+
+        StopPendingLevelStart();
     }
 
     private void Start()
@@ -74,231 +77,199 @@ public class RoundController : MonoBehaviour
             return;
         }
 
-        // Первый уровень раунда стартует сразу, без перерыва.
-        StopPendingLevelStart();
+        if (_roundActive)
+            EndRound(RoundEndReason.Stopped);
 
+        StopPendingLevelStart();
+        CloseCurrentLevel();
+
+        _roundActive = true;
         model.Reset();
+        _levelFactory = new LevelFactory(levelReference, levelParent, guaranteedLevels, model.Generation);
 
-        _energyOutHandled = false;
-        roundStarted?.Invoke(model);
-
-        StartLevel(model.currentLevel);
+        Debug.Log("[Round] Раунд запущен");
+        RoundStarted?.Invoke();
+        OpenLevel(model.CurrentLevelNumber);
     }
 
-    // Вызов переводит раунд на следующий уровень.
-    public void NextLevel()
+    public void StopRound()
     {
-        if (model == null)
-            return;
-
-        model.NextLevel(); // запуск уровня уже подписан на перерыв interval
+        EndRound(RoundEndReason.Stopped);
     }
 
-    // Запускает уровень после перерыва interval — небольшой паузы перед появлением новых фигур.
-    private void StartLevelWithDelay(int index)
+    private void OpenLevel(int levelNumber)
     {
-        levelChanging?.Invoke();
-        float delay = model != null ? Mathf.Max(0f, model.interval) : 0f;
-
-        StopPendingLevelStart();
-
-        if (delay <= 0f)
+        LevelController level = _levelFactory?.Spawn(levelNumber);
+        if (level == null)
         {
-            StartLevel(index);
+            EndRound(RoundEndReason.LevelSpawnFailed);
             return;
         }
 
-        _levelStartRoutine = StartCoroutine(StartLevelDelayed(index, delay));
+        _currentLevel = level;
+        level.FigureMatched += OnFigureMatched;
+        level.FigureMismatched += OnFigureMismatched;
+        level.TimeExpired += OnTimeExpired;
+
+        Debug.Log($"[Round] Уровень {levelNumber} запущен");
+        LevelStarted?.Invoke(level);
     }
 
-    private IEnumerator StartLevelDelayed(int index, float delay)
+    private void OnFigureMatched(FigureModel figure)
     {
-        ClearLevel();
+        if (!CanReactToLevelResult() || _currentLevel == null)
+            return;
+
+        player?.AddLevelReward(_currentLevel.Model.RemainingFraction);
+
+        if (!model.TryAdvanceLevel())
+        {
+            EndRound(RoundEndReason.Completed);
+            return;
+        }
+
+        CloseCurrentLevel();
         WarpCursor();
+        StartLevelWithDelay(model.CurrentLevelNumber);
+    }
+
+    private void OnFigureMismatched(FigureModel figure)
+    {
+        if (!CanReactToLevelResult())
+            return;
+
+        ShockOccurred?.Invoke();
+        EndRound(RoundEndReason.Mistake);
+    }
+
+    private void OnTimeExpired()
+    {
+        if (!CanReactToLevelResult())
+            return;
+
+        ShockOccurred?.Invoke();
+        EndRound(RoundEndReason.TimeExpired);
+    }
+
+    private void OnEnergyOut()
+    {
+        if (!_roundActive || model == null || model.IsRoundOver)
+            return;
+
+        EndRound(RoundEndReason.EnergyDepleted);
+    }
+
+    private bool CanReactToLevelResult()
+    {
+        return _roundActive && model != null && !model.IsRoundOver;
+    }
+
+    private void EndRound(RoundEndReason reason)
+    {
+        if (!_roundActive || model == null || model.IsRoundOver)
+            return;
+
+        _roundActive = false;
+        model.EndRound();
+
+        StopPendingLevelStart();
+        CloseCurrentLevel();
+
+        if (player != null)
+        {
+            player.CommitRoundScore();
+
+            if (reason == RoundEndReason.Mistake || reason == RoundEndReason.TimeExpired)
+                player.SpendAttempt();
+        }
+
+        Debug.Log($"[Round] Раунд завершён ({reason})");
+        RoundEnded?.Invoke(reason);
+    }
+
+    private void StartLevelWithDelay(int levelNumber)
+    {
+        StopPendingLevelStart();
+
+        float delay = model != null ? model.Interval : 0f;
+        if (delay <= 0f)
+        {
+            OpenLevel(levelNumber);
+            return;
+        }
+
+        _levelStartRoutine = StartCoroutine(OpenLevelAfterDelay(levelNumber, delay));
+    }
+
+    private IEnumerator OpenLevelAfterDelay(int levelNumber, float delay)
+    {
         yield return new WaitForSeconds(delay);
         _levelStartRoutine = null;
 
-        // Раунд мог быть прерван, пока шёл перерыв.
-        if (model == null || model.isRoundOver)
+        if (!_roundActive || model == null || model.IsRoundOver)
             yield break;
 
-        StartLevel(index);
+        OpenLevel(levelNumber);
     }
 
     private void StopPendingLevelStart()
     {
-        if (_levelStartRoutine != null)
-        {
-            StopCoroutine(_levelStartRoutine);
-            _levelStartRoutine = null;
-        }
-    }
-
-    public void StartLevel(int index)
-    {
-        LevelController newLevel = SpawnGarantedLevel(index);
-        if (newLevel == null)
-            newLevel = SpawnGeneratedLevel(index);
-
-        if (newLevel == null)
-        {
-            Debug.LogError("[Round] Не удалось запустить уровень " + index);
-            levelStarted?.Invoke(null);
+        if (_levelStartRoutine == null)
             return;
-        }
 
-        _currentLevel = newLevel;
-
-        if (newLevel.currentLevel != null)
-        {
-            newLevel.currentLevel.figureMatched += OnFigureMatched;
-            newLevel.currentLevel.fail += OnLevelFail;
-            newLevel.currentLevel.timeout += OnLevelTimeout;
-        }
-
-        Debug.Log("[Round] Уровень " + index + " запущен");
-        levelStarted?.Invoke(_currentLevel);
+        StopCoroutine(_levelStartRoutine);
+        _levelStartRoutine = null;
     }
 
-    // После смены уровня возвращаем курсор мыши вниз экрана, чтобы он случайно не навёлся на новую фигуру.
+    private void CloseCurrentLevel()
+    {
+        if (_currentLevel == null)
+            return;
+
+        _currentLevel.FigureMatched -= OnFigureMatched;
+        _currentLevel.FigureMismatched -= OnFigureMismatched;
+        _currentLevel.TimeExpired -= OnTimeExpired;
+
+        _currentLevel.ClearLevel();
+        Destroy(_currentLevel.gameObject);
+        _currentLevel = null;
+
+        LevelEnded?.Invoke();
+    }
+
     private void WarpCursor()
     {
         if (pointer == null)
             pointer = FindFirstObjectByType<Pointer>();
 
-        if (pointer != null)
-            pointer.WarpToResetPosition();
+        pointer?.WarpToResetPosition();
     }
 
-    // Игрок навёлся на подходящую фигуру — переходим к следующему уровню раунда.
-    private void OnFigureMatched(FigureModel figureModel)
+    private void ResolveDependencies()
     {
-        NextLevel();
+        if (pointer == null)
+            pointer = FindFirstObjectByType<Pointer>();
+
+        if (player == null)
+            player = FindFirstObjectByType<PlayerController>();
     }
 
-    // fail (наведение не на ту фигуру) — раунд завершается.
-    // Перед этим энергия возвращается к максимуму, а скорость её снижения
-    // увеличивается для следующего раунда (см. PlayerController.HandleFail).
-    private void OnLevelFail(FigureModel figureModel)
+    private void HideLevelTemplates()
     {
-        if (model == null || model.isRoundOver)
+        if (levelReference != null && levelReference.scene.IsValid())
+            levelReference.SetActive(false);
+
+        if (guaranteedLevels == null)
             return;
 
-        levelFailed?.Invoke();
-        shockOccurred?.Invoke();
-        EndRound("fail");
-    }
-
-    private void OnLevelTimeout()
-    {
-        if (model == null || model.isRoundOver)
-            return;
-
-        // fix
-        shockOccurred?.Invoke();
-        EndRound("timeout");
-    }
-
-    // Энергия на нуле — раунд завершается.
-    private void OnEnergyOut()
-    {
-        if (_energyOutHandled)
-            return;
-
-        _energyOutHandled = true;
-        EndRound("energyOut");
-    }
-
-    private void EndRound(string reason)
-    {
-        if (model != null && model.isRoundOver)
-            return;
-
-        Debug.Log("[Round]: Раунд завершён (" + reason + ")");
-        roundEnd?.Invoke();
-        StopPendingLevelStart();
-        ClearLevel();
-        if (model != null)
-            model.EndRound();
-    }
-
-    private LevelController SpawnGarantedLevel(int index)
-    {
-        GarantedLevel garantedLevel = model.GetGarantedLevel(index);
-        if (garantedLevel == null || garantedLevel.level == null)
-            return null;
-
-        LevelController controller = SpawnLevel(garantedLevel.level, index);
-        if (controller != null)
-            controller.StartLevel(); // гарантированные уровни уже настроены в инспекторе
-
-        return controller;
-    }
-
-    private LevelController SpawnGeneratedLevel(int index)
-    {
-        if (levelReference == null)
+        for (int i = 0; i < guaranteedLevels.Count; i++)
         {
-            Debug.LogError("[Round] Не назначен levelReference");
-            return null;
+            GameObject levelObject = guaranteedLevels[i]?.level != null
+                ? guaranteedLevels[i].level.gameObject
+                : null;
+
+            if (levelObject != null && levelObject.scene.IsValid())
+                levelObject.SetActive(false);
         }
-
-        LevelController controller = SpawnLevel(levelReference, index);
-        if (controller == null)
-            return null;
-
-        controller.StartLevelWithGeneration(
-            model.withColors,
-            model.withForms,
-            model.withAnd,
-            model.withOr,
-            model.countNotMax,
-            model.GetAllowedForms(),
-            model.GetAllowedColors(),
-            model.timeMin,
-            model.timeMax
-        );
-
-        return controller;
-    }
-
-    private LevelController SpawnLevel(GameObject reference, int index)
-    {
-        Transform parent = levelParent;
-        if (parent == null)
-            parent = reference.transform.parent;
-        if (parent == null)
-            parent = transform;
-
-        GameObject levelObject = Instantiate(reference, parent);
-        levelObject.name = reference.name + " (Level " + index + ")";
-        levelObject.SetActive(true);
-
-        LevelController controller = levelObject.GetComponent<LevelController>();
-        if (controller == null)
-        {
-            Debug.LogError("[Round] У levelReference нет LevelController: " + reference.name);
-            Destroy(levelObject);
-        }
-
-        return controller;
-    }
-
-    private void ClearLevel()
-    {
-        if (_currentLevel == null)
-            return;
-
-        // Отписываемся от событий уровня, чтобы старая модель не напоминала о себе.
-        if (_currentLevel.currentLevel != null)
-        {
-            _currentLevel.currentLevel.figureMatched -= OnFigureMatched;
-            _currentLevel.currentLevel.fail -= OnLevelFail;
-            _currentLevel.currentLevel.timeout -= OnLevelTimeout;
-        }
-
-        _currentLevel.ClearLevel();
-        Destroy(_currentLevel.gameObject);
-        _currentLevel = null;
     }
 }

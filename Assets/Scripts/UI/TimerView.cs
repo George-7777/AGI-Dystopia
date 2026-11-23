@@ -1,21 +1,27 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TimerView : MonoBehaviour
+// Показывает остаток времени текущего уровня.
+public sealed class TimerView : MonoBehaviour
 {
     [SerializeField] private RoundController roundController;
     [SerializeField] private Slider slider;
 
     [Header("Подсветка нехватки времени")]
-    [SerializeField] private Color barFillColor = new Color(0.2f, 0.85f, 0.3f);
+    [SerializeField] private Color barFillColor = new(0.2f, 0.85f, 0.3f);
     [SerializeField] private Color barLowTimeColor = Color.red;
-    [SerializeField, Range(0f, 1f)] private float lowTimeThreshold = 0.25f; // ниже этой доли времени полоска краснеет
+    [SerializeField, Range(0f, 1f)] private float lowTimeThreshold = 0.25f;
 
     private LevelModel _levelModel;
     private Image _fillImage;
 
     private void Awake()
     {
+        if (roundController == null)
+            roundController = GetComponentInParent<RoundController>();
+        if (roundController == null)
+            roundController = FindFirstObjectByType<RoundController>();
+
         if (roundController == null)
         {
             Debug.LogError($"[{name}] Не назначен RoundController!", this);
@@ -38,13 +44,8 @@ public class TimerView : MonoBehaviour
     {
         if (roundController != null)
         {
-            roundController.levelStarted += OnLevelStarted;
-
-            if (roundController.Model != null)
-            {
-                roundController.levelChanging += OnLevelCompleted;
-                roundController.levelStarted += OnLevelStarted;
-            }
+            roundController.LevelStarted += OnLevelStarted;
+            roundController.LevelEnded += OnLevelEnded;
         }
 
         Hide();
@@ -54,25 +55,26 @@ public class TimerView : MonoBehaviour
     {
         if (roundController != null)
         {
-            roundController.levelStarted -= OnLevelStarted;
-
-            if (roundController.Model != null)
-            {
-                roundController.levelChanging -= OnLevelCompleted;
-                roundController.levelStarted -= OnLevelStarted;
-            }
+            roundController.LevelStarted -= OnLevelStarted;
+            roundController.LevelEnded -= OnLevelEnded;
         }
     }
 
     private void Start()
     {
-        if (roundController != null && roundController.currentLevel != null)
-            OnLevelStarted(roundController.currentLevel);
+        if (roundController != null && roundController.CurrentLevel != null)
+            OnLevelStarted(roundController.CurrentLevel);
+    }
+
+    private void Update()
+    {
+        if (_levelModel != null && _levelModel.IsTimerRunning)
+            Refresh();
     }
 
     private void OnLevelStarted(LevelController level)
     {
-        _levelModel = level != null ? level.currentLevel : null;
+        _levelModel = level != null ? level.Model : null;
 
         if (_levelModel == null)
         {
@@ -84,16 +86,10 @@ public class TimerView : MonoBehaviour
         Refresh();
     }
 
-    private void OnLevelCompleted()
+    private void OnLevelEnded()
     {
         _levelModel = null;
         Hide();
-    }
-
-    private void Update()
-    {
-        if (_levelModel != null)
-            Refresh();
     }
 
     private void Refresh()
@@ -101,9 +97,7 @@ public class TimerView : MonoBehaviour
         if (slider == null || _levelModel == null)
             return;
 
-        float total = Mathf.Max(0.0001f, _levelModel.time);
-        float fraction = Mathf.Clamp01(_levelModel.timeLeft / total);
-
+        float fraction = _levelModel.RemainingFraction;
         slider.normalizedValue = fraction;
 
         if (_fillImage != null)

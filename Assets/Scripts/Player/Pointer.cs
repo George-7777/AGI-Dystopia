@@ -62,9 +62,6 @@ public class Pointer : MonoBehaviour
 
         _shakePhase += speed * TwoPi * Time.deltaTime;
 
-        print("[Debug]: " + _shakeModel.CurrentAmplitude);
-        print("[Debug]: " + _shakeModel.CurrentSpeed);
-
         return new Vector3(
             Mathf.Sin(_shakePhase),
             Mathf.Sin(_shakePhase * 1.7f + 0.9f),
