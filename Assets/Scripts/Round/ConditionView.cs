@@ -77,6 +77,11 @@ public sealed class ConditionView : MonoBehaviour
             Clear();
             return;
         }
+        if (_levelModel.CustomConditionText != string.Empty)
+        {
+            targetText.text = _levelModel.CustomConditionText;
+            return;
+        }
 
         targetText.text = BuildText(_levelModel.Conditions);
     }

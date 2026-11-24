@@ -16,16 +16,17 @@ public enum LevelHoverResult
 }
 
 // Состояние одного уровня: условия, таймер и однократное разрешение наведения.
-// Модель не знает ни о GameObjects, ни о UI.
 [Serializable]
 public sealed class LevelModel
 {
     [SerializeField] private List<Condition> conditions = new();
+    [SerializeField] private string customConditionText = string.Empty;
     [SerializeField, Min(0f)] private float duration = 10f;
 
     private float _timeLeft;
 
     public IReadOnlyList<Condition> Conditions => conditions;
+    public string CustomConditionText => customConditionText;
     public float Duration => duration;
     public float TimeLeft => _timeLeft;
     public bool IsTimerRunning { get; private set; }
