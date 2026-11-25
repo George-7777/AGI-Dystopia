@@ -24,11 +24,11 @@ public sealed class EnergyModel
 
     public EnergyModel(PlayerConfig config)
     {
-        Capacity.BaseValue = config.energyCapacity;
-        DrainSpeed.BaseValue = config.baseEnergyDownSpeed;
-        FailStep.BaseValue = config.failMultiplyStep;
+        Capacity.BaseValue = config.EnergyCapacity;
+        DrainSpeed.BaseValue = config.BaseEnergyDownSpeed;
+        FailStep.BaseValue = config.FailMultiplyStep;
 
-        Current = config.energyCapacity;
+        Current = config.EnergyCapacity;
     }
 
     public void Tick(float dt)

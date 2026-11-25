@@ -22,8 +22,8 @@ public sealed class PlayerController : MonoBehaviour
     private void Awake()
     {
         _model = config == null ? new PlayerModel() : new PlayerModel(config);
-        _roundShakeAmplitudeStep = config != null ? config.roundShakeAmplitudeStep : 0f;
-        _roundShakeSpeedStep = config != null ? config.roundShakeSpeedStep : 0f;
+        _roundShakeAmplitudeStep = config != null ? config.RoundShakeAmplitudeStep : 0f;
+        _roundShakeSpeedStep = config != null ? config.RoundShakeSpeedStep : 0f;
 
         _model.Energy.Depleted += OnEnergyDepleted;
         _model.Energy.Changed += OnEnergyChangedInternal;

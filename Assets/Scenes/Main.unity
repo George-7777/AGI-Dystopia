@@ -150,6 +150,7 @@ Transform:
   m_Children:
   - {fileID: 315993931}
   - {fileID: 183321786520240921}
+  - {fileID: 5788714160331892125}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &173349661
@@ -241,6 +242,9 @@ GameObject:
   - component: {fileID: 174682427}
   - component: {fileID: 174682431}
   - component: {fileID: 174682432}
+  - component: {fileID: 7182934056123456701}
+  - component: {fileID: 7182934056123456702}
+  - component: {fileID: 7182934056123456703}
   m_Layer: 0
   m_Name: Screen
   m_TagString: Untagged
@@ -378,7 +382,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   model:
-    levelCount: 10
+    levelCount: 3
     generation:
       withForms: 1
       withColors: 1
@@ -397,7 +401,7 @@ MonoBehaviour:
     level: {fileID: 232154917960838403, guid: c8aa9a7e0864aea4ba9d38a185d28f85, type: 3}
   levelReference: {fileID: 573323833}
   levelParent: {fileID: 174682430}
-  startOnStart: 1
+  startOnStart: 0
   pointer: {fileID: 0}
   player: {fileID: 771200003}
 --- !u!1001 &315993930
@@ -1189,6 +1193,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _level:
     conditions: []
+    customConditionText: 
     duration: 1
   _predefinedFigures: []
   screen: {fileID: 174682431}
@@ -2945,14 +2950,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6565813363256557351}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: 0.007, y: -2.7, z: -28.23}
-  m_LocalScale: {x: 0.2852655, y: 0.2852655, z: 0.2852655}
+  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
+  m_LocalPosition: {x: 0.007, y: -1.99, z: 1.3299999}
+  m_LocalScale: {x: 0.2852655, y: 0.28526548, z: 0.28526548}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1466823206190560153}
   - {fileID: 1597415428}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 11575722}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6565813363256557351
 GameObject:
@@ -2991,6 +2996,110 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &7182934056123456701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174682426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 897ac4e947df5b44c947c059f7776b80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  settings:
+    minTime: 10
+    maxTime: 20
+    itemCount: 3
+    itemVariants:
+    - Item: {fileID: 11400000, guid: d0f65e2b0dbe4fc6af79ff09603b0cfd, type: 2}
+      Weight: 1
+    - Item: {fileID: 11400000, guid: 7d0be8a5499d4a31bfd9b1cd28c181e1, type: 2}
+      Weight: 1
+  view: {fileID: 7182934056123456702}
+  player: {fileID: 771200003}
+  pointer: {fileID: 1106654839}
+--- !u!114 &7182934056123456702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174682426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4c93da646b07954f80141986beb2963, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  screen: {fileID: 174682431}
+  cardPrefab: {fileID: 9014104959270567282, guid: e5aa55d39117a7e41969be2966a5a2ee, type: 3}
+  cardSpacing: 4
+  horizontalMargin: 8
+  verticalMargin: 8
+  cardsVerticalCenter: 0.55
+  distanceFromScreen: 1
+  titleTopOffset: 10
+  timerTopOffset: 16
+  titleFontSize: 5
+  timerFontSize: 3
+  backgroundColor: {r: 0.06, g: 0.07, b: 0.1, a: 0.95}
+  soldBackgroundColor: {r: 0.16, g: 0.16, b: 0.16, a: 0.95}
+  fallbackFrameColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  fadedTextColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  priceColor: {r: 1, g: 0.85, b: 0.2, a: 1}
+  shopTitle: "\u041C\u0410\u0413\u0410\u0417\u0418\u041D"
+  timerFormat: "\u0414\u041E \u0417\u0410\u041A\u0420\u042B\u0422\u0418\u042F: {0:0.0}
+    \u0421"
+  priceFormat: "\u0426\u0415\u041D\u0410: {0}"
+  soldText: "\u041F\u0420\u041E\u0414\u0410\u041D\u041E"
+--- !u!114 &7182934056123456703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174682426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba8de9e1c0a439682473fe8022d472e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  model:
+    loops:
+    - name: "\u0426\u0438\u043A\u043B 1"
+      roundCount: 1
+      shopEnabled: 1
+      shopChance: 1
+      minRoundsBetweenShops: 1
+      videoChance: 0
+      nextLoopIndex: -1
+      roundOverrides:
+      - roundNumber: 1
+        forceVideo: 0
+        suppressVideo: 1
+        forceShop: 1
+        suppressShop: 0
+    - name: "\u0426\u0438\u043A\u043B 2"
+      roundCount: 1
+      shopEnabled: 1
+      shopChance: 1
+      minRoundsBetweenShops: 1
+      videoChance: 0
+      nextLoopIndex: -1
+      roundOverrides:
+      - roundNumber: 1
+        forceVideo: 0
+        suppressVideo: 1
+        forceShop: 1
+        suppressShop: 0
+  roundController: {fileID: 174682432}
+  shopController: {fileID: 7182934056123456701}
+  player: {fileID: 771200003}
+  videoStep: {fileID: 0}
+  lossStep: {fileID: 0}
+  startOnStart: 1
 --- !u!4 &7215895019522506488
 Transform:
   m_ObjectHideFlags: 0
@@ -3119,4 +3228,3 @@ SceneRoots:
   - {fileID: 834097411}
   - {fileID: 2015274539}
   - {fileID: 771200002}
-  - {fileID: 5788714160331892125}

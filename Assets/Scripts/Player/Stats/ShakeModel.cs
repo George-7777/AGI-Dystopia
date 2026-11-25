@@ -7,13 +7,13 @@ public sealed class ShakeModel
     public Stat Amplitude = new() { BaseValue = 0f };
     public Stat Speed = new() { BaseValue = 0f };
 
-    // баланс тряски. В игре пока нет прочих условий усиления/уменьшения тряски, поэтому позволительно это оставить в таком виде. 
-    // де-факто тряска меняется только от энергии и ударов током + предметы в магазине
-    // TODO: стоит разобрать этот момент после олимпиады
+    // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ. пїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ/пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ. 
+    // пїЅпїЅ-пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ + пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+    // TODO: пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     public float ShockMultiplier = 1.5f;
     public float ShockMinAmplitude = 0.3f;
     public float ShockMinSpeed = 0.5f;
-    public float LowEnergyThreshold = 0.3f; // процент энергии, после которого идет усиление тряски
+    public float LowEnergyThreshold = 0.3f; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
     public float LowEnergyMaxMultiplier = 3f;
     public float LowEnergyMinAmplitude = 0.2f;
     public float LowEnergyMinSpeed = 0.3f;
@@ -25,17 +25,17 @@ public sealed class ShakeModel
     {
         _energy = energy;
 
-        Amplitude.BaseValue = config.defaultShakeAmplitude;
-        Speed.BaseValue = config.defaultShakeSpeed;
+        Amplitude.BaseValue = config.DefaultShakeAmplitude;
+        Speed.BaseValue = config.DefaultShakeSpeed;
 
-        ShockMultiplier = config.shockShakeMultiplier;
-        ShockMinAmplitude = config.shockShakeMinAmplitude;
-        ShockMinSpeed = config.shockShakeMinSpeed;
+        ShockMultiplier = config.ShockShakeMultiplier;
+        ShockMinAmplitude = config.ShockShakeMinAmplitude;
+        ShockMinSpeed = config.ShockShakeMinSpeed;
 
         LowEnergyThreshold = config.lowEnergyShakeThreshold;
-        LowEnergyMaxMultiplier = config.lowEnergyShakeMaxMultiplier;
-        LowEnergyMinAmplitude = config.lowEnergyShakeMinAmplitude;
-        LowEnergyMinSpeed = config.lowEnergyShakeMinSpeed;
+        LowEnergyMaxMultiplier = config.LowEnergyShakeMaxMultiplier;
+        LowEnergyMinAmplitude = config.LowEnergyShakeMinAmplitude;
+        LowEnergyMinSpeed = config.LowEnergyShakeMinSpeed;
     }
 
     public float CurrentAmplitude => ApplyLowEnergy(Amplitude.Value, LowEnergyMinAmplitude);

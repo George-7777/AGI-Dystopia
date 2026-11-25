@@ -17,8 +17,8 @@ public sealed class PlayerModel
     {
         Energy = new EnergyModel(config);
         Shake = new ShakeModel(config, Energy);
-        Currency = new CurrencyModel(config.defaultScoreMultiply, config.minLevelReward, config.maxLevelReward);
-        Attempts = new AttemptsModel(config.maxAttempts);
+        Currency = new CurrencyModel(config.DefaultScoreMultiply, config.MinLevelReward, config.MaxLevelReward);
+        Attempts = new AttemptsModel(config.MaxAttempts);
     }
 
     public void ProcessFail()

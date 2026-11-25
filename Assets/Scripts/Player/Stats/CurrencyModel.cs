@@ -49,6 +49,23 @@ public sealed class CurrencyModel
         Changed?.Invoke();
     }
 
+    // Тратит накопленный общий счет. Счет раунда не затрагивается.
+    public bool TrySpend(int amount)
+    {
+        if (amount < 0)
+            return false;
+
+        if (amount == 0)
+            return true;
+
+        if (TotalScore < amount)
+            return false;
+
+        TotalScore -= amount;
+        Changed?.Invoke();
+        return true;
+    }
+
     public void Reset()
     {
         RoundScore = 0;
