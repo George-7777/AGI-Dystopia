@@ -2,38 +2,24 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Гарантированное или запрещённое событие для конкретного раунда внутри цикла.
-// Всё, что не задано здесь, генерируется по шансам из GameLoopDefinition.
-[Serializable]
-public sealed class GameLoopRoundOverride
-{
-    [Min(1)] public int roundNumber = 1;
-
-    [Header("Видео")]
-    public bool forceVideo;
-    public bool suppressVideo;
-
-    [Header("Магазин")]
-    public bool forceShop;
-    public bool suppressShop;
-}
-
-// Один цикл игры: сколько раундов, что происходит между ними и куда переходить дальше.
+// Один обычный игровой цикл: один раунд и опциональные шаги после его успеха.
 [Serializable]
 public sealed class GameLoopDefinition
 {
     [Header("Название")]
     public string name = "Цикл";
 
-    [Header("Раунды")]
-    [Min(1)] public int roundCount = 1;
+    [Header("Раунд")]
+    [Tooltip("Из этого конфига создаётся модель единственного раунда цикла.")]
+    public RoundConfig roundConfig = new();
 
-    [Header("Магазин между раундами")]
+    [Header("Магазин после успеха")]
     public bool shopEnabled = true;
     [Range(0f, 1f)] public float shopChance = 0.5f;
-    [Min(0)] public int minRoundsBetweenShops = 1;
+    [Tooltip("Из этого конфига случайно генерируется модель магазина.")]
+    public ShopGenerationSettings shopConfig = new();
 
-    [Header("Видео между раундами")]
+    [Header("Видео после магазина")]
     [Range(0f, 1f)] public float videoChance;
 
     [Header("Переход после цикла")]
@@ -41,25 +27,8 @@ public sealed class GameLoopDefinition
              "Любой другой индекс — сюжетное ответвление на конкретный цикл.")]
     public int nextLoopIndex = GameLoopModel.NextLoop;
 
-    [Header("Переопределения по раундам")]
-    public List<GameLoopRoundOverride> roundOverrides = new();
-
-    public int RoundCount => Mathf.Max(1, roundCount);
-
-    public GameLoopRoundOverride FindOverride(int roundNumber)
-    {
-        if (roundOverrides == null)
-            return null;
-
-        for (int i = 0; i < roundOverrides.Count; i++)
-        {
-            GameLoopRoundOverride entry = roundOverrides[i];
-            if (entry != null && entry.roundNumber == roundNumber)
-                return entry;
-        }
-
-        return null;
-    }
+    public RoundConfig RoundConfig => roundConfig ??= new RoundConfig();
+    public ShopGenerationSettings ShopConfig => shopConfig ??= new ShopGenerationSettings();
 }
 
 // Модель прохождения списка циклов. Не знает о сцене — только данные и переходы.
@@ -69,27 +38,47 @@ public sealed class GameLoopModel
     public const int NextLoop = -1;
     public const int EndGame = -2;
 
-    [SerializeField] private List<GameLoopDefinition> loops = new();
+    private static readonly IReadOnlyList<GameLoopDefinition> EmptyLoops =
+        Array.Empty<GameLoopDefinition>();
+
+    private readonly GameLoopConfig _config;
 
     private int _loopIndex = -1;
     private int _roundNumber;
     private bool _finished;
 
-    public IReadOnlyList<GameLoopDefinition> Loops => loops;
+    public GameLoopModel() : this(null)
+    {
+    }
+
+    public GameLoopModel(GameLoopConfig config)
+    {
+        _config = config;
+    }
+
+    public GameLoopConfig Config => _config;
+    public IReadOnlyList<GameLoopDefinition> Loops => _config != null ? _config.Loops : EmptyLoops;
     public GameLoopDefinition Current =>
-        _loopIndex >= 0 && loops != null && _loopIndex < loops.Count ? loops[_loopIndex] : null;
+        _loopIndex >= 0 && _loopIndex < Loops.Count ? Loops[_loopIndex] : null;
 
     public int CurrentLoopIndex => _loopIndex;
     public int CurrentRoundNumber => _roundNumber;
-    public int LoopCount => loops?.Count ?? 0;
+    public int LoopCount => Loops.Count;
     public bool IsRunning => !_finished && Current != null;
     public bool IsFinished => _finished;
+    public RoundConfig CurrentRoundConfig => Current?.RoundConfig;
+    public ShopGenerationSettings CurrentShopConfig => Current?.ShopConfig;
 
     public void Reset()
     {
         _loopIndex = -1;
         _roundNumber = 0;
         _finished = false;
+    }
+
+    public void Finish()
+    {
+        _finished = true;
     }
 
     // Начинает прохождение с первого цикла.
@@ -99,10 +88,10 @@ public sealed class GameLoopModel
         return BeginLoop(0);
     }
 
-    // Принудительно начинает указанный цикл с первого раунда.
+    // Принудительно начинает указанный цикл. Один цикл всегда содержит один раунд.
     public bool BeginLoop(int index)
     {
-        if (loops == null || index < 0 || index >= loops.Count)
+        if (index < 0 || index >= Loops.Count)
         {
             _finished = true;
             return false;
@@ -114,31 +103,16 @@ public sealed class GameLoopModel
         return true;
     }
 
-    // Переход к следующему раунду внутри текущего цикла.
-    // false — раунды цикла закончились.
-    public bool AdvanceRound()
-    {
-        GameLoopDefinition loop = Current;
-        if (loop == null || _roundNumber >= loop.RoundCount)
-            return false;
-
-        _roundNumber++;
-        return true;
-    }
-
-    // Есть ли ещё хотя бы один раунд (в текущем цикле или в следующем).
+    // Есть ли следующий цикл, а значит и следующий раунд.
     // Не меняет состояние модели.
-    public bool HasNextRound()
+    public bool HasNextLoop()
     {
         GameLoopDefinition loop = Current;
         if (loop == null)
             return false;
 
-        if (_roundNumber < loop.RoundCount)
-            return true;
-
         int target = ResolveNextLoopIndex(loop);
-        return loops != null && target >= 0 && target < loops.Count;
+        return target >= 0 && target < Loops.Count;
     }
 
     // Переход к следующему циклу по правилу nextLoopIndex.
@@ -153,7 +127,7 @@ public sealed class GameLoopModel
         }
 
         int target = ResolveNextLoopIndex(loop);
-        if (loops == null || target < 0 || target >= loops.Count)
+        if (target < 0 || target >= Loops.Count)
         {
             _loopIndex = -1;
             _roundNumber = 0;
@@ -162,7 +136,7 @@ public sealed class GameLoopModel
         }
 
         _loopIndex = target;
-        _roundNumber = 1;
+        _roundNumber++;
         return true;
     }
 

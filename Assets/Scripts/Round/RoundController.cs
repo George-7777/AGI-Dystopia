@@ -15,9 +15,6 @@ public enum RoundEndReason
 
 public sealed class RoundController : MonoBehaviour
 {
-    [SerializeField] private RoundModel model = new();
-    [SerializeField] private List<GuaranteedLevel> guaranteedLevels = new();
-
     [Header("Шаблоны и сцена")]
     [SerializeField] private GameObject levelReference;
     [SerializeField] private Transform levelParent;
@@ -31,9 +28,10 @@ public sealed class RoundController : MonoBehaviour
     private LevelFactory _levelFactory;
     private Coroutine _levelStartRoutine;
     private bool _roundActive;
+    private RoundModel _model;
 
     public LevelController CurrentLevel => _currentLevel;
-    public RoundModel Model => model;
+    public RoundModel Model => _model;
     public PlayerController Player => player;
 
     public event Action<LevelController> LevelStarted;
@@ -44,9 +42,9 @@ public sealed class RoundController : MonoBehaviour
 
     private void Awake()
     {
-        HideLevelTemplates();
+        _model = new RoundModel();
+        HideLevelTemplates(_model.GuaranteedLevels);
 
-        model ??= new RoundModel();
         ResolveDependencies();
 
         if (player != null)
@@ -71,11 +69,7 @@ public sealed class RoundController : MonoBehaviour
 
     public void StartRound()
     {
-        if (model == null)
-        {
-            Debug.LogError("[Round] Не назначена RoundModel");
-            return;
-        }
+        _model ??= new RoundModel();
 
         if (_roundActive)
             EndRound(RoundEndReason.Stopped);
@@ -84,12 +78,39 @@ public sealed class RoundController : MonoBehaviour
         CloseCurrentLevel();
 
         _roundActive = true;
-        model.Reset();
-        _levelFactory = new LevelFactory(levelReference, levelParent, guaranteedLevels, model.Generation);
+        _model.Reset();
+        _levelFactory = new LevelFactory(
+            levelReference,
+            levelParent,
+            _model.GuaranteedLevels,
+            _model.Generation);
 
         Debug.Log("[Round] Раунд запущен");
         RoundStarted?.Invoke();
-        OpenLevel(model.CurrentLevelNumber);
+        OpenLevel(_model.CurrentLevelNumber);
+    }
+
+    // Загружает конфиг в новую модель. Во время активного раунда конфиг не меняется,
+    // чтобы уже созданные уровни продолжали использовать согласованные настройки.
+    public void LoadConfig(RoundConfig config)
+    {
+        if (_roundActive)
+        {
+            Debug.LogWarning("[Round] Нельзя сменить конфиг во время активного раунда.", this);
+            return;
+        }
+
+        _model = new RoundModel(config);
+        HideLevelTemplates(_model.GuaranteedLevels);
+    }
+
+    public void StartRound(RoundConfig config)
+    {
+        if (_roundActive)
+            EndRound(RoundEndReason.Stopped);
+
+        LoadConfig(config);
+        StartRound();
     }
 
     public void StopRound()
@@ -122,7 +143,7 @@ public sealed class RoundController : MonoBehaviour
 
         player?.AddLevelReward(_currentLevel.Model.RemainingFraction);
 
-        if (!model.TryAdvanceLevel())
+        if (!_model.TryAdvanceLevel())
         {
             EndRound(RoundEndReason.Completed);
             return;
@@ -130,7 +151,7 @@ public sealed class RoundController : MonoBehaviour
 
         CloseCurrentLevel();
         WarpCursor();
-        StartLevelWithDelay(model.CurrentLevelNumber);
+        StartLevelWithDelay(_model.CurrentLevelNumber);
     }
 
     private void OnFigureMismatched(FigureModel figure)
@@ -153,7 +174,7 @@ public sealed class RoundController : MonoBehaviour
 
     private void OnEnergyOut()
     {
-        if (!_roundActive || model == null || model.IsRoundOver)
+        if (!_roundActive || _model == null || _model.IsRoundOver)
             return;
 
         EndRound(RoundEndReason.EnergyDepleted);
@@ -161,16 +182,16 @@ public sealed class RoundController : MonoBehaviour
 
     private bool CanReactToLevelResult()
     {
-        return _roundActive && model != null && !model.IsRoundOver;
+        return _roundActive && _model != null && !_model.IsRoundOver;
     }
 
     private void EndRound(RoundEndReason reason)
     {
-        if (!_roundActive || model == null || model.IsRoundOver)
+        if (!_roundActive || _model == null || _model.IsRoundOver)
             return;
 
         _roundActive = false;
-        model.EndRound();
+        _model.EndRound();
 
         StopPendingLevelStart();
         CloseCurrentLevel();
@@ -179,7 +200,9 @@ public sealed class RoundController : MonoBehaviour
         {
             player.CommitRoundScore();
 
-            if (reason == RoundEndReason.Mistake || reason == RoundEndReason.TimeExpired)
+            // Любое неуспешное завершение раунда расходует попытку до того,
+            // как GameLoopController проверит условие GameOver.
+            if (IsLoss(reason))
                 player.SpendAttempt();
         }
 
@@ -187,11 +210,16 @@ public sealed class RoundController : MonoBehaviour
         RoundEnded?.Invoke(reason);
     }
 
+    private static bool IsLoss(RoundEndReason reason)
+    {
+        return reason != RoundEndReason.Completed && reason != RoundEndReason.Stopped;
+    }
+
     private void StartLevelWithDelay(int levelNumber)
     {
         StopPendingLevelStart();
 
-        float delay = model != null ? model.Interval : 0f;
+        float delay = _model != null ? _model.Interval : 0f;
         if (delay <= 0f)
         {
             OpenLevel(levelNumber);
@@ -206,7 +234,7 @@ public sealed class RoundController : MonoBehaviour
         yield return new WaitForSeconds(delay);
         _levelStartRoutine = null;
 
-        if (!_roundActive || model == null || model.IsRoundOver)
+        if (!_roundActive || _model == null || _model.IsRoundOver)
             yield break;
 
         OpenLevel(levelNumber);
@@ -254,7 +282,7 @@ public sealed class RoundController : MonoBehaviour
             player = FindFirstObjectByType<PlayerController>();
     }
 
-    private void HideLevelTemplates()
+    private void HideLevelTemplates(IReadOnlyList<GuaranteedLevel> guaranteedLevels)
     {
         if (levelReference != null && levelReference.scene.IsValid())
             levelReference.SetActive(false);

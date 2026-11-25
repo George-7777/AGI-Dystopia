@@ -381,24 +381,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e5c251b9e6aaeb4987128329053948f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  model:
-    levelCount: 3
-    generation:
-      withForms: 1
-      withColors: 1
-      withAnd: 1
-      withOr: 1
-      maxNegations: 5
-      orConditionCount: 2
-      timeMin: 2
-      timeMax: 5
-      figureCount: 3
-      allowedForms: 
-      allowedColors: []
-    interval: 0.5
-  guaranteedLevels:
-  - levelNumber: 2
-    level: {fileID: 232154917960838403, guid: c8aa9a7e0864aea4ba9d38a185d28f85, type: 3}
   levelReference: {fileID: 573323833}
   levelParent: {fileID: 174682430}
   startOnStart: 0
@@ -3008,15 +2990,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 897ac4e947df5b44c947c059f7776b80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  settings:
-    minTime: 10
-    maxTime: 20
-    itemCount: 3
-    itemVariants:
-    - Item: {fileID: 11400000, guid: d0f65e2b0dbe4fc6af79ff09603b0cfd, type: 2}
-      Weight: 1
-    - Item: {fileID: 11400000, guid: 7d0be8a5499d4a31bfd9b1cd28c181e1, type: 2}
-      Weight: 1
   view: {fileID: 7182934056123456702}
   player: {fileID: 771200003}
   pointer: {fileID: 1106654839}
@@ -3066,34 +3039,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ba8de9e1c0a439682473fe8022d472e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  model:
-    loops:
-    - name: "\u0426\u0438\u043A\u043B 1"
-      roundCount: 1
-      shopEnabled: 1
-      shopChance: 1
-      minRoundsBetweenShops: 1
-      videoChance: 0
-      nextLoopIndex: -1
-      roundOverrides:
-      - roundNumber: 1
-        forceVideo: 0
-        suppressVideo: 1
-        forceShop: 1
-        suppressShop: 0
-    - name: "\u0426\u0438\u043A\u043B 2"
-      roundCount: 1
-      shopEnabled: 1
-      shopChance: 1
-      minRoundsBetweenShops: 1
-      videoChance: 0
-      nextLoopIndex: -1
-      roundOverrides:
-      - roundNumber: 1
-        forceVideo: 0
-        suppressVideo: 1
-        forceShop: 1
-        suppressShop: 0
+  config: {fileID: 11400000, guid: 3fe89bfeb40b4bbe8e525f084949667a, type: 2}
   roundController: {fileID: 174682432}
   shopController: {fileID: 7182934056123456701}
   player: {fileID: 771200003}
