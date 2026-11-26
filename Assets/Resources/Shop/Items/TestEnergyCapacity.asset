@@ -17,6 +17,6 @@ MonoBehaviour:
   _description: item.test_energy_capacity.description
   _illustration: {fileID: 0}
   _rarity: {fileID: 11400000, guid: e93ba6f9be1748b098bf1a6b83a11059, type: 2}
-  _modelPrefab: {fileID: 100100000, guid: 3102ebfb019ab2c46aff5c41ef98d1e1, type: 3}
+  _modelPrefab: {fileID: 919132149155446097, guid: 45510c4436257204a90ed585a54b14d8, type: 3}
   _basePrice: 1
   bonusCapacity: 25
