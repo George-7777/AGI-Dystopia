@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-// Тип антракта между раундами.
+// Тип антракта между игровыми циклами или перед повтором проигранного раунда.
 public enum IntermissionKind
 {
     Video,
@@ -24,7 +24,7 @@ public readonly struct IntermissionContext
     // Индекс текущего цикла в GameLoopModel.
     public int LoopIndex { get; }
 
-    // Номер раунда внутри цикла (1-based).
+    // Сквозной номер текущего раунда (1-based). Один цикл содержит один раунд.
     public int RoundNumber { get; }
 
     // Номер проигрыша по счёту (только для Kind == Loss).

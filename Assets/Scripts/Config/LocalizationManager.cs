@@ -28,6 +28,7 @@ public class LocalizationManager : MonoBehaviour
 
     public static string L(string id) => Instance.Get(id);
     public static string L(string id, params object[] args) => Instance.Get(id, args);
+    public static bool HasKey(string id) => Instance.ContainsKey(id);
 
     [Header("CSV")]
     [SerializeField] private string csvResourcePath = "Localization/Localization";
@@ -134,6 +135,11 @@ public class LocalizationManager : MonoBehaviour
         }
 
         OnLanguageChanged?.Invoke();
+    }
+
+    public bool ContainsKey(string id)
+    {
+        return _table != null && !string.IsNullOrEmpty(id) && _table.ContainsKey(id);
     }
 
     public string Get(string id)

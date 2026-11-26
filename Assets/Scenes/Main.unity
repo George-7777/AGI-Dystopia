@@ -430,24 +430,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e5c251b9e6aaeb4987128329053948f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  model:
-    levelCount: 3
-    generation:
-      withForms: 1
-      withColors: 1
-      withAnd: 1
-      withOr: 1
-      maxNegations: 5
-      orConditionCount: 2
-      timeMin: 2
-      timeMax: 5
-      figureCount: 3
-      allowedForms: 
-      allowedColors: []
-    interval: 0.5
-  guaranteedLevels:
-  - levelNumber: 2
-    level: {fileID: 232154917960838403, guid: c8aa9a7e0864aea4ba9d38a185d28f85, type: 3}
   levelReference: {fileID: 573323833}
   levelParent: {fileID: 174682430}
   startOnStart: 0
@@ -1028,7 +1010,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0442\u0435\u0441\u0442\u043E\u0432\u044B\u0439 \u0442\u0435\u043A\u0441\u0442"
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1294,6 +1276,124 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   config: {fileID: 11400000, guid: bc4328c2bd276f94cb154df1611ef08e, type: 2}
   roundController: {fileID: 174682432}
+--- !u!1 &771200301
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 771200302}
+  - component: {fileID: 771200303}
+  - component: {fileID: 771200304}
+  m_Layer: 0
+  m_Name: Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &771200302
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771200301}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &771200303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771200301}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d04e7d1af644bd45af50a7e565a027e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundLibrary: {fileID: 11400000, guid: 56c56d830e6a44f3ad043575354b602e, type: 2}
+  roundController: {fileID: 174682432}
+  shockKey: sfx.shock
+  matchedKey: sfx.match
+  mismatchedKey: sfx.mismatch
+  audioSource: {fileID: 0}
+  volume: 1
+--- !u!114 &771200304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771200301}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa84234cf5c7296418725e0d65d88440, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundLibrary: {fileID: 11400000, guid: 56c56d830e6a44f3ad043575354b602e, type: 2}
+  firstSource: {fileID: 0}
+  secondSource: {fileID: 0}
+  volume: 0.73
+  defaultFadeDuration: 1
+--- !u!1 &832575517
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 832575519}
+  - component: {fileID: 832575518}
+  m_Layer: 0
+  m_Name: Global Volume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &832575518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 832575517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 10fc4df2da32a41aaa32d77bc913491c, type: 2}
+--- !u!4 &832575519
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 832575517}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &834097407
 GameObject:
   m_ObjectHideFlags: 0
@@ -1413,7 +1513,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 771200003}
   energyText: {fileID: 518103881}
-  energyFormat: "\u042D\u041D\u0415\u0420\u0413\u0418\u042F: {0} / {1}"
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   lowColor: {r: 1, g: 0.25, b: 0.2, a: 1}
   lowThreshold: 0.25
@@ -1431,8 +1530,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   roundController: {fileID: 174682432}
   shockText: {fileID: 1707465899}
-  message: "\u041F\u0420\u041E\u0418\u0417\u041E\u0428\u0415\u041B \u0423\u0414\u0410\u0420
-    \u0422\u041E\u041A\u041E\u041C"
   visibleDuration: 1
   fadeDuration: 0.35
   textSize: {x: 1200, y: 180}
@@ -2203,8 +2300,6 @@ MonoBehaviour:
   player: {fileID: 771200003}
   roundScoreText: {fileID: 0}
   totalScoreText: {fileID: 0}
-  roundScoreFormat: "\u0420\u0410\u0423\u041D\u0414: {0}"
-  totalScoreFormat: "\u0412\u0421\u0415\u0413\u041E: {0}"
 --- !u!114 &1686343844
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2219,7 +2314,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 771200003}
   attemptsText: {fileID: 0}
-  format: "\u041F\u041E\u041F\u042B\u0422\u041A\u0418: {0} / {1}"
 --- !u!1 &1707465897
 GameObject:
   m_ObjectHideFlags: 0
@@ -3278,15 +3372,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 897ac4e947df5b44c947c059f7776b80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  settings:
-    minTime: 10
-    maxTime: 20
-    itemCount: 3
-    itemVariants:
-    - Item: {fileID: 11400000, guid: d0f65e2b0dbe4fc6af79ff09603b0cfd, type: 2}
-      Weight: 1
-    - Item: {fileID: 11400000, guid: 7d0be8a5499d4a31bfd9b1cd28c181e1, type: 2}
-      Weight: 1
   view: {fileID: 7182934056123456702}
   player: {fileID: 771200003}
   pointer: {fileID: 1106654839}
@@ -3319,11 +3404,6 @@ MonoBehaviour:
   textColor: {r: 1, g: 1, b: 1, a: 1}
   fadedTextColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
   priceColor: {r: 1, g: 0.85, b: 0.2, a: 1}
-  shopTitle: "\u041C\u0410\u0413\u0410\u0417\u0418\u041D"
-  timerFormat: "\u0414\u041E \u0417\u0410\u041A\u0420\u042B\u0422\u0418\u042F: {0:0.0}
-    \u0421"
-  priceFormat: "\u0426\u0415\u041D\u0410: {0}"
-  soldText: "\u041F\u0420\u041E\u0414\u0410\u041D\u041E"
 --- !u!114 &7182934056123456703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3336,34 +3416,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ba8de9e1c0a439682473fe8022d472e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  model:
-    loops:
-    - name: "\u0426\u0438\u043A\u043B 1"
-      roundCount: 1
-      shopEnabled: 1
-      shopChance: 1
-      minRoundsBetweenShops: 1
-      videoChance: 0
-      nextLoopIndex: -1
-      roundOverrides:
-      - roundNumber: 1
-        forceVideo: 0
-        suppressVideo: 1
-        forceShop: 1
-        suppressShop: 0
-    - name: "\u0426\u0438\u043A\u043B 2"
-      roundCount: 1
-      shopEnabled: 1
-      shopChance: 1
-      minRoundsBetweenShops: 1
-      videoChance: 0
-      nextLoopIndex: -1
-      roundOverrides:
-      - roundNumber: 1
-        forceVideo: 0
-        suppressVideo: 1
-        forceShop: 1
-        suppressShop: 0
+  config: {fileID: 11400000, guid: 3fe89bfeb40b4bbe8e525f084949667a, type: 2}
   roundController: {fileID: 174682432}
   shopController: {fileID: 7182934056123456701}
   player: {fileID: 771200003}
@@ -3500,3 +3553,4 @@ SceneRoots:
   - {fileID: 1746333582}
   - {fileID: 16986435}
   - {fileID: 916031744}
+  - {fileID: 771200302}

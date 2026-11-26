@@ -4,13 +4,12 @@ using UnityEngine;
 // Показывает счет текущего раунда и общий счет за всю игру.
 public sealed class CurrencyView : MonoBehaviour
 {
+    private const string RoundScoreFormatKey = "ui.round_score";
+    private const string TotalScoreFormatKey = "ui.total_score";
+
     [SerializeField] private PlayerController player;
     [SerializeField] private TMP_Text roundScoreText;
     [SerializeField] private TMP_Text totalScoreText;
-
-    [Header("Формат")]
-    [SerializeField] private string roundScoreFormat = "РАУНД: {0}";
-    [SerializeField] private string totalScoreFormat = "ВСЕГО: {0}";
 
     private CurrencyModel _currency;
 
@@ -66,10 +65,10 @@ public sealed class CurrencyView : MonoBehaviour
             return;
 
         if (roundScoreText != null)
-            roundScoreText.text = string.Format(roundScoreFormat, _currency.RoundScore);
+            roundScoreText.text = LocalizationManager.L(RoundScoreFormatKey, _currency.RoundScore);
 
         if (totalScoreText != null)
-            totalScoreText.text = string.Format(totalScoreFormat, _currency.TotalScore);
+            totalScoreText.text = LocalizationManager.L(TotalScoreFormatKey, _currency.TotalScore);
     }
 
     private TMP_Text CreateLabel(

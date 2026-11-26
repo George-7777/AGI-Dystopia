@@ -5,11 +5,12 @@ using UnityEngine;
 // Если energyText не назначен в инспекторе, текст создаётся автоматически.
 public class StatsView : MonoBehaviour
 {
+    private const string EnergyFormatKey = "ui.energy";
+
     [SerializeField] private PlayerController player;
     [SerializeField] private TMP_Text energyText;
 
-    [Header("Формат")]
-    [SerializeField] private string energyFormat = "ЭНЕРГИЯ: {0} / {1}";
+    [Header("Цвета")]
     [SerializeField] private Color normalColor = Color.white;
     [SerializeField] private Color lowColor = new Color(1f, 0.25f, 0.2f);
     [SerializeField, Range(0f, 1f)] private float lowThreshold = 0.25f; // ниже этой доли энергия краснеет
@@ -27,7 +28,19 @@ public class StatsView : MonoBehaviour
         if (energyText == null)
             energyText = GetComponent<TMP_Text>();
 
-        player.EnergyChanged += Refresh;
+        if (player != null)
+            player.EnergyChanged += Refresh;
+    }
+
+    private void Start()
+    {
+        Refresh();
+    }
+
+    private void OnDestroy()
+    {
+        if (player != null)
+            player.EnergyChanged -= Refresh;
     }
 
     private void Refresh()
@@ -45,7 +58,7 @@ public class StatsView : MonoBehaviour
         _lastEnergy = energy;
         _lastCapacity = capacity;
 
-        energyText.text = string.Format(energyFormat, energy, capacity);
+        energyText.text = LocalizationManager.L(EnergyFormatKey, energy, capacity);
 
         if (capacity > 0)
             energyText.color = energy <= capacity * lowThreshold ? lowColor : normalColor;

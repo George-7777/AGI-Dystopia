@@ -14,6 +14,7 @@ public sealed class ShopCardView : MonoBehaviour
     [SerializeField] private MeshRenderer frameRenderer;
     [SerializeField] private MeshRenderer backgroundRenderer;
     [SerializeField] private SpriteRenderer illustrationRenderer;
+    [SerializeField] private Transform modelRoot;
     [SerializeField] private TMP_Text titleLabel;
     [SerializeField] private TMP_Text descriptionLabel;
     [SerializeField] private TMP_Text priceLabel;
@@ -24,9 +25,18 @@ public sealed class ShopCardView : MonoBehaviour
     [Tooltip("Длина большей стороны иллюстрации в мировых единицах")]
     [SerializeField] private float illustrationSize = 8f;
 
+    [Header("3D-модель")]
+    [Tooltip("Скорость вращения модели вокруг вертикальной оси, градусов в секунду")]
+    [SerializeField] private float modelRotationSpeed = 60f;
+
+    [Tooltip("Отступ модели от плоскости карточки, чтобы она не пересекалась с фоном")]
+    [SerializeField] private float modelDepthPadding = 0.5f;
+
     private ShopOffer _offer;
     private Action<ShopOffer> _selected;
     private float _activeAt;
+    private GameObject _modelInstance;
+    private GameObject _modelPrefab;
 
     public Vector2 Size => size;
 
@@ -58,17 +68,90 @@ public sealed class ShopCardView : MonoBehaviour
             priceLabel.color = style.PriceColor;
         }
 
+        ApplyModel(style.ModelPrefab);
+
         if (illustrationRenderer != null)
         {
-            illustrationRenderer.sprite = style.Illustration;
-            illustrationRenderer.enabled = style.Illustration != null;
+            bool hasModel = _modelInstance != null;
+            illustrationRenderer.sprite = hasModel ? null : style.Illustration;
+            illustrationRenderer.enabled = !hasModel && style.Illustration != null;
 
-            if (style.Illustration != null)
+            if (!hasModel && style.Illustration != null)
                 FitIllustration(style.Illustration);
         }
 
         SetRendererColor(frameRenderer, style.FrameColor);
         SetRendererColor(backgroundRenderer, style.BackgroundColor);
+    }
+
+    private void Update()
+    {
+        if (_modelInstance == null || modelRoot == null || Mathf.Approximately(modelRotationSpeed, 0f))
+            return;
+
+        modelRoot.Rotate(0f, modelRotationSpeed * Time.deltaTime, 0f, Space.Self);
+    }
+
+    // Заменяет 3D-модель предмета. Если префаб не задан, остаётся обычная иллюстрация.
+    private void ApplyModel(GameObject prefab)
+    {
+        if (_modelPrefab == prefab && _modelInstance != null)
+            return;
+
+        if (_modelInstance != null)
+            Destroy(_modelInstance);
+
+        _modelInstance = null;
+        _modelPrefab = prefab;
+
+        if (prefab == null || modelRoot == null)
+            return;
+
+        modelRoot.localRotation = Quaternion.identity;
+
+        _modelInstance = Instantiate(prefab, modelRoot);
+        _modelInstance.transform.localPosition = Vector3.zero;
+        _modelInstance.transform.localRotation = Quaternion.identity;
+        _modelInstance.transform.localScale = Vector3.one;
+
+        // Модель не должна перехватывать курсор у карточки.
+        Collider[] colliders = _modelInstance.GetComponentsInChildren<Collider>(true);
+        for (int i = 0; i < colliders.Length; i++)
+            colliders[i].enabled = false;
+
+        FitModel(_modelInstance);
+    }
+
+    // Центрирует модель в modelRoot и вписывает её в квадрат illustrationSize.
+    private void FitModel(GameObject model)
+    {
+        Renderer[] renderers = model.GetComponentsInChildren<Renderer>(true);
+        if (renderers.Length == 0)
+            return;
+
+        Bounds bounds = renderers[0].bounds;
+        for (int i = 1; i < renderers.Length; i++)
+            bounds.Encapsulate(renderers[i].bounds);
+
+        Transform root = modelRoot;
+        Vector3 rootScale = root.lossyScale;
+        Vector3 localSize = new(
+            Mathf.Approximately(rootScale.x, 0f) ? bounds.size.x : bounds.size.x / Mathf.Abs(rootScale.x),
+            Mathf.Approximately(rootScale.y, 0f) ? bounds.size.y : bounds.size.y / Mathf.Abs(rootScale.y),
+            Mathf.Approximately(rootScale.z, 0f) ? bounds.size.z : bounds.size.z / Mathf.Abs(rootScale.z));
+        Vector3 localCenter = root.InverseTransformPoint(bounds.center);
+
+        float maxSide = Mathf.Max(localSize.x, localSize.y, localSize.z);
+        float scale = maxSide > 0f ? illustrationSize / maxSide : 1f;
+
+        model.transform.localScale = Vector3.one * scale;
+        model.transform.localPosition = -localCenter * scale;
+
+        // Сдвигаем модель к камере, чтобы её глубина не уходила за плоскость карточки.
+        float halfDepth = Mathf.Max(localSize.x, localSize.z) * scale * 0.5f;
+        Vector3 rootPosition = root.localPosition;
+        rootPosition.z = -(halfDepth + modelDepthPadding);
+        root.localPosition = rootPosition;
     }
 
     // Вписывает спрайт в квадрат illustrationSize, сохраняя пропорции.

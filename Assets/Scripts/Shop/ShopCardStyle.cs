@@ -6,6 +6,7 @@ public struct ShopCardStyle
     public string Title;
     public string Description;
     public Sprite Illustration;
+    public GameObject ModelPrefab;
     public string PriceText;
     public Color FrameColor;
     public Color BackgroundColor;

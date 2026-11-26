@@ -4,9 +4,6 @@ using UnityEngine;
 // генерация, таймер, покупки и эффекты предметов - жизненный цикл магазина
 public sealed class ShopController : MonoBehaviour
 {
-    [Header("Настройки")]
-    [SerializeField] private ShopGenerationSettings settings = new();
-
     [Header("Зависимости")]
     [SerializeField] private ShopView view;
     [SerializeField] private PlayerController player;
@@ -14,6 +11,7 @@ public sealed class ShopController : MonoBehaviour
 
     private readonly ShopGenerator _generator = new();
     private ShopModel _model;
+    private ShopGenerationSettings _config = new();
 
     public ShopModel Model => _model;
     public bool IsOpen => _model != null && _model.IsOpen;
@@ -60,7 +58,7 @@ public sealed class ShopController : MonoBehaviour
 
         UnbindModel();
 
-        _model = _generator.Generate(settings);
+        _model = _generator.Generate(_config);
         _model.ItemPurchased += OnItemPurchased;
         _model.ShopClosed += OnModelClosed;
 
@@ -71,12 +69,33 @@ public sealed class ShopController : MonoBehaviour
             Debug.LogWarning("[Shop] Не найден PlayerController. Покупки будут недоступны.", this);
 
         if (_model.Offers.Count == 0)
-            Debug.LogWarning("[Shop] Ассортимент пуст. Проверьте itemVariants в ShopController.", this);
+            Debug.LogWarning("[Shop] Ассортимент пуст. Проверьте itemVariants в GameLoopConfig.", this);
 
         view?.Show(_model);
         _model.Open();
 
         WarpCursor();
+    }
+
+    // Следующий вызов Open создаст новую модель магазина из этого конфига.
+    public void LoadConfig(ShopGenerationSettings config)
+    {
+        if (IsOpen)
+        {
+            Debug.LogWarning("[Shop] Нельзя сменить конфиг открытого магазина.", this);
+            return;
+        }
+
+        _config = config ?? new ShopGenerationSettings();
+    }
+
+    public void Open(ShopGenerationSettings config)
+    {
+        if (IsOpen)
+            return;
+
+        LoadConfig(config);
+        Open();
     }
 
     public void Close()

@@ -5,12 +5,13 @@ using UnityEngine;
 // Единая точка смены состояний игры. RoundController и ShopController
 // не знают друг о друге — переходами управляет только этот контроллер.
 //
-// Успех:  магазин (опц.) -> видео (опц.) -> следующий раунд/цикл -> ... -> GameSuccess
-// Проигрыш: IntermissionStep проигрыша -> повтор раунда (или GameOver, если попытки кончились)
+// Успех: магазин (опц.) -> видео (опц.) -> следующий цикл с одним раундом.
+// Проигрыш: IntermissionStep проигрыша -> повтор того же раунда.
+// Последняя попытка и последний успешный раунд сразу завершают игру событием.
 public sealed class GameLoopController : MonoBehaviour
 {
-    [Header("Модель циклов")]
-    [SerializeField] private GameLoopModel model = new();
+    [Header("Конфигурация циклов")]
+    [SerializeField] private GameLoopConfig config;
 
     [Header("Зависимости")]
     [SerializeField] private RoundController roundController;
@@ -26,16 +27,17 @@ public sealed class GameLoopController : MonoBehaviour
     [SerializeField] private bool startOnStart = true;
 
     private int _lossNumber;
-    private int _lastShopLoop = -1;
-    private int _lastShopRound;
     private bool _running;
+    private bool _waitingForShop;
+    private bool _shopClosed;
     private Coroutine _intermission;
+    private GameLoopModel _model;
 
-    public GameLoopModel Model => model;
+    public GameLoopModel Model => _model;
     public bool IsRunning => _running;
     public int LossNumber => _lossNumber;
-    public int RoundNumber => model != null ? model.CurrentRoundNumber : 0;
-    public GameLoopDefinition CurrentLoop => model != null ? model.Current : null;
+    public int RoundNumber => _model != null ? _model.CurrentRoundNumber : 0;
+    public GameLoopDefinition CurrentLoop => _model != null ? _model.Current : null;
 
     // Игра закончилась победой/поражением. Дальше подхватит кат-сцена.
     public event Action GameSuccess;
@@ -43,6 +45,7 @@ public sealed class GameLoopController : MonoBehaviour
 
     private void Awake()
     {
+        _model = new GameLoopModel(config);
         ResolveDependencies();
     }
 
@@ -57,8 +60,15 @@ public sealed class GameLoopController : MonoBehaviour
         if (roundController != null)
             roundController.RoundEnded -= OnRoundEnded;
 
-        StopIntermission();
-        shopController?.Close();
+        if (_running)
+        {
+            StopLoop();
+        }
+        else
+        {
+            StopIntermission();
+            shopController?.Close();
+        }
     }
 
     private void Start()
@@ -72,7 +82,7 @@ public sealed class GameLoopController : MonoBehaviour
         if (_running)
             return;
 
-        model ??= new GameLoopModel();
+        _model ??= new GameLoopModel(config);
 
         if (roundController == null)
         {
@@ -80,16 +90,14 @@ public sealed class GameLoopController : MonoBehaviour
             return;
         }
 
-        if (!model.Begin())
+        if (!_model.Begin())
         {
-            Debug.LogError("[Loop] В GameLoopModel нет ни одного цикла.", this);
+            Debug.LogError("[Loop] В GameLoopConfig нет ни одного цикла или конфиг не назначен.", this);
             return;
         }
 
         _running = true;
         _lossNumber = 0;
-        _lastShopLoop = -1;
-        _lastShopRound = 0;
 
         StartCurrentRound();
     }
@@ -100,27 +108,31 @@ public sealed class GameLoopController : MonoBehaviour
             return;
 
         _running = false;
+        _model?.Finish();
         StopIntermission();
         shopController?.Close();
         roundController?.StopRound();
+        player?.StopEnergyDrain();
     }
 
     private void StartCurrentRound()
     {
-        if (!_running || model == null)
+        if (!_running || _model == null)
             return;
 
-        GameLoopDefinition loop = model.Current;
+        GameLoopDefinition loop = _model.Current;
         if (loop == null)
         {
             Finish(true);
             return;
         }
 
-        Debug.Log($"[Loop] Цикл {model.CurrentLoopIndex + 1}/{model.LoopCount} «{loop.name}», " +
-                  $"раунд {model.CurrentRoundNumber}/{loop.RoundCount}");
+        Debug.Log($"[Loop] Цикл {_model.CurrentLoopIndex + 1}/{_model.LoopCount} «{loop.name}», " +
+                  $"раунд {_model.CurrentRoundNumber}");
 
-        roundController.StartRound();
+        // В каждом цикле ровно один раунд. При повторе после проигрыша
+        // новая модель создаётся из того же конфига текущего цикла.
+        roundController.StartRound(_model.CurrentRoundConfig);
     }
 
     private void OnRoundEnded(RoundEndReason reason)
@@ -131,23 +143,45 @@ public sealed class GameLoopController : MonoBehaviour
         // Предыдущий антракт уже неактуален (например, раунд остановили принудительно).
         StopIntermission();
 
-        _intermission = reason == RoundEndReason.Completed
-            ? StartCoroutine(SuccessRoutine())
-            : StartCoroutine(LossRoutine(reason));
+        if (reason == RoundEndReason.Completed)
+        {
+            // После последнего успешного раунда не запускаем ни магазин, ни видео.
+            if (!_model.HasNextLoop())
+            {
+                Finish(true);
+                return;
+            }
+
+            _intermission = StartCoroutine(SuccessRoutine());
+            return;
+        }
+
+        _lossNumber++;
+        int attemptsLeft = GetAttemptsLeft();
+        Debug.Log($"[Loop] Проигрыш #{_lossNumber} ({reason}). Осталось попыток: {attemptsLeft}");
+
+        // Последняя попытка завершает игру сразу, без loss-интермиссии и повтора.
+        if (attemptsLeft <= 0)
+        {
+            Finish(false);
+            return;
+        }
+
+        _intermission = StartCoroutine(LossRoutine(_lossNumber));
     }
 
     private IEnumerator SuccessRoutine()
     {
-        // Магазин и видео имеют смысл только перед следующим раундом.
-        if (model.HasNextRound())
-        {
-            yield return PlayShopIfNeeded();
-            yield return PlayVideoIfNeeded();
-        }
+        // Подробный порядок успешного цикла: магазин, затем видео.
+        yield return PlayShopIfNeeded();
+        yield return PlayVideoIfNeeded();
 
         _intermission = null;
 
-        if (!model.HasNextRound() || !AdvanceAfterSuccess())
+        if (!_running)
+            yield break;
+
+        if (!_model.AdvanceLoop())
         {
             Finish(true);
             yield break;
@@ -156,40 +190,20 @@ public sealed class GameLoopController : MonoBehaviour
         StartCurrentRound();
     }
 
-    private IEnumerator LossRoutine(RoundEndReason reason)
+    private IEnumerator LossRoutine(int lossNumber)
     {
-        _lossNumber++;
-        int attemptsLeft = GetAttemptsLeft();
-
-        Debug.Log($"[Loop] Проигрыш #{_lossNumber} ({reason}). Осталось попыток: {attemptsLeft}");
-
         // Антракт проигрыша получает номер проигрыша по счёту.
-        yield return PlayLossStep(_lossNumber);
+        yield return PlayLossStep(lossNumber);
 
         // Гарантируем хотя бы один кадр перед сменой состояния, даже без шага проигрыша.
         yield return null;
 
         _intermission = null;
 
-        // Попытки закончились — дальше сцену подхватывает GameOver (кат-сцена).
-        if (attemptsLeft <= 0)
-        {
-            Finish(false);
+        if (!_running)
             yield break;
-        }
 
         StartCurrentRound();
-    }
-
-    private bool AdvanceAfterSuccess()
-    {
-        if (model == null)
-            return false;
-
-        if (model.AdvanceRound())
-            return true;
-
-        return model.AdvanceLoop();
     }
 
     private IEnumerator PlayLossStep(int lossNumber)
@@ -199,8 +213,8 @@ public sealed class GameLoopController : MonoBehaviour
 
         IntermissionContext context = new(
             IntermissionKind.Loss,
-            model.CurrentLoopIndex,
-            model.CurrentRoundNumber,
+            _model.CurrentLoopIndex,
+            _model.CurrentRoundNumber,
             lossNumber);
 
         IEnumerator routine = lossStep.Play(context);
@@ -215,8 +229,8 @@ public sealed class GameLoopController : MonoBehaviour
 
         IntermissionContext context = new(
             IntermissionKind.Video,
-            model.CurrentLoopIndex,
-            model.CurrentRoundNumber);
+            _model.CurrentLoopIndex,
+            _model.CurrentRoundNumber);
 
         IEnumerator routine = videoStep.Play(context);
         if (routine != null)
@@ -228,54 +242,28 @@ public sealed class GameLoopController : MonoBehaviour
         if (!ShouldOpenShop())
             yield break;
 
-        _lastShopLoop = model.CurrentLoopIndex;
-        _lastShopRound = model.CurrentRoundNumber;
+        StartWaitingForShop();
+        shopController.Open(_model.CurrentShopConfig);
 
-        bool closed = false;
-        void OnClosed() => closed = true;
-
-        shopController.Closed += OnClosed;
-        shopController.Open();
-
-        while (!closed)
+        while (_running && !_shopClosed)
             yield return null;
 
-        shopController.Closed -= OnClosed;
+        StopWaitingForShop();
     }
 
     private bool ShouldPlayVideo()
     {
-        GameLoopDefinition loop = model?.Current;
+        GameLoopDefinition loop = _model?.Current;
         if (loop == null || videoStep == null || !videoStep.IsAvailable)
             return false;
-
-        GameLoopRoundOverride entry = loop.FindOverride(model.CurrentRoundNumber);
-        if (entry != null && entry.suppressVideo)
-            return false;
-
-        if (entry != null && entry.forceVideo)
-            return true;
 
         return loop.videoChance > 0f && UnityEngine.Random.value < loop.videoChance;
     }
 
     private bool ShouldOpenShop()
     {
-        GameLoopDefinition loop = model?.Current;
-        if (loop == null || !loop.shopEnabled || shopController == null)
-            return false;
-
-        GameLoopRoundOverride entry = loop.FindOverride(model.CurrentRoundNumber);
-        if (entry != null && entry.suppressShop)
-            return false;
-
-        if (entry != null && entry.forceShop)
-            return true;
-
-        if (loop.minRoundsBetweenShops > 0 &&
-            _lastShopLoop == model.CurrentLoopIndex &&
-            _lastShopRound > 0 &&
-            model.CurrentRoundNumber - _lastShopRound <= loop.minRoundsBetweenShops)
+        GameLoopDefinition loop = _model?.Current;
+        if (loop == null || !loop.shopEnabled || shopController == null || !shopController.isActiveAndEnabled)
             return false;
 
         return UnityEngine.Random.value < loop.shopChance;
@@ -291,9 +279,16 @@ public sealed class GameLoopController : MonoBehaviour
 
     private void Finish(bool success)
     {
+        if (!_running)
+            return;
+
         _running = false;
+        _intermission = null;
+        _model?.Finish();
+        StopWaitingForShop();
         shopController?.Close();
         roundController?.StopRound();
+        player?.StopEnergyDrain();
 
         if (success)
         {
@@ -309,11 +304,37 @@ public sealed class GameLoopController : MonoBehaviour
 
     private void StopIntermission()
     {
+        StopWaitingForShop();
+
         if (_intermission == null)
             return;
 
         StopCoroutine(_intermission);
         _intermission = null;
+    }
+
+    private void StartWaitingForShop()
+    {
+        StopWaitingForShop();
+        _shopClosed = false;
+        _waitingForShop = true;
+        shopController.Closed += OnShopClosed;
+    }
+
+    private void StopWaitingForShop()
+    {
+        if (!_waitingForShop)
+            return;
+
+        if (shopController != null)
+            shopController.Closed -= OnShopClosed;
+
+        _waitingForShop = false;
+    }
+
+    private void OnShopClosed()
+    {
+        _shopClosed = true;
     }
 
     private void ResolveDependencies()

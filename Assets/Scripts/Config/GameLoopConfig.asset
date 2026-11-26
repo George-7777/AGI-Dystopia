@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d41830502484b83a27eea694351c86f, type: 3}
+  m_Name: GameLoopConfig
+  m_EditorClassIdentifier: 
+  loops:
+  - name: "\u0426\u0438\u043A\u043B 1"
+    roundConfig:
+      levelCount: 3
+      generation:
+        withForms: 1
+        withColors: 1
+        withAnd: 1
+        withOr: 1
+        maxNegations: 5
+        orConditionCount: 2
+        timeMin: 2
+        timeMax: 5
+        figureCount: 3
+        allowedForms: 
+        allowedColors: []
+      interval: 0.5
+      guaranteedLevels:
+      - levelNumber: 2
+        level: {fileID: 232154917960838403, guid: c8aa9a7e0864aea4ba9d38a185d28f85, type: 3}
+    shopConfig:
+      minTime: 10
+      maxTime: 20
+      itemCount: 3
+      itemVariants:
+      - Item: {fileID: 11400000, guid: d0f65e2b0dbe4fc6af79ff09603b0cfd, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: 7d0be8a5499d4a31bfd9b1cd28c181e1, type: 2}
+        Weight: 1
+    shopEnabled: 1
+    shopChance: 1
+    videoChance: 0
+    nextLoopIndex: -1
+  - name: "\u0426\u0438\u043A\u043B 2"
+    roundConfig:
+      levelCount: 3
+      generation:
+        withForms: 1
+        withColors: 1
+        withAnd: 1
+        withOr: 1
+        maxNegations: 5
+        orConditionCount: 2
+        timeMin: 2
+        timeMax: 5
+        figureCount: 3
+        allowedForms: 
+        allowedColors: []
+      interval: 0.5
+      guaranteedLevels:
+      - levelNumber: 2
+        level: {fileID: 232154917960838403, guid: c8aa9a7e0864aea4ba9d38a185d28f85, type: 3}
+    shopConfig:
+      minTime: 10
+      maxTime: 20
+      itemCount: 3
+      itemVariants:
+      - Item: {fileID: 11400000, guid: d0f65e2b0dbe4fc6af79ff09603b0cfd, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: 7d0be8a5499d4a31bfd9b1cd28c181e1, type: 2}
+        Weight: 1
+    shopEnabled: 1
+    shopChance: 1
+    videoChance: 0
+    nextLoopIndex: -1

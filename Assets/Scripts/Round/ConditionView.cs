@@ -79,7 +79,7 @@ public sealed class ConditionView : MonoBehaviour
         }
         if (_levelModel.CustomConditionText != string.Empty)
         {
-            targetText.text = _levelModel.CustomConditionText;
+            targetText.text = LocalizeCustom(_levelModel.CustomConditionText);
             return;
         }
 
@@ -154,5 +154,11 @@ public sealed class ConditionView : MonoBehaviour
     private static string Localize(string key)
     {
         return LocalizationManager.L(key);
+    }
+
+    // Текст из префаба уровня может быть как готовой строкой, так и ключом таблицы.
+    private static string LocalizeCustom(string text)
+    {
+        return LocalizationManager.HasKey(text) ? LocalizationManager.L(text) : text;
     }
 }
