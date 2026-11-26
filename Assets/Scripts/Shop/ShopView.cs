@@ -10,6 +10,11 @@ public sealed class ShopView : MonoBehaviour
     // Если ссылка на префаб не задана в инспекторе, берём его из Resources.
     private const string CardPrefabResourcePath = "Prefab/ShopCard";
 
+    private const string TitleKey = "shop.title";
+    private const string TimerKey = "shop.timer";
+    private const string PriceKey = "shop.price";
+    private const string SoldKey = "shop.sold";
+
     [Header("Сцена")]
     [SerializeField] private GameScreen screen;
 
@@ -44,16 +49,11 @@ public sealed class ShopView : MonoBehaviour
     [SerializeField] private Color fadedTextColor = new(0.6f, 0.6f, 0.6f);
     [SerializeField] private Color priceColor = new(1f, 0.85f, 0.2f);
 
-    [Header("Тексты")]
-    [SerializeField] private string shopTitle = "МАГАЗИН";
-    [SerializeField] private string timerFormat = "ДО ЗАКРЫТИЯ: {0:0.0} С";
-    [SerializeField] private string priceFormat = "ЦЕНА: {0}";
-    [SerializeField] private string soldText = "ПРОДАНО";
-
     private readonly List<ShopCardView> _cards = new();
     private ShopModel _model;
     private TextMeshPro _titleLabel;
     private TextMeshPro _timerLabel;
+    private LocalizationManager _localization;
 
     public event Action<ShopOffer> OfferSelected;
 
@@ -82,6 +82,10 @@ public sealed class ShopView : MonoBehaviour
         _model.AssortmentChanged += Refresh;
         _model.ShopClosed += OnShopClosed;
 
+        _localization = LocalizationManager.Instance;
+        if (_localization != null)
+            _localization.OnLanguageChanged += Refresh;
+
         if (cardPrefab == null)
         {
             Debug.LogError("[Shop] Не найден префаб карточки товара (Prefab/ShopCard).", this);
@@ -95,6 +99,12 @@ public sealed class ShopView : MonoBehaviour
 
     public void Hide()
     {
+        if (_localization != null)
+        {
+            _localization.OnLanguageChanged -= Refresh;
+            _localization = null;
+        }
+
         if (_model != null)
         {
             _model.AssortmentChanged -= Refresh;
@@ -113,7 +123,7 @@ public sealed class ShopView : MonoBehaviour
         if (_model == null || !_model.IsOpen || _timerLabel == null)
             return;
 
-        _timerLabel.text = string.Format(timerFormat, _model.TimeLeft);
+        _timerLabel.text = LocalizationManager.L(TimerKey, _model.TimeLeft);
     }
 
     private void CreateHeader()
@@ -127,7 +137,7 @@ public sealed class ShopView : MonoBehaviour
             new Vector2(width - horizontalMargin * 2f, 8f),
             titleFontSize,
             textColor,
-            shopTitle);
+            LocalizationManager.L(TitleKey));
 
         _timerLabel = CreateWorldLabel(
             "ShopTimer",
@@ -135,7 +145,7 @@ public sealed class ShopView : MonoBehaviour
             new Vector2(width - horizontalMargin * 2f, 6f),
             timerFontSize,
             textColor,
-            string.Format(timerFormat, _model.TimeLeft));
+            LocalizationManager.L(TimerKey, _model.TimeLeft));
     }
 
     private void CreateCards()
@@ -168,7 +178,10 @@ public sealed class ShopView : MonoBehaviour
             _cards[i].Apply(BuildStyle(offers[i]));
 
         if (_timerLabel != null)
-            _timerLabel.text = string.Format(timerFormat, _model.TimeLeft);
+            _timerLabel.text = LocalizationManager.L(TimerKey, _model.TimeLeft);
+
+        if (_titleLabel != null)
+            _titleLabel.text = LocalizationManager.L(TitleKey);
     }
 
     private ShopCardStyle BuildStyle(ShopOffer offer)
@@ -178,16 +191,26 @@ public sealed class ShopView : MonoBehaviour
 
         return new ShopCardStyle
         {
-            Title = string.IsNullOrEmpty(item.DisplayName) ? item.name : item.DisplayName,
-            Description = item.Description,
+            Title = LocalizeItemText(item.DisplayName, item.name),
+            Description = LocalizeItemText(item.Description, string.Empty),
             Illustration = item.Illustration,
-            PriceText = sold ? soldText : string.Format(priceFormat, offer.Price),
+            ModelPrefab = item.ModelPrefab,
+            PriceText = sold ? LocalizationManager.L(SoldKey) : LocalizationManager.L(PriceKey, offer.Price),
             FrameColor = item.Rarity != null ? item.Rarity.FrameColor : fallbackFrameColor,
             BackgroundColor = sold ? soldBackgroundColor : backgroundColor,
             TitleColor = sold ? fadedTextColor : textColor,
             DescriptionColor = sold ? fadedTextColor : textColor,
             PriceColor = sold ? fadedTextColor : priceColor
         };
+    }
+
+    // Строка предмета может быть как готовым текстом, так и ключом таблицы локализации.
+    private static string LocalizeItemText(string value, string fallback)
+    {
+        if (string.IsNullOrEmpty(value))
+            return fallback;
+
+        return LocalizationManager.HasKey(value) ? LocalizationManager.L(value) : value;
     }
 
     private Layout CalculateLayout(int count, Vector2 cardSize)

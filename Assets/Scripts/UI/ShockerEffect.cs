@@ -7,11 +7,12 @@ using UnityEngine;
 // этот остается как дебаг, потом всё равно удалится при добавлении нормальных эффектов
 public class ShockerEffect : MonoBehaviour
 {
+    private const string ShockMessageKey = "ui.shock";
+
     [SerializeField] private RoundController roundController;
     [SerializeField] private TMP_Text shockText;
 
     [Header("Текст")]
-    [SerializeField] private string message = "ПРОИЗОШЕЛ УДАР ТОКОМ";
     [SerializeField] private float visibleDuration = 1f; // сколько текст полностью виден
     [SerializeField] private float fadeDuration = 0.35f; // сколько длится затухание
 
@@ -71,7 +72,7 @@ public class ShockerEffect : MonoBehaviour
         _showing = true;
         _timer = visibleDuration;
 
-        shockText.text = message;
+        shockText.text = LocalizationManager.L(ShockMessageKey);
         shockText.transform.SetAsLastSibling();
         SetAlpha(1f);
     }

@@ -195,7 +195,7 @@ MonoBehaviour:
       formNegations: 0
       color: {r: 0, g: 0, b: 0, a: 0}
       colorNegations: 0
-    customConditionText: "\u041B\u0410\u0411\u0418\u0420\u0418\u041D\u0422"
+    customConditionText: level.labyrinth
     duration: 10
   _predefinedFigures:
   - {fileID: 432716160688599694}

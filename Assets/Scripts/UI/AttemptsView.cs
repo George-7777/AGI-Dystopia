@@ -4,11 +4,10 @@ using UnityEngine;
 // Показывает количество оставшихся попыток.
 public sealed class AttemptsView : MonoBehaviour
 {
+    private const string AttemptsFormatKey = "ui.attempts";
+
     [SerializeField] private PlayerController player;
     [SerializeField] private TMP_Text attemptsText;
-
-    [Header("Формат")]
-    [SerializeField] private string format = "ПОПЫТКИ: {0} / {1}";
 
     private AttemptsModel _attempts;
 
@@ -62,6 +61,6 @@ public sealed class AttemptsView : MonoBehaviour
     private void Refresh(int current, int max)
     {
         if (attemptsText != null)
-            attemptsText.text = string.Format(format, current, max);
+            attemptsText.text = LocalizationManager.L(AttemptsFormatKey, current, max);
     }
 }

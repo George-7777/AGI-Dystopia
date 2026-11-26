@@ -2,7 +2,14 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Один обычный игровой цикл: один раунд и опциональные шаги после его успеха.
+public enum TypeChangeLoop
+{
+    NextRound,
+    GameSuccess,
+    SpecialSection
+}
+
+// обычный игровой цикл: один раунд и опциональные шаги после его успеха
 [Serializable]
 public sealed class GameLoopDefinition
 {
@@ -23,20 +30,18 @@ public sealed class GameLoopDefinition
     [Range(0f, 1f)] public float videoChance;
 
     [Header("Переход после цикла")]
-    [Tooltip("-1 — следующий цикл по списку, -2 — завершить игру (GameSuccess). " +
-             "Любой другой индекс — сюжетное ответвление на конкретный цикл.")]
-    public int nextLoopIndex = GameLoopModel.NextLoop;
+    public TypeChangeLoop typeChangeLoop = TypeChangeLoop.NextRound;
+    public int customNextLoopIndex = -1;
+    // TODO: после 2 этапа НТО РКИ можно сделать кастомный редактор сюжетных ответвлений
 
     public RoundConfig RoundConfig => roundConfig ??= new RoundConfig();
     public ShopGenerationSettings ShopConfig => shopConfig ??= new ShopGenerationSettings();
 }
 
-// Модель прохождения списка циклов. Не знает о сцене — только данные и переходы.
+// модель прохождения списка циклов
 [Serializable]
 public sealed class GameLoopModel
 {
-    public const int NextLoop = -1;
-    public const int EndGame = -2;
 
     private static readonly IReadOnlyList<GameLoopDefinition> EmptyLoops =
         Array.Empty<GameLoopDefinition>();
@@ -140,14 +145,15 @@ public sealed class GameLoopModel
         return true;
     }
 
-    // Индекс цикла, в который ведёт текущий цикл. -1 — игру пора завершать.
+    // индекс цикла, в который ведёт текущий цикл. -1 => конец игры
     private int ResolveNextLoopIndex(GameLoopDefinition loop)
     {
-        return loop.nextLoopIndex switch
+        return loop.typeChangeLoop switch
         {
-            NextLoop => _loopIndex + 1,
-            EndGame => -1,
-            _ => loop.nextLoopIndex
+            TypeChangeLoop.NextRound => _loopIndex + 1,
+            TypeChangeLoop.GameSuccess => -1,
+            TypeChangeLoop.SpecialSection => loop.customNextLoopIndex,
+            _ => -1
         };
     }
 }
