@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine;
 
 // Единая точка смены состояний игры. RoundController и ShopController
-// не знают друг о друге — переходами управляет только этот контроллер.
+// не знают друг о друге - переходами управляет только этот контроллер.
 //
 // Успех: магазин (опц.) -> видео (опц.) -> следующий цикл с одним раундом.
 // Проигрыш: IntermissionStep проигрыша -> повтор того же раунда.
@@ -172,9 +172,9 @@ public sealed class GameLoopController : MonoBehaviour
 
     private IEnumerator SuccessRoutine()
     {
-        // Подробный порядок успешного цикла: магазин, затем видео.
-        yield return PlayShopIfNeeded();
+        // Подробный порядок успешного цикла: видео, затем магазин.
         yield return PlayVideoIfNeeded();
+        yield return PlayShopIfNeeded();
 
         _intermission = null;
 

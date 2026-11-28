@@ -1,30 +1,32 @@
-﻿id,ru,en
-form.circle,КРУГ,CIRCLE
-form.square,КВАДРАТ,SQUARE
-form.pentagon,ПЯТИУГОЛЬНИК,PENTAGON
-form.triangle,ТРЕУГОЛЬНИК,TRIANGLE
-form.rhombus,РОМБ,RHOMBUS
-color.red,КРАСНЫЙ,RED
-color.blue,СИНИЙ,BLUE
-color.green,ЗЕЛЁНЫЙ,GREEN
-color.magenta,ПУРПУРНЫЙ,MAGENTA
-color.yellow,ЖЁЛТЫЙ,YELLOW
-color.unknown,ЦВЕТ,COLOR
-condition.not,НЕ,NOT
-condition.and,И,AND
-condition.or,ИЛИ,OR
-condition.any,ЛЮБАЯ ФИГУРА,ANY FIGURE
-ui.energy,ЭНЕРГИЯ: {0} / {1},ENERGY: {0} / {1}
-ui.attempts,ПОПЫТКИ: {0} / {1},ATTEMPTS: {0} / {1}
-ui.round_score,РАУНД: {0},ROUND: {0}
-ui.total_score,ВСЕГО: {0},TOTAL: {0}
-ui.shock,ПРОИЗОШЕЛ УДАР ТОКОМ,SHOCK!
-shop.title,МАГАЗИН,SHOP
-shop.timer,ДО ЗАКРЫТИЯ: {0:0.0} С,CLOSING IN: {0:0.0} S
-shop.price,ЦЕНА: {0},PRICE: {0}
-shop.sold,ПРОДАНО,SOLD
-level.labyrinth,ЛАБИРИНТ,LABYRINTH
-item.test_energy_capacity.name,АВАРИЙНЫЙ ГЕНЕРАТОР,EMERGENCY GENERATOR
-item.test_energy_capacity.description,+25 к максимальному запасу энергии.,+25 to maximum energy capacity.
-item.test_score_multiplier.name,НЕЙРОУСКОРИТЕЛЬ,NEURAL ACCELERATOR
-item.test_score_multiplier.description,+10% к множителю очков.,+10% to score multiplier.
+﻿id;ru;en
+form.circle;КРУГ;CIRCLE
+form.square;КВАДРАТ;SQUARE
+form.pentagon;ПЯТИУГОЛЬНИК;PENTAGON
+form.triangle;ТРЕУГОЛЬНИК;TRIANGLE
+form.rhombus;РОМБ;RHOMBUS
+color.red;КРАСНЫЙ;RED
+color.blue;СИНИЙ;BLUE
+color.green;ЗЕЛЁНЫЙ;GREEN
+color.magenta;ПУРПУРНЫЙ;MAGENTA
+color.yellow;ЖЁЛТЫЙ;YELLOW
+color.unknown;ЦВЕТ;COLOR
+condition.not;НЕ;NOT
+condition.and;И;AND
+condition.or;ИЛИ;OR
+condition.any;ЛЮБАЯ ФИГУРА;ANY FIGURE
+ui.energy;ЭНЕРГИЯ: {0} / {1};ENERGY: {0} / {1}
+ui.attempts;ПОПЫТКИ: {0} / {1};ATTEMPTS: {0} / {1}
+ui.round_score;РАУНД: {0};ROUND: {0}
+ui.total_score;ВСЕГО: {0};TOTAL: {0}
+ui.shock;ПРОИЗОШЕЛ УДАР ТОКОМ;SHOCK!
+shop.title;МАГАЗИН;SHOP
+shop.timer;ДО ЗАКРЫТИЯ: {0:0.0} С;CLOSING IN: {0:0.0} S
+shop.price;ЦЕНА: {0};PRICE: {0}
+shop.sold;ПРОДАНО;SOLD
+level.labyrinth;ЛАБИРИНТ;LABYRINTH
+item.test_energy_capacity.name;АВАРИЙНЫЙ ГЕНЕРАТОР;EMERGENCY GENERATOR
+item.test_energy_capacity.description;+25 к максимальному запасу энергии.;+25 to maximum energy capacity.
+item.test_score_multiplier.name;НЕЙРОУСКОРИТЕЛЬ;NEURAL ACCELERATOR
+item.test_score_multiplier.description;+10% к множителю очков.;+10% to score multiplier.
+dialog.first_section.1;Вы продемонстрировали очень хороший результат в выполнении нашего задания!;
+dialog.first_section.2;В награду вы ничего не получайте);

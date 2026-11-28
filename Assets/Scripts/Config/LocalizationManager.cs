@@ -5,6 +5,9 @@ using UnityEngine;
 
 public class LocalizationManager : MonoBehaviour
 {
+    // константы для импорта csv
+    private const char quoteChar = '"';
+    private const char separationChar = ';';
     private static LocalizationManager _instance;
 
     public static LocalizationManager Instance
@@ -180,11 +183,11 @@ public class LocalizationManager : MonoBehaviour
 
             if (inQuotes)
             {
-                if (c == '"')
+                if (c == quoteChar)
                 {
-                    if (i + 1 < text.Length && text[i + 1] == '"')
+                    if (i + 1 < text.Length && text[i + 1] == quoteChar)
                     {
-                        field.Append('"');
+                        field.Append(quoteChar);
                         i += 2;
                         continue;
                     }
@@ -197,8 +200,8 @@ public class LocalizationManager : MonoBehaviour
             }
             else
             {
-                if (c == '"') { inQuotes = true; i++; continue; }
-                if (c == ',') { row.Add(field.ToString()); field.Clear(); i++; continue; }
+                if (c == quoteChar) { inQuotes = true; i++; continue; }
+                if (c == separationChar) { row.Add(field.ToString()); field.Clear(); i++; continue; }
                 if (c == '\r') { i++; continue; }
                 if (c == '\n')
                 {

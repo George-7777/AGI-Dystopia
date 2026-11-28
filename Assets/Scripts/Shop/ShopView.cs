@@ -7,7 +7,6 @@ using UnityEngine;
 // и раскладываются относительно реальных размеров экрана GameScreen.
 public sealed class ShopView : MonoBehaviour
 {
-    // Если ссылка на префаб не задана в инспекторе, берём его из Resources.
     private const string CardPrefabResourcePath = "Prefab/ShopCard";
 
     private const string TitleKey = "shop.title";
