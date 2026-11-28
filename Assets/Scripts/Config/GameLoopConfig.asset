@@ -32,19 +32,18 @@ MonoBehaviour:
       guaranteedLevels:
       - levelNumber: 2
         level: {fileID: 232154917960838403, guid: c8aa9a7e0864aea4ba9d38a185d28f85, type: 3}
+    shopEnabled: 1
+    shopChance: 1
     shopConfig:
-      minTime: 10
-      maxTime: 20
+      minTime: 5
+      maxTime: 10
       itemCount: 3
       itemVariants:
       - Item: {fileID: 11400000, guid: d0f65e2b0dbe4fc6af79ff09603b0cfd, type: 2}
         Weight: 1
-      - Item: {fileID: 11400000, guid: 7d0be8a5499d4a31bfd9b1cd28c181e1, type: 2}
-        Weight: 1
-    shopEnabled: 1
-    shopChance: 1
-    videoChance: 0
-    nextLoopIndex: -1
+    videoChance: 1
+    typeChangeLoop: 0
+    customNextLoopIndex: -1
   - name: "\u0426\u0438\u043A\u043B 2"
     roundConfig:
       levelCount: 3
@@ -64,6 +63,8 @@ MonoBehaviour:
       guaranteedLevels:
       - levelNumber: 2
         level: {fileID: 232154917960838403, guid: c8aa9a7e0864aea4ba9d38a185d28f85, type: 3}
+    shopEnabled: 1
+    shopChance: 1
     shopConfig:
       minTime: 10
       maxTime: 20
@@ -73,7 +74,6 @@ MonoBehaviour:
         Weight: 1
       - Item: {fileID: 11400000, guid: 7d0be8a5499d4a31bfd9b1cd28c181e1, type: 2}
         Weight: 1
-    shopEnabled: 1
-    shopChance: 1
     videoChance: 0
-    nextLoopIndex: -1
+    typeChangeLoop: 0
+    customNextLoopIndex: -1
