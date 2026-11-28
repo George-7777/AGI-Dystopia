@@ -4,6 +4,7 @@ using UnityEngine;
 // Единый источник доступных форм, цветов и ключей локализации для них.
 public static class FigureCatalog
 {
+    private const float maxDistanceColor = 0.05f;
     public static readonly IReadOnlyList<Form> Forms = new List<Form>
     {
         Form.Circle,
@@ -48,8 +49,8 @@ public static class FigureCatalog
 
     public static bool IsSameColor(Color a, Color b)
     {
-        return Mathf.Abs(a.r - b.r) < 0.05f
-            && Mathf.Abs(a.g - b.g) < 0.05f
-            && Mathf.Abs(a.b - b.b) < 0.05f;
+        return Mathf.Abs(a.r - b.r) < maxDistanceColor
+            && Mathf.Abs(a.g - b.g) < maxDistanceColor
+            && Mathf.Abs(a.b - b.b) < maxDistanceColor;
     }
 }
