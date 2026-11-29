@@ -4,10 +4,16 @@ using UnityEngine;
 // проигрывает музыку и умеет плавно менять трек и останавливать воспроизведение
 public class MusicManager : MonoBehaviour
 {
-    private const string DefaultSoundLibraryPath = "Audio/SoundLibrary";
+    private const string DefaultSoundLibraryPath = "Audio/MusicLibrary";
 
     [Header("Библиотека звуков")]
     [SerializeField] private SoundLibrary soundLibrary;
+
+    [Header("События")]
+    [SerializeField] private ShopController shopController;
+
+    [Header("Ключи")]
+    [SerializeField] private string shopMusic = "music.shop";
 
     [Header("Воспроизведение")]
     [SerializeField] private AudioSource firstSource;
@@ -27,6 +33,9 @@ public class MusicManager : MonoBehaviour
         if (soundLibrary == null)
             soundLibrary = Resources.Load<SoundLibrary>(DefaultSoundLibraryPath);
 
+        if (shopController == null)
+            shopController = FindFirstObjectByType<ShopController>();
+
         if (firstSource == null)
             firstSource = CreateSource("MusicSourceA");
         if (secondSource == null)
@@ -34,6 +43,37 @@ public class MusicManager : MonoBehaviour
 
         _activeSource = firstSource;
         _inactiveSource = secondSource;
+    }
+
+    private void OnEnable()
+    {
+        if (shopController == null)
+            shopController = FindFirstObjectByType<ShopController>();
+
+        if (shopController == null)
+            return;
+
+        shopController.Opened += OnShopOpened;
+        shopController.Closed += OnShopClosed;
+    }
+
+    private void OnDisable()
+    {
+        if (shopController != null)
+        {
+            shopController.Opened -= OnShopOpened;
+            shopController.Closed -= OnShopClosed;
+        }
+    }
+
+    private void OnShopOpened()
+    {
+        PlayMusic(shopMusic);
+    }
+
+    private void OnShopClosed()
+    {
+        StopMusic();
     }
 
     public void PlayMusic(string key)

@@ -24,6 +24,10 @@ public sealed class RoundController : MonoBehaviour
     [SerializeField] private Pointer pointer;
     [SerializeField] private PlayerController player;
 
+    [Header("Отсчёт перед раундом")]
+    [Tooltip("Сколько секунд идёт отсчёт перед первым уровнем")]
+    [SerializeField, Min(0f)] private float countdownDuration = 3f;
+
     private LevelController _currentLevel;
     private LevelFactory _levelFactory;
     private Coroutine _levelStartRoutine;
@@ -38,6 +42,8 @@ public sealed class RoundController : MonoBehaviour
     public event Action LevelEnded;
     public event Action ShockOccurred;
     public event Action RoundStarted;
+
+    public event Action RoundCountdownStarted;
     public event Action<RoundEndReason> RoundEnded;
 
     private void Awake()
@@ -86,6 +92,40 @@ public sealed class RoundController : MonoBehaviour
             _model.Generation);
 
         Debug.Log("[Round] Раунд запущен");
+        RoundCountdownStarted?.Invoke();
+
+        StartCountdown();
+    }
+
+    // Ждёт окончания отсчёта, затем запускает геймплей раунда.
+    private void StartCountdown()
+    {
+        if (countdownDuration <= 0f)
+        {
+            BeginRoundGameplay();
+            return;
+        }
+
+        StopPendingLevelStart();
+        _levelStartRoutine = StartCoroutine(BeginRoundAfterCountdown(countdownDuration));
+    }
+
+    private IEnumerator BeginRoundAfterCountdown(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        _levelStartRoutine = null;
+
+        if (!_roundActive || _model == null || _model.IsRoundOver)
+            yield break;
+
+        BeginRoundGameplay();
+    }
+
+    private void BeginRoundGameplay()
+    {
+        if (!_roundActive || _model == null || _model.IsRoundOver)
+            return;
+
         RoundStarted?.Invoke();
         OpenLevel(_model.CurrentLevelNumber);
     }

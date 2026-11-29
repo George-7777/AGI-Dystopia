@@ -1,8 +1,17 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
+
+// интонация голоса диктора: определяет тон писка на букве (см. SFXManager)
+public enum LetterVoice
+{
+    Neutral,     // обычный тон
+    Question,    // вопросительная интонация
+    Exclamation  // восклицание
+}
 
 // шаг антракта видео: проигрывает монологи из DialogVideoConfig
 public sealed class VideoPlayer : IntermissionStep
@@ -11,15 +20,21 @@ public sealed class VideoPlayer : IntermissionStep
     [SerializeField] private DialogVideoConfig config;
 
     [Header("Текст")]
-    [Tooltip("Текст внизу экрана. Если не назначен — создаётся на Game Canvas автоматически.")]
+    [Tooltip("Текст внизу экрана. Если не назначен - создаётся на Game Canvas автоматически.")]
     [SerializeField] private TMP_Text videoText;
 
     [Header("Тайминги")]
+    [Tooltip("Задержка перед монологом")]
+    [SerializeField, Min(0f)] private float startDelay = 3f;
+
     [Tooltip("Задержка между буквами, сек.")]
     [SerializeField, Min(0f)] private float charDelay = 0.04f;
 
     [Tooltip("Пауза после полной строки, если у строки holdDuration = 0, сек.")]
     [SerializeField, Min(0f)] private float defaultLineHold = 1.2f;
+
+    // срабатывает на каждой букве строки: передаёт интонацию для тона писка
+    public Action<LetterVoice> letterSpeak;
 
     private readonly StringBuilder _builder = new();
     private TMP_Text _createdText;
@@ -45,6 +60,12 @@ public sealed class VideoPlayer : IntermissionStep
         text.gameObject.SetActive(true);
         text.text = string.Empty;
 
+        // Задержка перед монологом: аналогично отсчёту перед раундом.
+        // Прерывание шага (StopIntermission) останавливает корутину, поэтому
+        // задержка не «протекает» в уже остановленный антракт.
+        if (startDelay > 0f)
+            yield return new WaitForSeconds(startDelay);
+
         for (int i = 0; i < dialogs.Count; i++)
         {
             if (dialogs[i] == null)
@@ -54,7 +75,7 @@ public sealed class VideoPlayer : IntermissionStep
             if (string.IsNullOrEmpty(line))
                 continue;
 
-            yield return TypeLine(text, line);
+            yield return TypeLine(text, line, dialogs[i].Voice);
 
             float hold = dialogs[i].HoldDuration > 0f ? dialogs[i].HoldDuration : defaultLineHold;
             if (hold > 0f)
@@ -70,7 +91,7 @@ public sealed class VideoPlayer : IntermissionStep
         HideText(text);
     }
 
-    private IEnumerator TypeLine(TMP_Text text, string line)
+    private IEnumerator TypeLine(TMP_Text text, string line, LetterVoice voice)
     {
         _builder.Clear();
         text.text = string.Empty;
@@ -79,6 +100,9 @@ public sealed class VideoPlayer : IntermissionStep
         {
             _builder.Append(line[i]);
             text.text = _builder.ToString();
+
+            if (line[i] != ' ')
+                letterSpeak?.Invoke(voice);
 
             if (charDelay > 0f)
                 yield return new WaitForSeconds(charDelay);
