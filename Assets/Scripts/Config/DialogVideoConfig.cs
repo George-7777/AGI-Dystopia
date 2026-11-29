@@ -77,6 +77,9 @@ public sealed class VideoDialogLine
     [Tooltip("Сколько секунд держать строку после печати. 0 — задержка из VideoPlayer.")]
     [SerializeField, Min(0f)] private float holdDuration;
 
+    [Tooltip("Интонация строки: тон голоса диктора (писк на букву).")]
+    [SerializeField] private LetterVoice voice = LetterVoice.Neutral;
+
     public string ResolveText()
     {
         if (!string.IsNullOrWhiteSpace(localizationKey) && LocalizationManager.HasKey(localizationKey))
@@ -86,4 +89,6 @@ public sealed class VideoDialogLine
     }
 
     public float HoldDuration => holdDuration;
+
+    public LetterVoice Voice => voice;
 }

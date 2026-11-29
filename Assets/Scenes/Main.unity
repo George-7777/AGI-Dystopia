@@ -1577,6 +1577,8 @@ MonoBehaviour:
   shockKey: sfx.shock
   matchedKey: sfx.match
   mismatchedKey: sfx.mismatch
+  roundStartKey: sfx.round.start
+  roundSuccessEndKey: sfx.round.end
   audioSource: {fileID: 0}
   volume: 1
 --- !u!114 &771200304
@@ -1591,7 +1593,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa84234cf5c7296418725e0d65d88440, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  soundLibrary: {fileID: 11400000, guid: 56c56d830e6a44f3ad043575354b602e, type: 2}
+  soundLibrary: {fileID: 11400000, guid: 00a69939ecdefc44d9f4d8cfd2fb554b, type: 2}
   firstSource: {fileID: 0}
   secondSource: {fileID: 0}
   volume: 0.73
@@ -1897,10 +1899,10 @@ MonoBehaviour:
     swayAmplitudeMultiplier: 0.1
     swaySpeedMultiplier: 0.2
   player: {fileID: 771200003}
-  shakeIntensity: 0.35
-  shakeDuration: 0.45
+  shakeIntensity: 0.8
+  shakeDuration: 0.5
   shakeFrequency: 22
-  shakeRollAngle: 3
+  shakeRollAngle: 10
   swayRotationScale: 40
 --- !u!1001 &916031744
 PrefabInstance:
