@@ -30,3 +30,7 @@ item.test_score_multiplier.name;НЕЙРОУСКОРИТЕЛЬ;NEURAL ACCELERATO
 item.test_score_multiplier.description;+10% к множителю очков.;+10% to score multiplier.
 dialog.first_section.1;Вы продемонстрировали очень хороший результат в выполнении нашего задания!;
 dialog.first_section.2;В награду вы ничего не получайте);
+menu_play;ИГРАТЬ;PLAY
+menu_settings;НАСТРОЙКИ;SETTINGS
+menu_exit;ВЫЙТИ;EXIT
+menu_language;ЯЗЫК;LANGUAGE
