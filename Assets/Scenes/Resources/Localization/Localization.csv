@@ -34,3 +34,6 @@ menu_play;ИГРАТЬ;PLAY
 menu_settings;НАСТРОЙКИ;SETTINGS
 menu_exit;ВЫЙТИ;EXIT
 menu_language;ЯЗЫК;LANGUAGE
+pause_tittle;ПАУЗА;PAUSE
+pause_resume;ПРОДОЛЖИТЬ;RESUME
+pause_menu;В МЕНЮ;MAIN MENU
