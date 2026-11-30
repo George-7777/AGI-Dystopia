@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a772a542089d1ff8c3ccee392d66647, type: 3}
+  m_Name: FastCoffee1
+  m_EditorClassIdentifier: 
+  _id: fast_coffee_1
+  _displayName: item.fast_coffee_1.name
+  _description: item.fast_coffee_1.description
+  _illustration: {fileID: 0}
+  _rarity: {fileID: 11400000, guid: 27cfca292bd04032bf0814deb4f37078, type: 2}
+  _modelPrefab: {fileID: 100100000, guid: afb139ad443330f43981bccc9182e26f, type: 3}
+  _soundId: 
+  _basePrice: 30
+  drainPercent: 50
+  shakePercent: 0
+  refillToMax: 1
+  duration: 45

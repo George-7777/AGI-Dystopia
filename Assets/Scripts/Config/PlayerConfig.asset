@@ -15,8 +15,6 @@ MonoBehaviour:
   energyCapacity: 100
   baseEnergyDownSpeed: 1
   failMultiplyStep: 1
-  roundShakeAmplitudeStep: 0.3
-  roundShakeSpeedStep: 0.5
   defaultShakeSpeed: 0
   defaultShakeAmplitude: 0
   shockShakeMultiplier: 1.5
@@ -26,7 +24,9 @@ MonoBehaviour:
   lowEnergyShakeMaxMultiplier: 3
   lowEnergyShakeMinAmplitude: 0.2
   lowEnergyShakeMinSpeed: 0.3
+  roundShakeAmplitudeStep: 0.3
+  roundShakeSpeedStep: 0.5
   defaultScoreMultiply: 1
   minLevelReward: 1
-  maxLevelReward: 10
+  maxLevelReward: 8
   maxAttempts: 3

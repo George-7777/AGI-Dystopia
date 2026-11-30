@@ -37,3 +37,39 @@ menu_language;ЯЗЫК;LANGUAGE
 pause_tittle;ПАУЗА;PAUSE
 pause_resume;ПРОДОЛЖИТЬ;RESUME
 pause_menu;В МЕНЮ;MAIN MENU
+item.energy_bar_1.name;ЭНЕРГЕТИЧЕСКИЙ БАТОНЧИК;ENERGY BAR
+item.energy_bar_1.description;Восполняет 25 энергии.;Restores 25 energy.
+item.energy_bar_2.name;ЭНЕРГЕТИЧЕСКИЙ БАТОНЧИК XL;ENERGY BAR XL
+item.energy_bar_2.description;Восполняет 50 энергии.;Restores 50 energy.
+item.energy_bar_3.name;ЭНЕРГЕТИЧЕСКИЙ БАТОНЧИК XXL;ENERGY BAR XXL
+item.energy_bar_3.description;Восполняет 75 энергии.;Restores 75 energy.
+item.labor_efficiency_1.name;ЭФФЕКТИВНОСТЬ ТРУДА™;LABOR EFFICIENCY™
+item.labor_efficiency_1.description;Энергия расходуется на 30% медленнее в течение 60 секунд.;Energy drains 30% slower for 60 seconds.
+item.labor_efficiency_2.name;ЭФФЕКТИВНОСТЬ ТРУДА™+;LABOR EFFICIENCY™+
+item.labor_efficiency_2.description;Энергия расходуется на 50% медленнее в течение 90 секунд.;Energy drains 50% slower for 90 seconds.
+item.labor_efficiency_3.name;ЭФФЕКТИВНОСТЬ ТРУДА™ PRO;LABOR EFFICIENCY™ PRO
+item.labor_efficiency_3.description;Энергия расходуется на 50% медленнее. Бессрочно.;Energy drains 50% slower. Permanently.
+item.sedative_1.name;УСПОКОИТЕЛЬНОЕ;SEDATIVE
+item.sedative_1.description;Тряска рук ниже на 50% в течение 30 секунд.;Hand shake reduced by 50% for 30 seconds.
+item.sedative_2.name;УСПОКОИТЕЛЬНОЕ+;SEDATIVE+
+item.sedative_2.description;Тряска рук ниже на 75% в течение 60 секунд.;Hand shake reduced by 75% for 60 seconds.
+item.gloves.name;ПЕРЧАТКИ;GLOVES
+item.gloves.description;Удар током раскачивает руки в два раза слабее.;Electric shock shakes hands half as much.
+item.quick_money_1.name;БЫСТРОДЕНЬГИ™;QUICK MONEY™
+item.quick_money_1.description;Множитель валюты +25% на 60 секунд.;Currency multiplier +25% for 60 seconds.
+item.quick_money_2.name;БЫСТРОДЕНЬГИ™+;QUICK MONEY™+
+item.quick_money_2.description;Множитель валюты +50% на 120 секунд.;Currency multiplier +50% for 120 seconds.
+item.quick_money_3.name;БЫСТРОДЕНЬГИ™ PRO;QUICK MONEY™ PRO
+item.quick_money_3.description;Множитель валюты +75%. Бессрочно.;Currency multiplier +75%. Permanently.
+item.fast_coffee_1.name;КОФЕ БЫСТРОГО ДЕЙСТВИЯ;FAST-ACTING COFFEE
+item.fast_coffee_1.description;Заполняет энергию до максимума, но 45 секунд энергия расходуется на 50% быстрее.;Fills energy to maximum, but energy drains 50% faster for 45 seconds.
+item.fast_coffee_2.name;КОФЕ БЫСТРОГО ДЕЙСТВИЯ+;FAST-ACTING COFFEE+
+item.fast_coffee_2.description;Заполняет энергию до максимума, но 45 секунд энергия расходуется вдвое быстрее.;Fills energy to maximum, but energy drains twice as fast for 45 seconds.
+item.cold_drink_1.name;ХОЛОДНЫЙ НАПИТОК;COLD DRINK
+item.cold_drink_1.description;Энергия расходуется на 60% медленнее, но тряска сильнее на 100%.;Energy drains 60% slower, but shake increases by 100%.
+item.cold_drink_2.name;ХОЛОДНЫЙ НАПИТОК+;COLD DRINK+
+item.cold_drink_2.description;Энергия расходуется на 85% медленнее, но тряска сильнее на 200%.;Energy drains 85% slower, but shake increases by 200%.
+item.very_quick_money.name;ОЧЕНЬБЫСТРОДЕНЬГИ™;VERY QUICK MONEY™
+item.very_quick_money.description;Множитель валюты +150%, но тряска сильнее на 150%. Очень нервная штука.;Currency multiplier +150%, but shake increases by 150%. Very nerve-wracking.
+item.contract.name;ДОГОВОР;CONTRACT
+item.contract.description;Забирает одну попытку и выплачивает 30 валюты.;Removes one attempt and pays you 30 currency.

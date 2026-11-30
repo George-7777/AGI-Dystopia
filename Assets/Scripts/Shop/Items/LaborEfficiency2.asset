@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a772a542089d1ff8c3ccee392d66647, type: 3}
+  m_Name: LaborEfficiency2
+  m_EditorClassIdentifier: 
+  _id: labor_efficiency_2
+  _displayName: item.labor_efficiency_2.name
+  _description: item.labor_efficiency_2.description
+  _illustration: {fileID: 0}
+  _rarity: {fileID: 11400000, guid: e93ba6f9be1748b098bf1a6b83a11059, type: 2}
+  _modelPrefab: {fileID: 100100000, guid: cfc9430fdbe478943aeafd6d7249b96e, type: 3}
+  _soundId: 
+  _basePrice: 45
+  drainPercent: -50
+  shakePercent: 0
+  refillToMax: 0
+  duration: 90
