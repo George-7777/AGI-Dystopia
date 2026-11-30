@@ -7,6 +7,7 @@ public sealed class AttemptsView : MonoBehaviour
     private const string AttemptsFormatKey = "ui.attempts";
 
     [SerializeField] private PlayerController player;
+    [SerializeField] private ShopController shopController;
     [SerializeField] private TMP_Text attemptsText;
 
     private AttemptsModel _attempts;
@@ -34,6 +35,40 @@ public sealed class AttemptsView : MonoBehaviour
     private void Start()
     {
         TryBind();
+    }
+
+    private void OnEnable()
+    {
+        if (shopController == null)
+            shopController = FindFirstObjectByType<ShopController>();
+
+        if (shopController == null)
+            return;
+
+        // на время магазина текст попыток неактуален - скрываем
+        shopController.Opened += OnShopOpened;
+        shopController.Closed += OnShopClosed;
+    }
+
+    private void OnDisable()
+    {
+        if (shopController == null)
+            return;
+
+        shopController.Opened -= OnShopOpened;
+        shopController.Closed -= OnShopClosed;
+    }
+
+    private void OnShopOpened()
+    {
+        if (attemptsText != null)
+            attemptsText.gameObject.SetActive(false);
+    }
+
+    private void OnShopClosed()
+    {
+        if (attemptsText != null)
+            attemptsText.gameObject.SetActive(true);
     }
 
     private void OnDestroy()

@@ -359,6 +359,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 30141135}
   m_CullTransparentMesh: 1
+--- !u!1 &110574406
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 110574407}
+  m_Layer: 0
+  m_Name: itemsSpawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 1206586993520771344, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &110574407
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 110574406}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.178, y: 1.698, z: -1.287}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 159575579}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &132643305
 GameObject:
   m_ObjectHideFlags: 0
@@ -632,6 +663,7 @@ GameObject:
   - component: {fileID: 7182934056123456701}
   - component: {fileID: 7182934056123456702}
   - component: {fileID: 7182934056123456703}
+  - component: {fileID: 7182934056123456704}
   m_Layer: 6
   m_Name: Screen
   m_TagString: Untagged
@@ -2467,7 +2499,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundLibrary: {fileID: 11400000, guid: 00a69939ecdefc44d9f4d8cfd2fb554b, type: 2}
   shopController: {fileID: 0}
+  roundController: {fileID: 0}
   shopMusic: music.shop
+  gameMusic: music.game
   firstSource: {fileID: 0}
   secondSource: {fileID: 0}
   volume: 0.73
@@ -2987,7 +3021,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: c5f47fbdbafe49441aed2e7482af3396, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 110574407}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c5f47fbdbafe49441aed2e7482af3396, type: 3}
 --- !u!1001 &1016093630
@@ -3020,7 +3057,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f0fe6cfc32d9e64ab290dac2e2dd97b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.8
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f0fe6cfc32d9e64ab290dac2e2dd97b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3065,13 +3102,43 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1f0fe6cfc32d9e64ab290dac2e2dd97b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1047357724}
   m_SourcePrefab: {fileID: 100100000, guid: 1f0fe6cfc32d9e64ab290dac2e2dd97b, type: 3}
 --- !u!4 &1016093631 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1f0fe6cfc32d9e64ab290dac2e2dd97b, type: 3}
   m_PrefabInstance: {fileID: 1016093630}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1047357721 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1f0fe6cfc32d9e64ab290dac2e2dd97b, type: 3}
+  m_PrefabInstance: {fileID: 1016093630}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1047357724
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1047357721}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 19f5eded1d340f24ab4128d3162e591f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1106654836
 GameObject:
   m_ObjectHideFlags: 0
@@ -4390,6 +4457,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 771200003}
+  shopController: {fileID: 0}
   attemptsText: {fileID: 132643307}
 --- !u!1 &1698647543
 GameObject:
@@ -4425,6 +4493,7 @@ MonoBehaviour:
   startDelay: 3
   charDelay: 0.04
   defaultLineHold: 1.2
+  mask: {fileID: 1047357724}
 --- !u!4 &1698647545
 Transform:
   m_ObjectHideFlags: 0
@@ -15729,8 +15798,33 @@ MonoBehaviour:
   shopController: {fileID: 7182934056123456701}
   player: {fileID: 771200003}
   videoStep: {fileID: 1698647544}
-  lossStep: {fileID: 0}
+  lossStep: {fileID: 1698647544}
   startOnStart: 1
+--- !u!114 &7182934056123456704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174682426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef6e83106d30fa64e8b5e3c9c138bfda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shopController: {fileID: 0}
+  spawnPoint: {fileID: 110574407}
+  manualLandingY: 0
+  tableName: "\u043F\u0435\u0440\u0435\u0432\u043E\u0440\u0430\u0447\u0438\u0432\u0430\u044E\u0449\u0438\u0439\u0441\u044F
+    \u0441\u0442\u043E\u043B"
+  spawnName: itemsSpawn
+  fit: 0.202
+  pipeDiameter: 0
+  pipeName: "\u0442\u0440\u0443\u0431\u0430NEW"
+  gravity: 14
+  maxFallDuration: 0.8
+  bounceFraction: 0.2
+  spinSpeed: 160
 --- !u!4 &7215895019522506488
 Transform:
   m_ObjectHideFlags: 0

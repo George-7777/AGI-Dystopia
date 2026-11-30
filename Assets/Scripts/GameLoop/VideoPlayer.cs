@@ -33,6 +33,10 @@ public sealed class VideoPlayer : IntermissionStep
     [Tooltip("Пауза после полной строки, если у строки holdDuration = 0, сек.")]
     [SerializeField, Min(0f)] private float defaultLineHold = 1.2f;
 
+    [Header("Маска-собеседник")]
+    [Tooltip("Говорящая маска с Animator (состояния Hidden/Appear/Talk). Пусто — ищется объект mask_new в сцене.")]
+    [SerializeField] private Animator mask;
+
     // срабатывает на каждой букве строки: передаёт интонацию для тона писка
     public Action<LetterVoice> letterSpeak;
 
@@ -49,13 +53,20 @@ public sealed class VideoPlayer : IntermissionStep
             yield break;
         }
 
-        IReadOnlyList<VideoDialogLine> dialogs = config.ResolveSequence(context.LoopIndex);
+        // При поражении играем монолог по номеру поражения, иначе - монолог цикла.
+        IReadOnlyList<VideoDialogLine> dialogs = context.Kind == IntermissionKind.Loss
+            ? config.ResolveLossSequence(context.LossNumber)
+            : config.ResolveSequence(context.LoopIndex);
+
         if (dialogs.Count == 0)
             yield break;
 
         TMP_Text text = EnsureText();
         if (text == null)
             yield break;
+
+        // маска выезжает во время стартовой задержки, до первой строки
+        ShowMask();
 
         text.gameObject.SetActive(true);
         text.text = string.Empty;
@@ -83,12 +94,60 @@ public sealed class VideoPlayer : IntermissionStep
         }
 
         HideText(text);
+        HideMask();
     }
 
     private void OnDisable()
     {
         TMP_Text text = videoText != null ? videoText : _createdText;
         HideText(text);
+        HideMask();
+    }
+
+    // Показывает маску: активирует объект, сбрасывает в Hidden и запускает выезд.
+    // «Скрытое» состояние маски — за панелью экрана по Z, поэтому деактивировать объект
+    // после выезда не нужно: прерванный антракт не оставит маску висеть видимой.
+    private void ShowMask()
+    {
+        Animator animator = ResolveMask();
+        if (animator == null)
+            return;
+
+        animator.gameObject.SetActive(true);
+        animator.Play("Hidden", 0, 0f);
+        animator.SetTrigger("Show");
+    }
+
+    // Прячет маску: симметричный обратный выезд за панель.
+    private void HideMask()
+    {
+        Animator animator = mask;
+        if (animator == null)
+            return;
+
+        animator.ResetTrigger("Show");
+        animator.SetTrigger("Hide");
+    }
+
+    // Ищет маску один раз: среди неактивных Animator'ов сцены по имени mask_new.
+    private Animator ResolveMask()
+    {
+        if (mask == null)
+        {
+            foreach (Animator animator in FindObjectsByType<Animator>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (animator != null && animator.gameObject.name == "mask_new")
+                {
+                    mask = animator;
+                    break;
+                }
+            }
+
+            if (mask == null)
+                Debug.LogWarning("[Video] Маска mask_new с Animator не найдена — монолог без собеседника.", this);
+        }
+
+        return mask;
     }
 
     private IEnumerator TypeLine(TMP_Text text, string line, LetterVoice voice)

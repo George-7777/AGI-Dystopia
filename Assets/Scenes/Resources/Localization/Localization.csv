@@ -93,3 +93,7 @@ dialog.loop8.1;Вы на финишной кривой! Осталось сов�
 dialog.loop8.2;Уже скоро. Вы сами. Увидите;Soon. You. Will. See
 dialog.loop8.3;До каких высот поднялось человечество благодаря вашей помощи и 99 другим добровольцам(?);To what heights has humanity risen thanks to your help and 99 other volunteers(?)
 dialog.loop8.4;Выполним финальный тест и завершим процесс обучения!;Let us take the final test and complete the training process!
+dialog.loss.1.1;Упс! Вы допустили небольшую ошибку. Надеюсь, наш ЭЛЕКТРИЧЕСКИЙ РАЗРЯД помог вам!;Oops! You made a small mistake. Hopefully, our ELECTRIC SHOCK helped you!
+dialog.loss.1.2;Продолжим с того места, где остановились;Let us continue from where we left off
+dialog.loss.2.1;Опять!? Ну вы, конечно же, даете.;Again!? Well, you sure are something.
+dialog.loss.2.2;Но мы тоже даём - ещё одну попытку.;But we are giving one too - another try.

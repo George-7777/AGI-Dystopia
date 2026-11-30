@@ -28,5 +28,5 @@ MonoBehaviour:
   roundShakeSpeedStep: 0.5
   defaultScoreMultiply: 1
   minLevelReward: 1
-  maxLevelReward: 8
+  maxLevelReward: 5
   maxAttempts: 3

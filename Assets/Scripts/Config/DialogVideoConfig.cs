@@ -12,6 +12,9 @@ public sealed class DialogVideoConfig : ScriptableObject
     [Tooltip("Монолог конкретного цикла: loopIndex 0 - первый цикл и т.д.")]
     [SerializeField] private List<LoopDialogs> loopDialogs = new();
 
+    [Tooltip("Монологи при поражении: lossNumber - номер проигрыша (1-based).")]
+    [SerializeField] private List<LossDialogs> lossDialogs = new();
+
     public IReadOnlyList<VideoDialogLine> DefaultDialogs =>
         defaultDialogs ??= new List<VideoDialogLine>();
 
@@ -30,6 +33,33 @@ public sealed class DialogVideoConfig : ScriptableObject
         return DefaultDialogs;
     }
 
+    // монолог при N-м поражении: точное совпадение, иначе ближайший меньший номер,
+    // иначе монолог по умолчанию
+    public IReadOnlyList<VideoDialogLine> ResolveLossSequence(int lossNumber)
+    {
+        LossDialogs best = null;
+
+        if (lossDialogs != null)
+        {
+            foreach (LossDialogs entry in lossDialogs)
+            {
+                if (entry == null || entry.Dialogs.Count == 0)
+                    continue;
+
+                if (entry.LossNumber == lossNumber)
+                    return entry.Dialogs;
+
+                if (entry.LossNumber < lossNumber && (best == null || entry.LossNumber > best.LossNumber))
+                    best = entry;
+            }
+        }
+
+        if (best != null)
+            return best.Dialogs;
+
+        return DefaultDialogs;
+    }
+
     public bool HasContent
     {
         get
@@ -37,13 +67,22 @@ public sealed class DialogVideoConfig : ScriptableObject
             if (DefaultDialogs.Count > 0)
                 return true;
 
-            if (loopDialogs == null)
-                return false;
-
-            foreach (LoopDialogs entry in loopDialogs)
+            if (loopDialogs != null)
             {
-                if (entry != null && entry.Dialogs.Count > 0)
-                    return true;
+                foreach (LoopDialogs entry in loopDialogs)
+                {
+                    if (entry != null && entry.Dialogs.Count > 0)
+                        return true;
+                }
+            }
+
+            if (lossDialogs != null)
+            {
+                foreach (LossDialogs entry in lossDialogs)
+                {
+                    if (entry != null && entry.Dialogs.Count > 0)
+                        return true;
+                }
             }
 
             return false;
@@ -60,6 +99,20 @@ public sealed class LoopDialogs
     [SerializeField] private List<VideoDialogLine> dialogs = new();
 
     public int LoopIndex => loopIndex;
+
+    public IReadOnlyList<VideoDialogLine> Dialogs =>
+        dialogs ??= new List<VideoDialogLine>();
+}
+
+[Serializable]
+public sealed class LossDialogs
+{
+    [Tooltip("Номер поражения (1-based): 1 - первое поражение, 2 - второе и т.д.")]
+    [SerializeField, Min(1)] private int lossNumber = 1;
+
+    [SerializeField] private List<VideoDialogLine> dialogs = new();
+
+    public int LossNumber => lossNumber;
 
     public IReadOnlyList<VideoDialogLine> Dialogs =>
         dialogs ??= new List<VideoDialogLine>();
