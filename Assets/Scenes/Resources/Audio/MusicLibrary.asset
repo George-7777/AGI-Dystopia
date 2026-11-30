@@ -20,3 +20,5 @@ MonoBehaviour:
       value: {fileID: 8300000, guid: 90d841817093cb0459ac53c3781312ed, type: 3}
     - key: music.shop_again
       value: {fileID: 8300000, guid: 0a25340e584aff0498c5bb7664454be6, type: 3}
+    - key: music.game
+      value: {fileID: 8300000, guid: cf331a76d9955594ab55d758df6f7ad7, type: 3}

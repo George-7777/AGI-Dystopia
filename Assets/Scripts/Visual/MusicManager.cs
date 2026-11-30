@@ -11,9 +11,11 @@ public class MusicManager : MonoBehaviour
 
     [Header("События")]
     [SerializeField] private ShopController shopController;
+    [SerializeField] private RoundController roundController;
 
     [Header("Ключи")]
     [SerializeField] private string shopMusic = "music.shop";
+    [SerializeField] private string gameMusic = "music.game";
 
     [Header("Воспроизведение")]
     [SerializeField] private AudioSource firstSource;
@@ -50,11 +52,20 @@ public class MusicManager : MonoBehaviour
         if (shopController == null)
             shopController = FindFirstObjectByType<ShopController>();
 
-        if (shopController == null)
-            return;
+        if (shopController != null)
+        {
+            shopController.Opened += OnShopOpened;
+            shopController.Closed += OnShopClosed;
+        }
 
-        shopController.Opened += OnShopOpened;
-        shopController.Closed += OnShopClosed;
+        if (roundController == null)
+            roundController = FindFirstObjectByType<RoundController>();
+
+        if (roundController != null)
+        {
+            roundController.RoundStarted += OnRoundStarted;
+            roundController.RoundEnded += OnRoundEnded;
+        }
     }
 
     private void OnDisable()
@@ -64,6 +75,12 @@ public class MusicManager : MonoBehaviour
             shopController.Opened -= OnShopOpened;
             shopController.Closed -= OnShopClosed;
         }
+
+        if (roundController != null)
+        {
+            roundController.RoundStarted -= OnRoundStarted;
+            roundController.RoundEnded -= OnRoundEnded;
+        }
     }
 
     private void OnShopOpened()
@@ -72,6 +89,16 @@ public class MusicManager : MonoBehaviour
     }
 
     private void OnShopClosed()
+    {
+        StopMusic();
+    }
+
+    private void OnRoundStarted()
+    {
+        PlayMusic(gameMusic);
+    }
+
+    private void OnRoundEnded(RoundEndReason reason)
     {
         StopMusic();
     }
