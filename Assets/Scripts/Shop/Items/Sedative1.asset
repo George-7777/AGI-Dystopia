@@ -17,8 +17,8 @@ MonoBehaviour:
   _description: item.sedative_1.description
   _illustration: {fileID: 0}
   _rarity: {fileID: 11400000, guid: e93ba6f9be1748b098bf1a6b83a11059, type: 2}
-  _modelPrefab: {fileID: 100100000, guid: d8c52c8eb32394b4684606d59efd1c21, type: 3}
-  _soundId: 
+  _modelPrefab: {fileID: 919132149155446097, guid: d8c52c8eb32394b4684606d59efd1c21, type: 3}
+  _soundId: sfx.shop.items.sleep_drink
   _basePrice: 20
   calmPercent: 50
   duration: 30

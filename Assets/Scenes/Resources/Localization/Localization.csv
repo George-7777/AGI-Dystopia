@@ -28,8 +28,8 @@ item.test_energy_capacity.name;АВАРИЙНЫЙ ГЕНЕРАТОР;EMERGENCY G
 item.test_energy_capacity.description;+25 к максимальному запасу энергии.;+25 to maximum energy capacity.
 item.test_score_multiplier.name;НЕЙРОУСКОРИТЕЛЬ;NEURAL ACCELERATOR
 item.test_score_multiplier.description;+10% к множителю очков.;+10% to score multiplier.
-dialog.first_section.1;Вы продемонстрировали очень хороший результат в выполнении нашего задания!;
-dialog.first_section.2;В награду вы ничего не получайте);
+dialog.first_section.1;Вы продемонстрировали очень хороший результат в выполнении нашего задания!;You have demonstrated a very good result in completing our assignment!
+dialog.first_section.2;В награду вы ничего не получаете);As a reward, you receive nothing);
 menu_play;ИГРАТЬ;PLAY
 menu_settings;НАСТРОЙКИ;SETTINGS
 menu_exit;ВЫЙТИ;EXIT
@@ -73,3 +73,23 @@ item.very_quick_money.name;ОЧЕНЬБЫСТРОДЕНЬГИ™;VERY QUICK MONE
 item.very_quick_money.description;Множитель валюты +150%, но тряска сильнее на 150%. Очень нервная штука.;Currency multiplier +150%, but shake increases by 150%. Very nerve-wracking.
 item.contract.name;ДОГОВОР;CONTRACT
 item.contract.description;Забирает одну попытку и выплачивает 30 валюты.;Removes one attempt and pays you 30 currency.
+dialog.loop0.1;Поздравляем с успешным завершением вашего первого задания!;Congratulations on successfully completing your first assignment!
+dialog.loop0.2;Следующие задачи будут немногим сложнее этих, но за них полагается большее вознаграждение.;The next tasks will be a little harder, but they come with a bigger reward.
+dialog.loop0.3;Приготовьтесь к следующему этапу! Будьте внимательны, при выборе фигур!;Get ready for the next stage! Be careful when picking figures!
+dialog.loop1.1;Ах-да, мы совсем забыли вам сообщить, для чего вы вообще зарабатываете эти баллы!;Ah right, we completely forgot to tell you what you are even earning these points for!
+dialog.loop1.2;Теперь вы можете их потратить в магазине! Наша компания предоставляет множество продуктов по заниженной цене для <s>подопытных</s> добровольцев!;Now you can spend them in the shop! Our company offers plenty of products at reduced prices for <s>test subjects</s> volunteers!
+dialog.loop2.1;Добавим немного динамики! Старайтесь не промахнуться по фигуре, иначе...;Let us add some dynamics! Try not to miss the figure, otherwise...
+dialog.loop2.2;...мы вас <color=red><b><i>подбодрим</i></b></color>!;...we will <color=red><b><i>cheer you up</i></b></color>!
+dialog.loop3.1;Постарайтесь не запутаться на новых уровнях! Иначе...;Try not to get confused on the new levels! Otherwise...
+dialog.loop3.2;......не знаю...просто не допускайте ошибок! Иначе вы заработаете мало денег, а сейчас будет ещё один магазин!;......no idea...just do not make mistakes! Otherwise you will earn little money, and there will be another shop!
+dialog.loop5.1;Итак, пройдено больше половины пути! Вы внесли большой вклад в развитие великого искусственного интеллекта!;So, more than half of the way is done! You have made a great contribution to the development of the great artificial intelligence!
+dialog.loop5.2;Но впереди ещё много работы! Продолжаем в том же духе! Во имя инноваций!;But there is still a lot of work ahead! Keep it up! In the name of innovation!
+dialog.loop5.3;А сейчас, условия посложнее;And now, harder conditions
+dialog.loop6.1;а сейча;and no
+dialog.loop6.2;а сейчас;and now
+dialog.loop6.3;а сейчас?;and now?
+dialog.loop6.4;<color=aqua>УСКОРИМ ТЕМП!!!</color>;<color=aqua>WE SPEED UP THE PACE!!!</color>
+dialog.loop8.1;Вы на финишной кривой! Осталось совсем немного;You are on the final stretch! Very little is left
+dialog.loop8.2;Уже скоро. Вы сами. Увидите;Soon. You. Will. See
+dialog.loop8.3;До каких высот поднялось человечество благодаря вашей помощи и 99 другим добровольцам(?);To what heights has humanity risen thanks to your help and 99 other volunteers(?)
+dialog.loop8.4;Выполним финальный тест и завершим процесс обучения!;Let us take the final test and complete the training process!

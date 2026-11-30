@@ -17,8 +17,8 @@ MonoBehaviour:
   _description: item.gloves.description
   _illustration: {fileID: 0}
   _rarity: {fileID: 11400000, guid: e93ba6f9be1748b098bf1a6b83a11059, type: 2}
-  _modelPrefab: {fileID: 100100000, guid: 0a7204f41519d1a4c967b85ed455acaa, type: 3}
-  _soundId: 
+  _modelPrefab: {fileID: 919132149155446097, guid: 0a7204f41519d1a4c967b85ed455acaa, type: 3}
+  _soundId: sfx.shop.items.hands
   _basePrice: 40
   shockFactor: 0.5
   duration: -1

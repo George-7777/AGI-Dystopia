@@ -17,8 +17,8 @@ MonoBehaviour:
   _description: item.very_quick_money.description
   _illustration: {fileID: 0}
   _rarity: {fileID: 11400000, guid: 27cfca292bd04032bf0814deb4f37078, type: 2}
-  _modelPrefab: {fileID: 100100000, guid: 60c28e7111c32d948a2d360263a0ca65, type: 3}
-  _soundId: 
+  _modelPrefab: {fileID: 919132149155446097, guid: 60c28e7111c32d948a2d360263a0ca65, type: 3}
+  _soundId: sfx.shop.items.contract
   _basePrice: 120
   multiplierPercent: 150
   shakePercent: 150

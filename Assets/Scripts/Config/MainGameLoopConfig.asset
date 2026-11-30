@@ -29,9 +29,7 @@ MonoBehaviour:
         allowedForms: 
         allowedColors: []
       interval: 1.5
-      guaranteedLevels:
-      - levelNumber: 1
-        level: {fileID: 8245895291233732123, guid: ea2136be004e858516671601f8fcb5f7, type: 3}
+      guaranteedLevels: []
     shopEnabled: 0
     shopChance: 0
     shopConfig:
@@ -59,13 +57,21 @@ MonoBehaviour:
         allowedColors: []
       interval: 1.2
       guaranteedLevels: []
-    shopEnabled: 0
-    shopChance: 0
+    shopEnabled: 1
+    shopChance: 1
     shopConfig:
       minTime: 7
       maxTime: 10
-      itemCount: 3
-      itemVariants: []
+      itemCount: 2
+      itemVariants:
+      - Item: {fileID: 11400000, guid: 61935aa981f0891c23ac4945bc5cc283, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: 8ec17bb3d8117fa4ce20a1786f7b5beb, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: c40b48ed18fdf1b2d5e0b1f578c0ae67, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: f980f7d7c809f64f3c45b3430cd17c6c, type: 2}
+        Weight: 1
     videoChance: 0
     typeChangeLoop: 0
     customNextLoopIndex: -1
@@ -121,13 +127,25 @@ MonoBehaviour:
         level: {fileID: 6072065397694602089, guid: 63725ba250494c922a7d0c46225ae18d, type: 3}
       - levelNumber: 12
         level: {fileID: 8433967078849370868, guid: d6ae94274439b673335a3a2d58bb7701, type: 3}
-    shopEnabled: 0
-    shopChance: 0
+    shopEnabled: 1
+    shopChance: 1
     shopConfig:
       minTime: 5
       maxTime: 10
       itemCount: 3
-      itemVariants: []
+      itemVariants:
+      - Item: {fileID: 11400000, guid: c40b48ed18fdf1b2d5e0b1f578c0ae67, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: c5ab87ae99e73e55e859bc148531ca39, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: f980f7d7c809f64f3c45b3430cd17c6c, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: 49f330676bbcd7633264f94f2f6e1a03, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: afb8cedfa2f0f4280740d397f8f69059, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: b53f68dad628a32845907677a16fa1df, type: 2}
+        Weight: 1
     videoChance: 0
     typeChangeLoop: 0
     customNextLoopIndex: -1
@@ -191,13 +209,27 @@ MonoBehaviour:
         level: {fileID: 1549057089780107296, guid: 11b2fa8eb1c324538d02252700f6ec67, type: 3}
       - levelNumber: 12
         level: {fileID: 5947383069818368314, guid: 4534ed46207c2b1bd8bfb309d6fb1db2, type: 3}
-    shopEnabled: 0
-    shopChance: 0
+    shopEnabled: 1
+    shopChance: 1
     shopConfig:
       minTime: 5
       maxTime: 10
-      itemCount: 3
-      itemVariants: []
+      itemCount: 4
+      itemVariants:
+      - Item: {fileID: 11400000, guid: d05de218b3d80c8b9c5f1cd7e75f0b0e, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: e6142cd76dbcacee9cee27a9f579c306, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: b53f68dad628a32845907677a16fa1df, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: 66f9b30e4f191a20a96d347ca815ff04, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: 49f330676bbcd7633264f94f2f6e1a03, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: 78fe42ce9dba49c8a46f0fc367de9c4c, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: 211e9454856b2485d527d3e2854ac064, type: 2}
+        Weight: 1
     videoChance: 0
     typeChangeLoop: 0
     customNextLoopIndex: -1
@@ -252,13 +284,23 @@ MonoBehaviour:
         allowedColors: []
       interval: 0.9
       guaranteedLevels: []
-    shopEnabled: 0
-    shopChance: 0
+    shopEnabled: 1
+    shopChance: 1
     shopConfig:
       minTime: 5
       maxTime: 10
       itemCount: 3
-      itemVariants: []
+      itemVariants:
+      - Item: {fileID: 11400000, guid: 77d6ac1f80e19525360c96842e857ce3, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: 60f369fb25ec2d29e1c08298f3bc12e0, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: 18a7b4cf4801e9346577ef9f3ca53ccc, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: 90cd3f0965f1feb0424ea94244f616cd, type: 2}
+        Weight: 1
+      - Item: {fileID: 11400000, guid: 249a75fca9920ada1305146429217330, type: 2}
+        Weight: 1
     videoChance: 0
     typeChangeLoop: 0
     customNextLoopIndex: -1

@@ -17,8 +17,8 @@ MonoBehaviour:
   _description: item.cold_drink_2.description
   _illustration: {fileID: 0}
   _rarity: {fileID: 11400000, guid: 27cfca292bd04032bf0814deb4f37078, type: 2}
-  _modelPrefab: {fileID: 100100000, guid: afb139ad443330f43981bccc9182e26f, type: 3}
-  _soundId: 
+  _modelPrefab: {fileID: 919132149155446097, guid: afb139ad443330f43981bccc9182e26f, type: 3}
+  _soundId: sfx.shop.items.cold_drink
   _basePrice: 70
   drainPercent: -85
   shakePercent: 200

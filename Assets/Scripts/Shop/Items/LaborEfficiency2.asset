@@ -17,8 +17,8 @@ MonoBehaviour:
   _description: item.labor_efficiency_2.description
   _illustration: {fileID: 0}
   _rarity: {fileID: 11400000, guid: e93ba6f9be1748b098bf1a6b83a11059, type: 2}
-  _modelPrefab: {fileID: 100100000, guid: cfc9430fdbe478943aeafd6d7249b96e, type: 3}
-  _soundId: 
+  _modelPrefab: {fileID: 919132149155446097, guid: cfc9430fdbe478943aeafd6d7249b96e, type: 3}
+  _soundId: sfx.shop.items.work_effect
   _basePrice: 45
   drainPercent: -50
   shakePercent: 0

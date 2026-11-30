@@ -17,8 +17,8 @@ MonoBehaviour:
   _description: item.contract.description
   _illustration: {fileID: 0}
   _rarity: {fileID: 11400000, guid: 27cfca292bd04032bf0814deb4f37078, type: 2}
-  _modelPrefab: {fileID: 100100000, guid: 55d538fa0bf29ec47b2011b5e4eaea19, type: 3}
-  _soundId: 
+  _modelPrefab: {fileID: 919132149155446097, guid: 55d538fa0bf29ec47b2011b5e4eaea19, type: 3}
+  _soundId: sfx.shop.items.contract
   _basePrice: 10
   attemptsCost: 1
   payout: 30
