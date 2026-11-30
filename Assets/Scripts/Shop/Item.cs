@@ -11,6 +11,7 @@ public abstract class Item : ScriptableObject
 
     [Header("Visual")]
     [SerializeField] private GameObject _modelPrefab;
+    [SerializeField] private string _soundId;
 
     [Header("Shop")]
     [SerializeField] private int _basePrice;
@@ -22,6 +23,8 @@ public abstract class Item : ScriptableObject
     public RaritySO Rarity => _rarity;
     public GameObject ModelPrefab => _modelPrefab;
     public int BasePrice => _basePrice;
+
+    public string SoundId { get => _soundId; set => _soundId = value; }
 
     public abstract void Apply();
 }

@@ -20,3 +20,33 @@ MonoBehaviour:
       value: {fileID: 8300000, guid: 4c4fdfc1099e1c34c835ab3ecfe10d99, type: 3}
     - key: sfx.mismatch
       value: {fileID: 8300000, guid: 95443c71650716941bb360c7d4288b3c, type: 3}
+    - key: sfx.monolog.dictor
+      value: {fileID: 8300000, guid: 03349e3b45b8351449a4c2ca039f6bae, type: 3}
+    - key: sfx.monolog.screenshot_2_voice
+      value: {fileID: 8300000, guid: 30381b9ce1ed592478c6b14914d063d5, type: 3}
+    - key: sfx.round.start
+      value: {fileID: 8300000, guid: ff9d26ce47d627f47a81a2a098668201, type: 3}
+    - key: sfx.round.end
+      value: {fileID: 8300000, guid: 0985a5aa141164d4ea1a1b0ada1d45d0, type: 3}
+    - key: sfx.shop.items.contract
+      value: {fileID: 8300000, guid: ad8360d6739b7d74f94966e8459767df, type: 3}
+    - key: sfx.shop.items.cold_drink
+      value: {fileID: 8300000, guid: 9c36d8f997b960e448a1ce08441ead79, type: 3}
+    - key: sfx.shop.items.fast_coffee
+      value: {fileID: 8300000, guid: 54221cc21df7c7d4380a60712a20deec, type: 3}
+    - key: sfx.shop.items.snickers
+      value: {fileID: 8300000, guid: e2d1a084c6740f24bb13b25b2b7f18da, type: 3}
+    - key: sfx.shop.items.snickers2
+      value: {fileID: 8300000, guid: 3127bc40a65ad34478f8a8a94164b5f9, type: 3}
+    - key: sfx.shop.items.sleep_drink
+      value: {fileID: 8300000, guid: 91b9f326603d4cc48920fd8cce120558, type: 3}
+    - key: sfx.shop.items.work_effect
+      value: {fileID: 8300000, guid: 3fa8092995253804781c32f2370e0515, type: 3}
+    - key: sfx.shop.items.hands
+      value: {fileID: 8300000, guid: 612c248f812f8ba4592a3a18287dcb77, type: 3}
+    - key: sfx.shop.items.hands2
+      value: {fileID: 8300000, guid: 39b1ba6cc3e08c643a917dbafad79c90, type: 3}
+    - key: sfx.ui.electro_button
+      value: {fileID: 8300000, guid: 62cd6f7a7d7a3874ba97abd2e6582dac, type: 3}
+    - key: sfx.ui.pause_button
+      value: {fileID: 8300000, guid: a6759c5821abebc4ca721a22097a7d77, type: 3}

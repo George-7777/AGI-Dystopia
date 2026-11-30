@@ -19,6 +19,12 @@ public sealed class ShopController : MonoBehaviour
     // сообщает циклу о своем закрытии
     public event Action Closed;
 
+    // магазин открылся для игрока: музыка магазина и прочие эффекты
+    public event Action Opened;
+
+    // выдал предмет при покупке: звук из конфига предмета и прочие эффекты
+    public event Action<Item> ItemPurchased;
+
     private void Awake()
     {
         ResolveDependencies();
@@ -73,6 +79,7 @@ public sealed class ShopController : MonoBehaviour
 
         view?.Show(_model);
         _model.Open();
+        Opened?.Invoke();
 
         WarpCursor();
     }
@@ -119,6 +126,7 @@ public sealed class ShopController : MonoBehaviour
 
     private void OnItemPurchased(Item item)
     {
+        ItemPurchased?.Invoke(item);
         item?.Apply();
     }
 
