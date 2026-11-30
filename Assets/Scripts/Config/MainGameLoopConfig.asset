@@ -1,0 +1,353 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d41830502484b83a27eea694351c86f, type: 3}
+  m_Name: MainGameLoopConfig
+  m_EditorClassIdentifier: 
+  loops:
+  - name: "III-2 \u041B\u0430\u0431\u0438\u0440\u0438\u043D\u0442\u044B"
+    roundConfig:
+      levelCount: 12
+      generation:
+        withForms: 1
+        withColors: 0
+        withAnd: 0
+        withOr: 0
+        maxNegations: 2
+        orConditionCount: 2
+        timeMin: 3
+        timeMax: 4
+        figureCount: 3
+        allowedForms: 
+        allowedColors: []
+      interval: 0.9
+      guaranteedLevels:
+      - levelNumber: 3
+        level: {fileID: 5581144300028526256, guid: d96c881696d907f2fda8b754166ddeff, type: 3}
+      - levelNumber: 6
+        level: {fileID: 6615192540019947834, guid: a5386518b3de47503c1deaff7ccb9ec3, type: 3}
+      - levelNumber: 9
+        level: {fileID: 3112809338749013248, guid: b70a072d6665bf03999befa860426f8a, type: 3}
+      - levelNumber: 12
+        level: {fileID: 5173228809330732862, guid: 78315174b92dc381673ac34eaba289f7, type: 3}
+    shopEnabled: 0
+    shopChance: 0
+    shopConfig:
+      minTime: 5
+      maxTime: 10
+      itemCount: 3
+      itemVariants: []
+    videoChance: 0
+    typeChangeLoop: 0
+    customNextLoopIndex: -1
+  - name: "III-3 \u0414\u0432\u0438\u0436\u0435\u043D\u0438\u0435 + \u041B\u0430\u0431\u0438\u0440\u0438\u043D\u0442\u044B"
+    roundConfig:
+      levelCount: 12
+      generation:
+        withForms: 1
+        withColors: 0
+        withAnd: 0
+        withOr: 0
+        maxNegations: 5
+        orConditionCount: 2
+        timeMin: 3
+        timeMax: 4
+        figureCount: 3
+        allowedForms: 
+        allowedColors: []
+      interval: 0.7
+      guaranteedLevels:
+      - levelNumber: 3
+        level: {fileID: 2502954132492627951, guid: 46c15732047be51871e146bd0d3c5515, type: 3}
+      - levelNumber: 6
+        level: {fileID: 5927595512147889165, guid: 22265db7d33a06929b0386c3e0074c76, type: 3}
+      - levelNumber: 9
+        level: {fileID: 1549057089780107296, guid: 11b2fa8eb1c324538d02252700f6ec67, type: 3}
+      - levelNumber: 12
+        level: {fileID: 5947383069818368314, guid: 4534ed46207c2b1bd8bfb309d6fb1db2, type: 3}
+    shopEnabled: 0
+    shopChance: 0
+    shopConfig:
+      minTime: 5
+      maxTime: 10
+      itemCount: 3
+      itemVariants: []
+    videoChance: 0
+    typeChangeLoop: 0
+    customNextLoopIndex: -1
+  - name: "I-1 \u041F\u0440\u043E\u0441\u0442\u044B\u0435 \u0443\u0441\u043B\u043E\u0432\u0438\u044F"
+    roundConfig:
+      levelCount: 10
+      generation:
+        withForms: 1
+        withColors: 0
+        withAnd: 0
+        withOr: 0
+        maxNegations: 0
+        orConditionCount: 2
+        timeMin: 5
+        timeMax: 7
+        figureCount: 3
+        allowedForms: 
+        allowedColors: []
+      interval: 1.5
+      guaranteedLevels:
+      - levelNumber: 1
+        level: {fileID: 8245895291233732123, guid: ea2136be004e858516671601f8fcb5f7, type: 3}
+    shopEnabled: 0
+    shopChance: 0
+    shopConfig:
+      minTime: 5
+      maxTime: 10
+      itemCount: 3
+      itemVariants: []
+    videoChance: 0
+    typeChangeLoop: 0
+    customNextLoopIndex: -1
+  - name: "II-1 \u041E\u0442\u0440\u0438\u0446\u0430\u043D\u0438\u0435"
+    roundConfig:
+      levelCount: 12
+      generation:
+        withForms: 1
+        withColors: 0
+        withAnd: 0
+        withOr: 0
+        maxNegations: 2
+        orConditionCount: 2
+        timeMin: 5
+        timeMax: 7
+        figureCount: 3
+        allowedForms: 
+        allowedColors: []
+      interval: 1.2
+      guaranteedLevels: []
+    shopEnabled: 0
+    shopChance: 0
+    shopConfig:
+      minTime: 5
+      maxTime: 10
+      itemCount: 3
+      itemVariants: []
+    videoChance: 0
+    typeChangeLoop: 0
+    customNextLoopIndex: -1
+  - name: "II-2 \u041E\u0442\u0440\u0438\u0446\u0430\u043D\u0438\u0435 II"
+    roundConfig:
+      levelCount: 12
+      generation:
+        withForms: 1
+        withColors: 0
+        withAnd: 0
+        withOr: 0
+        maxNegations: 4
+        orConditionCount: 2
+        timeMin: 3
+        timeMax: 5
+        figureCount: 3
+        allowedForms: 
+        allowedColors: []
+      interval: 1.1
+      guaranteedLevels: []
+    shopEnabled: 0
+    shopChance: 0
+    shopConfig:
+      minTime: 5
+      maxTime: 10
+      itemCount: 3
+      itemVariants: []
+    videoChance: 0
+    typeChangeLoop: 0
+    customNextLoopIndex: -1
+  - name: "III-1 \u0414\u0432\u0438\u0436\u0435\u043D\u0438\u0435"
+    roundConfig:
+      levelCount: 12
+      generation:
+        withForms: 1
+        withColors: 0
+        withAnd: 0
+        withOr: 0
+        maxNegations: 2
+        orConditionCount: 2
+        timeMin: 3
+        timeMax: 4
+        figureCount: 3
+        allowedForms: 
+        allowedColors: []
+      interval: 1
+      guaranteedLevels:
+      - levelNumber: 3
+        level: {fileID: 8245895291233732123, guid: ea2136be004e858516671601f8fcb5f7, type: 3}
+      - levelNumber: 6
+        level: {fileID: 5483581518510560848, guid: f554769f50cb1f304ac6aefca759cc4a, type: 3}
+      - levelNumber: 9
+        level: {fileID: 6072065397694602089, guid: 63725ba250494c922a7d0c46225ae18d, type: 3}
+      - levelNumber: 12
+        level: {fileID: 8433967078849370868, guid: d6ae94274439b673335a3a2d58bb7701, type: 3}
+    shopEnabled: 0
+    shopChance: 0
+    shopConfig:
+      minTime: 5
+      maxTime: 10
+      itemCount: 3
+      itemVariants: []
+    videoChance: 0
+    typeChangeLoop: 0
+    customNextLoopIndex: -1
+  - name: "IV-1 \u0414\u0432\u043E\u0439\u043D\u043E\u0435 \u0443\u0441\u043B\u043E\u0432\u0438\u0435"
+    roundConfig:
+      levelCount: 14
+      generation:
+        withForms: 1
+        withColors: 0
+        withAnd: 1
+        withOr: 1
+        maxNegations: 3
+        orConditionCount: 2
+        timeMin: 5
+        timeMax: 7
+        figureCount: 3
+        allowedForms: 
+        allowedColors: []
+      interval: 1
+      guaranteedLevels:
+      - levelNumber: 4
+        level: {fileID: 4720159204818178586, guid: 8c4817f9097fb760d16e80c763775a15, type: 3}
+      - levelNumber: 8
+        level: {fileID: 6318653397175082246, guid: f90d18f383481f4f59795cc517d7b41b, type: 3}
+      - levelNumber: 12
+        level: {fileID: 7422719611800249123, guid: 285fc11357cdee90a01484ee61ff6215, type: 3}
+    shopEnabled: 0
+    shopChance: 0
+    shopConfig:
+      minTime: 5
+      maxTime: 10
+      itemCount: 3
+      itemVariants: []
+    videoChance: 0
+    typeChangeLoop: 0
+    customNextLoopIndex: -1
+  - name: "IV-2 \u0414\u0432\u043E\u0439\u043D\u043E\u0435 \u0443\u0441\u043B\u043E\u0432\u0438\u0435
+      II"
+    roundConfig:
+      levelCount: 14
+      generation:
+        withForms: 1
+        withColors: 0
+        withAnd: 1
+        withOr: 1
+        maxNegations: 3
+        orConditionCount: 2
+        timeMin: 3
+        timeMax: 5
+        figureCount: 3
+        allowedForms: 
+        allowedColors: []
+      interval: 0.9
+      guaranteedLevels: []
+    shopEnabled: 0
+    shopChance: 0
+    shopConfig:
+      minTime: 5
+      maxTime: 10
+      itemCount: 3
+      itemVariants: []
+    videoChance: 0
+    typeChangeLoop: 0
+    customNextLoopIndex: -1
+  - name: "V-1 \u0426\u0432\u0435\u0442"
+    roundConfig:
+      levelCount: 15
+      generation:
+        withForms: 1
+        withColors: 1
+        withAnd: 1
+        withOr: 0
+        maxNegations: 3
+        orConditionCount: 2
+        timeMin: 4
+        timeMax: 5
+        figureCount: 3
+        allowedForms: 
+        allowedColors: []
+      interval: 0.7
+      guaranteedLevels: []
+    shopEnabled: 0
+    shopChance: 0
+    shopConfig:
+      minTime: 5
+      maxTime: 10
+      itemCount: 3
+      itemVariants: []
+    videoChance: 0
+    typeChangeLoop: 0
+    customNextLoopIndex: -1
+  - name: "V-2 \u0426\u0432\u0435\u0442 II"
+    roundConfig:
+      levelCount: 20
+      generation:
+        withForms: 1
+        withColors: 1
+        withAnd: 1
+        withOr: 0
+        maxNegations: 3
+        orConditionCount: 2
+        timeMin: 5
+        timeMax: 6
+        figureCount: 3
+        allowedForms: 
+        allowedColors: []
+      interval: 0.5
+      guaranteedLevels: []
+    shopEnabled: 0
+    shopChance: 0
+    shopConfig:
+      minTime: 5
+      maxTime: 10
+      itemCount: 3
+      itemVariants: []
+    videoChance: 0
+    typeChangeLoop: 0
+    customNextLoopIndex: -1
+  - name: "V-3 \u0424\u0438\u043D\u0430\u043B"
+    roundConfig:
+      levelCount: 20
+      generation:
+        withForms: 1
+        withColors: 1
+        withAnd: 1
+        withOr: 1
+        maxNegations: 5
+        orConditionCount: 2
+        timeMin: 2
+        timeMax: 4
+        figureCount: 3
+        allowedForms: 
+        allowedColors: []
+      interval: 0.3
+      guaranteedLevels:
+      - levelNumber: 4
+        level: {fileID: 8437944992604221682, guid: c38f6dd80ebd5d3c3b5fc8523da41527, type: 3}
+      - levelNumber: 8
+        level: {fileID: 3640116576733627003, guid: b6020d1ac53d68b38d0eaa6f57924656, type: 3}
+      - levelNumber: 12
+        level: {fileID: 5010955921477513909, guid: 994f2c1dc6f2218990af76d70500b98d, type: 3}
+      - levelNumber: 16
+        level: {fileID: 3694923777469144210, guid: 2324a7b7ff91c44c81ff345a6dc5c443, type: 3}
+    shopEnabled: 0
+    shopChance: 0
+    shopConfig:
+      minTime: 5
+      maxTime: 10
+      itemCount: 3
+      itemVariants: []
+    videoChance: 0
+    typeChangeLoop: 1
+    customNextLoopIndex: -1

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8d41830502484b83a27eea694351c86f, type: 3}
-  m_Name: GameLoopConfig
+  m_Name: TestGameLoopConfig
   m_EditorClassIdentifier: 
   loops:
   - name: "\u0426\u0438\u043A\u043B 1"

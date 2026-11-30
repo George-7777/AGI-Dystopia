@@ -82,10 +82,9 @@ public sealed class LevelGenerator
             return conditions;
         }
 
-        bool useForm = Random.value < 0.5f;
         return new List<Condition>
         {
-            CreateCondition(useForm && settings.withForms, !useForm && settings.withColors, settings)
+            CreateCondition(settings.withForms, settings.withColors, settings)
         };
     }
 
