@@ -75,16 +75,16 @@ item.contract.name;ДОГОВОР;CONTRACT
 item.contract.description;Забирает одну попытку и выплачивает 30 валюты.;Removes one attempt and pays you 30 currency.
 dialog.loop0.1;Поздравляем с успешным завершением вашего первого задания!;Congratulations on successfully completing your first assignment!
 dialog.loop0.2;Следующие задачи будут немногим сложнее этих, но за них полагается большее вознаграждение.;The next tasks will be a little harder, but they come with a bigger reward.
-dialog.loop0.3;Приготовьтесь к следующему этапу! Будьте внимательны, при выборе фигур!;Get ready for the next stage! Be careful when picking figures!
+dialog.loop0.3;Приготовьтесь к следующему этапу! Будьте внимательны при выборе фигур!;Get ready for the next stage! Be careful when picking figures!
 dialog.loop1.1;Ах-да, мы совсем забыли вам сообщить, для чего вы вообще зарабатываете эти баллы!;Ah right, we completely forgot to tell you what you are even earning these points for!
 dialog.loop1.2;Теперь вы можете их потратить в магазине! Наша компания предоставляет множество продуктов по заниженной цене для <s>подопытных</s> добровольцев!;Now you can spend them in the shop! Our company offers plenty of products at reduced prices for <s>test subjects</s> volunteers!
 dialog.loop2.1;Добавим немного динамики! Старайтесь не промахнуться по фигуре, иначе...;Let us add some dynamics! Try not to miss the figure, otherwise...
 dialog.loop2.2;...мы вас <color=red><b><i>подбодрим</i></b></color>!;...we will <color=red><b><i>cheer you up</i></b></color>!
 dialog.loop3.1;Постарайтесь не запутаться на новых уровнях! Иначе...;Try not to get confused on the new levels! Otherwise...
-dialog.loop3.2;......не знаю...просто не допускайте ошибок! Иначе вы заработаете мало денег, а сейчас будет ещё один магазин!;......no idea...just do not make mistakes! Otherwise you will earn little money, and there will be another shop!
+dialog.loop3.2;......не знаю... просто не допускайте ошибок! Иначе вы заработаете мало денег, а сейчас будет ещё один магазин!;......no idea... just do not make mistakes! Otherwise you will earn little money, and there will be another shop!
 dialog.loop5.1;Итак, пройдено больше половины пути! Вы внесли большой вклад в развитие великого искусственного интеллекта!;So, more than half of the way is done! You have made a great contribution to the development of the great artificial intelligence!
 dialog.loop5.2;Но впереди ещё много работы! Продолжаем в том же духе! Во имя инноваций!;But there is still a lot of work ahead! Keep it up! In the name of innovation!
-dialog.loop5.3;А сейчас, условия посложнее;And now, harder conditions
+dialog.loop5.3;А сейчас — условия посложнее;And now — harder conditions
 dialog.loop6.1;а сейча;and no
 dialog.loop6.2;а сейчас;and now
 dialog.loop6.3;а сейчас?;and now?
@@ -97,3 +97,16 @@ dialog.loss.1.1;Упс! Вы допустили небольшую ошибку.
 dialog.loss.1.2;Продолжим с того места, где остановились;Let us continue from where we left off
 dialog.loss.2.1;Опять!? Ну вы, конечно же, даете.;Again!? Well, you sure are something.
 dialog.loss.2.2;Но мы тоже даём - ещё одну попытку.;But we are giving one too - another try.
+dialog.intro.1;Добро пожаловать в StateAGI Корпорейшен! Вижу, вы слегка испугались неожиданного пробуждения в этом месте.;Welcome to StateAGI Corporation! I see you are slightly scared by the unexpected awakening in this place.
+dialog.intro.2;Позвольте объяснить: вы и ещё 99 человек были <color=red>избраны</color> как самые умные, быстрые и сообразительные люди на планете Земля;Allow me to explain: you and 99 other people were <color=red>chosen</color> as the smartest, fastest and most sharp-witted people on planet Earth
+dialog.intro.3;Избраны с целью обучения СИЛЬНОГО ИСКУССТВЕННОГО ИНТЕЛЛЕКТА на вашей мозговой активности во время решения простых логических задач!;Chosen to train a STRONG ARTIFICIAL INTELLIGENCE on your brain activity while solving simple logic puzzles!
+dialog.intro.4;Не беспокойтесь! Всего 10(?) этапов обучения ИИ, и вы будете <color=purple>свободны</color> (с большим вознаграждением!);Do not worry! Only 10(?) stages of AI training, and you will be <color=purple>free</color> (with a big reward!)
+dialog.intro.5;Задача крайне проста - читайте условие и наводитесь курсором на подходящую фигуру. Итак, за работу!;The task is very simple - read the condition and hover the cursor over the fitting figure. So, to work!
+dialog.intro.6;И помните, прямо сейчас вы вершите светлое будущее.;And remember, right now you are shaping a bright future.
+dialog.intro.7;и, да, постарайтесь выбирать только ПРАВИЛЬНЫЕ варианты ответов;and, yes, try to pick only the RIGHT answer options
+dialog.outro.1;Увы, вы допустили слишком много ошибок.;Alas, you have made too many mistakes.
+dialog.outro.2;НО ничего страшного! Ведь на отработку и исправление своих ошибок у вас есть... у вас будет...;BUT it is all right! After all, to work on and correct your mistakes you have... you will have...
+dialog.outro.3;целая вечность;an eternity
+dialog.success.1;Поздравляем! Вы успешно завершили все этапы обучения сильного искусственного интеллекта! (AGI);Congratulations! You have successfully completed all the stages of strong artificial intelligence training! (AGI)
+dialog.success.2;Теперь <color=red>вы больше не нужны</color> нашей компании. Благодаря вам AGI научился самообучаться, без помощи других людей.;Now <color=red>you are no longer needed</color> by our company. Thanks to you, AGI has learned to teach itself, without the help of other people.
+dialog.success.3;спасибо за игру;thank you for playing

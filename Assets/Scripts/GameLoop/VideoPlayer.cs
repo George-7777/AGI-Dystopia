@@ -33,12 +33,22 @@ public sealed class VideoPlayer : IntermissionStep
     [Tooltip("Пауза после полной строки, если у строки holdDuration = 0, сек.")]
     [SerializeField, Min(0f)] private float defaultLineHold = 1.2f;
 
+    [Tooltip("Задержка между буквами на последней строке финального монолога (Kind.Outro), сек.")]
+    [SerializeField, Min(0f)] private float outroCharDelay = 0.3f;
+
     [Header("Маска-собеседник")]
     [Tooltip("Говорящая маска с Animator (состояния Hidden/Appear/Talk). Пусто — ищется объект mask_new в сцене.")]
     [SerializeField] private Animator mask;
 
     // срабатывает на каждой букве строки: передаёт интонацию для тона писка
     public Action<LetterVoice> letterSpeak;
+
+    // срабатывает перед печатью последней строки финального монолога:
+    // кат-сцена Outro по этому сигналу начинает гасить экран в чёрный
+    public Action outroLastLineStarted;
+
+    // текст монолога (для кат-сцен, которым нужно знать канвас/текст)
+    public TMP_Text VideoText => videoText;
 
     private readonly StringBuilder _builder = new();
     private TMP_Text _createdText;
@@ -54,15 +64,29 @@ public sealed class VideoPlayer : IntermissionStep
         }
 
         // При поражении играем монолог по номеру поражения, при старте - стартовый
-        // монолог кат-сцены, иначе - монолог цикла.
+        // монолог кат-сцены, при финале (победа/поражение) - финальный монолог,
+        // иначе - монолог цикла.
+        bool isOutro = context.Kind == IntermissionKind.Outro || context.Kind == IntermissionKind.OutroSuccess;
         IReadOnlyList<VideoDialogLine> dialogs = context.Kind == IntermissionKind.Loss
             ? config.ResolveLossSequence(context.LossNumber)
             : context.Kind == IntermissionKind.Intro
                 ? config.IntroDialogs
-                : config.ResolveSequence(context.LoopIndex);
+                : context.Kind == IntermissionKind.Outro
+                    ? config.OutroDialogs
+                    : context.Kind == IntermissionKind.OutroSuccess
+                        ? config.SuccessDialogs
+                        : config.ResolveSequence(context.LoopIndex);
 
         if (dialogs.Count == 0)
             yield break;
+
+        // индекс последней непустой строки: на ней финал замедляется и гаснет экран
+        int lastLineIndex = -1;
+        for (int i = 0; i < dialogs.Count; i++)
+        {
+            if (dialogs[i] != null && !string.IsNullOrEmpty(dialogs[i].ResolveText()))
+                lastLineIndex = i;
+        }
 
         TMP_Text text = EnsureText();
         if (text == null)
@@ -89,12 +113,21 @@ public sealed class VideoPlayer : IntermissionStep
             if (string.IsNullOrEmpty(line))
                 continue;
 
-            yield return TypeLine(text, line, dialogs[i].Voice);
+            // последняя строка финала: сигнал кат-сцене гасить экран и резкое замедление печати
+            bool isLastOutroLine = isOutro && i == lastLineIndex;
+            if (isLastOutroLine)
+                outroLastLineStarted?.Invoke();
+
+            yield return TypeLine(text, line, dialogs[i].Voice, isLastOutroLine ? outroCharDelay : charDelay);
 
             float hold = dialogs[i].HoldDuration > 0f ? dialogs[i].HoldDuration : defaultLineHold;
             if (hold > 0f)
                 yield return new WaitForSeconds(hold);
         }
+
+        // финальный монолог не прячет текст: экран остаётся чёрным с текстом до «вылета»
+        if (isOutro)
+            yield break;
 
         HideText(text);
         HideMask();
@@ -153,7 +186,7 @@ public sealed class VideoPlayer : IntermissionStep
         return mask;
     }
 
-    private IEnumerator TypeLine(TMP_Text text, string line, LetterVoice voice)
+    private IEnumerator TypeLine(TMP_Text text, string line, LetterVoice voice, float delay)
     {
         _builder.Clear();
         text.text = string.Empty;
@@ -166,8 +199,8 @@ public sealed class VideoPlayer : IntermissionStep
             if (line[i] != ' ')
                 letterSpeak?.Invoke(voice);
 
-            if (charDelay > 0f)
-                yield return new WaitForSeconds(charDelay);
+            if (delay > 0f)
+                yield return new WaitForSeconds(delay);
         }
     }
 

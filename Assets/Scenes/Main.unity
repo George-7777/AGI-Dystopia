@@ -665,6 +665,7 @@ GameObject:
   - component: {fileID: 7182934056123456703}
   - component: {fileID: 7182934056123456704}
   - component: {fileID: 7182934056123456705}
+  - component: {fileID: 7182934056123456706}
   m_Layer: 6
   m_Name: Screen
   m_TagString: Untagged
@@ -4494,6 +4495,7 @@ MonoBehaviour:
   startDelay: 3
   charDelay: 0.04
   defaultLineHold: 1.2
+  outroCharDelay: 0.3
   mask: {fileID: 1047357724}
 --- !u!4 &1698647545
 Transform:
@@ -15847,6 +15849,25 @@ MonoBehaviour:
   blinkDuration: 0.45
   closedIntensity: 1
   closedSmoothness: 0.35
+--- !u!114 &7182934056123456706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174682426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa36238eb85af414595de0c7fbd34c7c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gameLoopController: {fileID: 7182934056123456703}
+  monolog: {fileID: 1698647544}
+  blackOverlay: {fileID: 0}
+  fadeColor: {r: 0, g: 0, b: 0, a: 1}
+  fadeDuration: 2.5
+  preDelay: 0.5
+  crashDelay: 2
 --- !u!4 &7215895019522506488
 Transform:
   m_ObjectHideFlags: 0

@@ -18,12 +18,26 @@ public sealed class DialogVideoConfig : ScriptableObject
     [Tooltip("Стартовый монолог начальной кат-сцены (проигрывается один раз при запуске).")]
     [SerializeField] private List<VideoDialogLine> introDialogs = new();
 
+    [Tooltip("Финальный монолог кат-сцены, когда попытки закончились.")]
+    [SerializeField] private List<VideoDialogLine> outroDialogs = new();
+
+    [Tooltip("Финальный монолог кат-сцены победы (все циклы пройдены).")]
+    [SerializeField] private List<VideoDialogLine> successDialogs = new();
+
     public IReadOnlyList<VideoDialogLine> DefaultDialogs =>
         defaultDialogs ??= new List<VideoDialogLine>();
 
     // стартовый монолог кат-сцены; пустой список, если не заполнен
     public IReadOnlyList<VideoDialogLine> IntroDialogs =>
         introDialogs ??= new List<VideoDialogLine>();
+
+    // финальный монолог кат-сцены; пустой список, если не заполнен
+    public IReadOnlyList<VideoDialogLine> OutroDialogs =>
+        outroDialogs ??= new List<VideoDialogLine>();
+
+    // финальный монолог кат-сцены победы; пустой список, если не заполнен
+    public IReadOnlyList<VideoDialogLine> SuccessDialogs =>
+        successDialogs ??= new List<VideoDialogLine>();
 
     // последовательность диалогов для цикла; пустой список, если конфиг не заполнен
     public IReadOnlyList<VideoDialogLine> ResolveSequence(int loopIndex)
@@ -93,6 +107,12 @@ public sealed class DialogVideoConfig : ScriptableObject
             }
 
             if (introDialogs != null && introDialogs.Count > 0)
+                return true;
+
+            if (outroDialogs != null && outroDialogs.Count > 0)
+                return true;
+
+            if (successDialogs != null && successDialogs.Count > 0)
                 return true;
 
             return false;

@@ -291,7 +291,9 @@ public sealed class GameLoopController : MonoBehaviour
             return;
 
         _running = false;
-        _intermission = null;
+        // останавливаем текущий антракт (если финал пришёл посреди монолога),
+        // иначе «зомби»-антракт спрячет текст финальной кат-сцены
+        StopIntermission();
         _model?.Finish();
         StopWaitingForShop();
         shopController?.Close();

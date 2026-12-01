@@ -6,7 +6,9 @@ public enum IntermissionKind
 {
     Video,
     Loss,
-    Intro
+    Intro,
+    Outro,
+    OutroSuccess
 }
 
 // Данные, которые цикл передаёт в антракт.

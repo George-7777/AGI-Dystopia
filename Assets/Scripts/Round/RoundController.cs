@@ -127,6 +127,10 @@ public sealed class RoundController : MonoBehaviour
             return;
 
         RoundStarted?.Invoke();
+
+        // перед первым уровнем раунда возвращаем курсор в безопасную позицию,
+        // как это делается между уровнями
+        WarpCursor();
         OpenLevel(_model.CurrentLevelNumber);
     }
 
