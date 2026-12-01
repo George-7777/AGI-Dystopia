@@ -226,7 +226,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &30141136
 RectTransform:
   m_ObjectHideFlags: 0
@@ -664,6 +664,7 @@ GameObject:
   - component: {fileID: 7182934056123456702}
   - component: {fileID: 7182934056123456703}
   - component: {fileID: 7182934056123456704}
+  - component: {fileID: 7182934056123456705}
   m_Layer: 6
   m_Name: Screen
   m_TagString: Untagged
@@ -1216,9 +1217,9 @@ RectTransform:
   - {fileID: 2040902948}
   m_Father: {fileID: 1277242753}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 9, y: 86}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 9, y: -127}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &349688396
@@ -1802,7 +1803,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &419929970
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2539,10 +2540,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1277242753}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 11, y: -201}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -0.000030518, y: -0.0000038147}
+  m_SizeDelta: {x: 207.0767, y: 68.0084}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &804361112
 MonoBehaviour:
@@ -2643,7 +2644,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -30.75, w: -32.160156}
+  m_margin: {x: 0, y: 0, z: -1.9796143, w: -1.3358917}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -3637,9 +3638,9 @@ RectTransform:
   - {fileID: 2046354152}
   m_Father: {fileID: 1277242753}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -87}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 126}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1487320892
@@ -15800,6 +15801,7 @@ MonoBehaviour:
   videoStep: {fileID: 1698647544}
   lossStep: {fileID: 1698647544}
   startOnStart: 1
+  introCutscene: {fileID: 7182934056123456705}
 --- !u!114 &7182934056123456704
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15825,6 +15827,26 @@ MonoBehaviour:
   maxFallDuration: 0.8
   bounceFraction: 0.2
   spinSpeed: 160
+--- !u!114 &7182934056123456705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174682426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1206057c6380d6145a095af4a0b0702b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  globalVolume: {fileID: 16986434}
+  videoStep: {fileID: 1698647544}
+  closedHold: 0.6
+  openDuration: 1.5
+  blinkCount: 3
+  blinkDuration: 0.45
+  closedIntensity: 1
+  closedSmoothness: 0.35
 --- !u!4 &7215895019522506488
 Transform:
   m_ObjectHideFlags: 0

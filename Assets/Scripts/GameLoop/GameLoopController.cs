@@ -25,6 +25,8 @@ public sealed class GameLoopController : MonoBehaviour
 
     [Header("Запуск")]
     [SerializeField] private bool startOnStart = true;
+    [Tooltip("Начальная кат-сцена: «открытие глаз» + стартовый монолог перед первым циклом. Пусто — старт сразу.")]
+    [SerializeField] private IntroCutscene introCutscene;
 
     private int _lossNumber;
     private bool _running;
@@ -73,7 +75,13 @@ public sealed class GameLoopController : MonoBehaviour
 
     private void Start()
     {
-        if (startOnStart)
+        if (!startOnStart)
+            return;
+
+        // с начальной кат-сценой игра стартует только после неё
+        if (introCutscene != null && introCutscene.gameObject.activeInHierarchy)
+            introCutscene.PlayIntro(StartLoop);
+        else
             StartLoop();
     }
 

@@ -5,7 +5,8 @@ using UnityEngine;
 public enum IntermissionKind
 {
     Video,
-    Loss
+    Loss,
+    Intro
 }
 
 // Данные, которые цикл передаёт в антракт.

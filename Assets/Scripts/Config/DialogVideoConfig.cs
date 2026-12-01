@@ -15,8 +15,15 @@ public sealed class DialogVideoConfig : ScriptableObject
     [Tooltip("Монологи при поражении: lossNumber - номер проигрыша (1-based).")]
     [SerializeField] private List<LossDialogs> lossDialogs = new();
 
+    [Tooltip("Стартовый монолог начальной кат-сцены (проигрывается один раз при запуске).")]
+    [SerializeField] private List<VideoDialogLine> introDialogs = new();
+
     public IReadOnlyList<VideoDialogLine> DefaultDialogs =>
         defaultDialogs ??= new List<VideoDialogLine>();
+
+    // стартовый монолог кат-сцены; пустой список, если не заполнен
+    public IReadOnlyList<VideoDialogLine> IntroDialogs =>
+        introDialogs ??= new List<VideoDialogLine>();
 
     // последовательность диалогов для цикла; пустой список, если конфиг не заполнен
     public IReadOnlyList<VideoDialogLine> ResolveSequence(int loopIndex)
@@ -84,6 +91,9 @@ public sealed class DialogVideoConfig : ScriptableObject
                         return true;
                 }
             }
+
+            if (introDialogs != null && introDialogs.Count > 0)
+                return true;
 
             return false;
         }

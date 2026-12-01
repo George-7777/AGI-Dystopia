@@ -53,10 +53,13 @@ public sealed class VideoPlayer : IntermissionStep
             yield break;
         }
 
-        // При поражении играем монолог по номеру поражения, иначе - монолог цикла.
+        // При поражении играем монолог по номеру поражения, при старте - стартовый
+        // монолог кат-сцены, иначе - монолог цикла.
         IReadOnlyList<VideoDialogLine> dialogs = context.Kind == IntermissionKind.Loss
             ? config.ResolveLossSequence(context.LossNumber)
-            : config.ResolveSequence(context.LoopIndex);
+            : context.Kind == IntermissionKind.Intro
+                ? config.IntroDialogs
+                : config.ResolveSequence(context.LoopIndex);
 
         if (dialogs.Count == 0)
             yield break;

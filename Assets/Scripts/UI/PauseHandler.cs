@@ -21,6 +21,6 @@ public class PauseHandler : MonoBehaviour
 
     private void OnPausePressed(InputAction.CallbackContext context)
     {
-        cursor.CursorMode(true);
+        cursor.CursorMode(!Cursor.visible);
     }
 }
